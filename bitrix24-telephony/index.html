@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-O/YwDIWJmSDW+v8jUVW7O9D1yvkLFNe4QNJNdKqHppg='; style-src 'sha256-i37VNh8GXhlaskm3o+xh6qHfpkNQ1v7mRxBG9xKOl/0='; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка телефонии Битрикс24 · AutoBIT24</title>
+<meta name="description" content="Пройдите 16 сценариев от первого звонка до перезвона. Узнайте, где теряются обращения, и скачайте план исправлений для команды.">
+<style>:root{--ink:#202226;--muted:#60656d;--rule:#e3e5e9;--base:#f5f6f8;--red:#c13221;--tint:#fcf0ed;--green:#176d52;--amber:#915510;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--base);-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,p,h1,h2,h3,ul,fieldset,legend{margin:0;padding:0}
+button,select,textarea,input{font:inherit;color:inherit}
+button,select,summary,input[type=radio],label:has(input){cursor:pointer;touch-action:manipulation}
+button{border:none;background:none;padding:0;text-align:inherit}
+button:disabled{opacity:.52;cursor:default}
+button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible,.pills input:focus-visible+span{outline:3px solid #3475cd;outline-offset:3px}
+h1,h2,h3{line-height:1.19}
+h2{font-size:clamp(23px,2.1vw,28px);letter-spacing:-.7px;scroll-margin-top:68px}
+h3{font-size:20px;letter-spacing:-.4px}
+p,li,b,.row-link{overflow-wrap:anywhere}
+[tabindex="-1"]:focus{outline:none}
+.wrap{width:min(1152px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--rule)}
+.bar,.brand,.tools,.btn,.plain,.hero,.meter>div,.switch,.after,footer,.export,.money,.after a,footer a{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{min-height:74px}
+.brand{font-size:23px;font-weight:800;letter-spacing:-1px;gap:8px}
+.brand b,.hero h1 span,.topline,.count{color:var(--red)}
+.icon{width:19px;height:19px;flex-shrink:0;vertical-align:middle}
+.btn,.plain,.after a,footer a{justify-content:center;gap:8px;font-size:14px;line-height:1.3;font-weight:580;text-decoration:none}
+.btn,.plain{min-height:42px}
+.btn{padding:10px 17px;border-radius:10px;border:1px solid #d6d9df;background:white;box-shadow:0 2px 3px #16232308}
+.tools{gap:26px}
+.plain,footer,.after{color:var(--muted)}
+.btn:hover:enabled{background:#f8f9fa;border-color:#aaaeb5}
+.primary{background:var(--red);border-color:transparent;color:#fff}
+.primary:hover:enabled{background:#a42718;border-color:#a42718}
+.plain:enabled:hover,.after a:hover,footer a:hover,.row-link:hover,summary:hover{color:var(--red)}
+.hero{padding:26px 0 29px;min-height:223px;gap:18px}
+.hero h1{font-size:clamp(34px,3.54vw,49px);letter-spacing:-.041em;line-height:1.08;font-weight:750}
+.hero h1 span{display:block}
+.hero p{font-size:17px;color:#525760;max-width:673px;line-height:1.48;margin-top:13px}
+.art{width:30%;max-width:335px;flex:none;margin-right:3%}
+.layout{display:grid;grid-template-columns:26.4% minmax(0,1fr);align-items:start;gap:26px}
+aside{position:sticky;top:17px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:19px;box-shadow:0 2px 3px #1b253004,0 6px 16px #22293603}
+.side{padding:20px 12px 12px}
+.meter{padding:0 10px 18px;font-size:14px;font-variant-numeric:tabular-nums}
+.meter span{color:var(--muted);font-weight:550}
+progress{display:block;appearance:none;width:100%;height:6px;border:0;border-radius:6px;background:#eceef1;margin-top:11px;overflow:hidden}
+progress::-webkit-progress-bar{background:#eceef1}
+progress::-webkit-progress-value{background:var(--red);border-radius:8px}
+progress::-moz-progress-bar{background:var(--red)}
+nav{border-top:1px solid var(--rule);padding-top:12px}
+nav button{display:grid;width:100%;grid-template-columns:25px 1fr auto;gap:10px;align-items:center;border-radius:10px;padding:12px 10px;font-size:14px;font-weight:540;line-height:1.35;color:#3e444d}
+nav button+button{margin-top:3px}
+nav button:hover{background:#f7f8fa}
+.num{height:25px;border:1px solid #dedfe3;border-radius:8px;display:grid;place-items:center;font-size:12px;color:var(--muted);font-weight:650}
+.count{font-size:12px;color:var(--muted);font-weight:450;font-variant-numeric:tabular-nums}
+.filled .num{background:#e5f5ee;color:var(--green);border-color:transparent}
+nav button[aria-current]{background:var(--tint);color:#ab2819;font-weight:640}
+nav button[aria-current] .num{background:var(--red);color:white;border-color:transparent}
+nav button[aria-current] .count{color:#ab2819}
+#jump{display:none}
+.privacy{display:flex;align-items:flex-start;gap:9px;padding:18px 13px 3px;color:var(--muted);font-size:13px;line-height:1.52}
+#reset{margin:0 13px;font-size:13px;font-weight:500}
+.body{padding:29px 35px 24px}
+.topline{font-size:12px;line-height:1.5;text-transform:uppercase;letter-spacing:.085em;font-weight:680;margin-bottom:7px}
+.lead,#status{color:var(--muted);font-size:15px;margin-top:9px;max-width:680px}
+.group article,.cost{margin-top:21px;padding-top:21px;border-top:1px solid var(--rule)}
+.q,.cost b{display:block;line-height:1.4;font-weight:635;letter-spacing:-.22px;font-size:17px}
+fieldset{border:0;min-width:0}
+.hint,details p,.notice,.note{display:block;color:var(--muted);font-size:14px;line-height:1.5;margin-top:5px}
+textarea,.money,select{background:#fcfcfd;border:1px solid #ccd0d5;border-radius:10px;width:100%}
+textarea{display:block;padding:11px 14px;resize:vertical;min-height:75px;margin-top:12px;line-height:1.45;scroll-margin-top:148px}
+textarea:focus,.money:focus-within{outline:3px solid #f9ded9;border-color:var(--red);background:#fff}
+details{margin-top:7px}
+details p{background:var(--base);padding:11px 15px;border-radius:10px}
+summary{font-size:13px;color:var(--muted);font-weight:520;width:max-content}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.pills label{position:relative;display:flex}
+.pills input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;scroll-margin-top:160px}
+.pills span{font-size:14px;font-weight:520;display:flex;align-items:center;gap:8px;justify-content:center;padding:9px 16px;border:1px solid #d8dbe0;border-radius:10px;min-height:42px;line-height:1.27;color:#464b54}
+.pills span:before{content:"";width:12px;height:12px;border:1px solid #b4b8bf;border-radius:50%;flex:none}
+.pills label:hover span{border-color:#9a9fa6;background:#fafafa}
+.pills input:checked+span{--color:var(--red);--bg:var(--tint);background:var(--bg);color:var(--color);border-color:var(--color)}
+.pills input:checked+span:before{background:var(--color);border-color:var(--color);box-shadow:inset 0 0 0 2px var(--bg)}
+.pills input[value=ok]:checked+span{--color:var(--green);--bg:#edf8f2}
+.pills input[value=ask]:checked+span{--color:var(--amber);--bg:#fff6e8}
+.pills input[value=skip]:checked+span{--color:#494e57;--bg:#f4f5f6}
+.switch{border-top:1px solid var(--rule);margin-top:26px;padding-top:21px}
+#next{min-width:124px}
+.after,footer{font-size:13px;padding:20px 4px;flex-wrap:wrap}
+.after a,footer a{color:#414752}
+footer{border-top:1px solid #dddfe3;margin-top:25px!important;padding-bottom:32px}
+#demo-msg{font-size:14px;background:#fff2dc;border-radius:12px;padding:12px 18px;margin-bottom:18px;color:#764918}
+#fresh{text-decoration:underline;text-underline-offset:3px}
+.cost{display:grid;grid-template-columns:1fr 32%;gap:16px;align-items:center}
+.money{padding:10px 14px;gap:7px;color:var(--muted)}
+.money input{min-width:0;width:100%;font-variant-numeric:tabular-nums;border:0;outline:none;background:transparent;color:var(--ink);scroll-margin-top:100px}
+.cost small{display:block;color:var(--red)}
+.money:has(input[aria-invalid=true]){border-color:var(--red)}
+.summary,.budget-result{padding:19px;background:var(--base);border-radius:14px;margin-top:20px;font-variant-numeric:tabular-nums}
+.summary p,.budget-result>p{font-size:14px;color:#474b54;margin-top:6px}
+#delta,.difference{font-weight:630}
+.export{justify-content:flex-start;flex-wrap:wrap;margin-top:20px}
+.export .plain{margin-left:auto}
+.notice{font-size:13px;margin-top:11px}
+#output section{margin-top:22px;border-top:1px solid var(--rule);padding-top:20px}
+#output .budget-result{border-top:none}
+#output h3{margin-bottom:13px}
+.entry+.entry,.row-link+.row-link{margin-top:14px}
+.entry b{font-size:15px;font-weight:620;line-height:1.35}
+.entry p{white-space:pre-wrap;margin-top:4px;color:#424850;font-size:15px}
+.row-link{display:block;color:#444953;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.no h3{color:var(--red)}
+.ask h3,.pending h3{color:var(--amber)}
+#output ul{padding-left:22px}
+#output li{margin-top:10px;font-size:15px}
+#output .note{margin-top:18px}
+dialog{max-width:min(440px,93%);border:0;box-shadow:0 14px 60px #13233432;border-radius:19px;padding:25px;color:var(--ink)}
+dialog h2{font-size:22px}
+dialog p{margin-top:14px;color:var(--muted)}
+dialog::backdrop{background:#14161766}
+html:not(.js) :is(.tools,aside,.switch,.pills,textarea){display:none}
+html:not(.js) .layout{display:block}
+html:not(.js) .group+.group{margin-top:38px}
+@media(max-width:1060px){.layout{grid-template-columns:255px minmax(0,1fr);gap:18px}.body{padding:25px}.art{margin-right:0}.pills span{padding:9px 12px}.hero p{font-size:16px}.side{padding-inline:9px}nav button{padding:11px 8px;gap:8px}}
+@media(max-height:600px){aside{position:static}}
+@media(max-width:870px){
+.layout{display:block}.wrap{max-width:720px}.hero{padding:26px 0;min-height:0}.art{width:25%}.hero h1{font-size:clamp(29px,4.35vw,37px)}
+aside{position:static;margin-bottom:14px}.side{padding:14px 17px;display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,44%);align-items:center;gap:20px}
+nav{display:none}#jump{display:block;font-size:16px;padding:10px 6px;color:var(--ink)}.meter{padding:0}
+.menu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}.side{grid-column:1/-1}.privacy{padding:0 3px;align-self:center}#reset{margin:0;align-self:center}
+}
+@media(max-width:625px){
+.wrap{width:calc(100% - 32px)}.bar{min-height:62px}.brand{font-size:19px;gap:5px}.brand svg{width:26px}.tools{gap:13px}.tools .icon,.art{display:none}
+.tools .btn,.tools .plain{font-size:13px}.tools .btn{min-height:38px;padding:9px 11px}.hero{padding:23px 0 18px}.hero h1{font-size:clamp(25px,6.6vw,34px);line-height:1.13}.hero p{font-size:15px;margin-top:10px}
+.card{border-radius:15px}.side{display:block;padding:14px 15px}.meter{font-size:13px}progress{margin-top:7px}#jump{margin-top:12px}
+.menu{gap:10px}.privacy{font-size:12px;gap:6px}.privacy .icon{width:15px}#reset{width:75px;flex-direction:column;gap:4px;font-size:12px;text-align:center}
+.body{padding:19px 17px}.group article,.cost{padding-top:17px;margin-top:17px}.q,.cost b{font-size:16px}.topline{font-size:11px}.hint,.lead,#status{font-size:14px}
+.pills{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pills span{width:100%;font-size:13px;min-height:44px;padding:8px 5px;gap:6px}.spec .pills label:last-child{grid-column:1/-1}
+.after,footer{gap:8px}.after span{display:none}.cost{display:block}.money{margin-top:10px}.export{display:grid;grid-template-columns:1fr 1fr;gap:8px}.export .btn,.switch .btn{padding-inline:9px;font-size:13px;gap:6px}.export .plain{margin:0;grid-column:1/-1;min-height:30px}
+#output h3{font-size:18px}.switch{gap:9px}.switch .plain{font-size:13px}.btn .icon{width:16px}.summary,.budget-result{padding:14px}
+}
+@media(max-width:370px){.wrap{width:calc(100% - 24px)}.brand{font-size:17px}.brand svg{width:21px}.tools{gap:9px}.tools .btn,.tools .plain{font-size:12px}.tools .btn{padding-inline:8px}.body{padding:18px 13px}.export .icon,.switch .icon{display:none}.hero h1{font-size:24px}.q{font-size:15px}.pills span{font-size:12px}}
+@media print{
+ @page{size:A4;margin:16mm}
+ html,body{background:#fff;color:#161616;font-size:11pt}
+ .wrap{width:100%}.layout{display:block}header,.hero,aside,#editor,.switch,.export,.notice,.after,footer,#demo-msg,dialog,#output .btn{display:none!important}
+ .card{border:0;padding:0;box-shadow:none}.topline{font-size:10pt}h2{font-size:19pt}h3,#output h3{font-size:14pt;margin:0 0 5pt;break-after:avoid}
+ #output section{padding-top:9pt;margin-top:10pt}#output .budget-result{padding:0}#output .entry,.row-link,li,.note,.budget-result{break-inside:avoid}
+ .entry+.entry,.row-link+.row-link{margin-top:7pt}.entry b,.entry p,#output li,#output .row-link,#output p,#status{font-size:10.5pt;line-height:1.36}
+ .row-link{text-decoration:none}.entry p{margin-top:1pt}#status{margin-top:5pt}
+}
+@media print{.acceptance h3+p{break-after:avoid}.acceptance h3{break-after:avoid}.entry b{break-after:avoid}.entry p{widows:3;orphans:3}}
+.phone .n{font-weight:550;font-size:15px;margin-right:5px;color:var(--red);font-variant-numeric:tabular-nums}
+.expected{font-size:14px;color:#3e444d;margin-top:8px;line-height:1.55}
+.expected b{font-weight:600}
+.phone .pills span{padding-inline:13px}
+.pills input[value=issue]:checked+span{--color:var(--amber);--bg:#fff6e8}
+.phone .pills input{scroll-margin-top:210px}
+.clear-mark{float:right;font-size:13px;margin:6px 0 0 8px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.phone .how{margin:0 0 17px}
+.phone .how summary{color:#454b52;font-size:14px}
+.phone article:after{content:"";clear:both;display:block}
+.phone summary{max-width:100%}
+.phone details p{line-height:1.6}
+.critical h3{color:var(--red)}
+.issue h3{color:var(--amber)}
+.result-line{font-size:14px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.phone .row-link{font-weight:630;font-size:16px}
+.csv-layout{display:grid;grid-template-columns:minmax(0,1fr) 31%;gap:24px;align-items:start}
+.csv-layout aside{position:static}
+.csv-main .body{padding:30px 34px}
+.guide .body{padding:23px}
+.guide section+section{margin-top:16px}
+.guide h3,.seal{font-size:18px;font-weight:650;letter-spacing:-.3px}
+.seal{display:flex;align-items:center;gap:8px;color:var(--green)}
+.guide p,.guide li{font-size:14px;line-height:1.56;margin-top:10px;color:#505761}
+.guide ul{padding-left:17px}
+.guide summary,.text-btn{color:#a32b1d;font-size:14px;font-weight:570;margin-top:12px}
+.text-btn{margin:0;text-decoration:underline;text-underline-offset:3px}
+.guide a{display:block;color:#444953;font-size:14px;margin:16px 3px;text-decoration:none}
+.guide a:hover,.text-btn:hover{color:var(--red)}
+.drop{background:#fcfcfd;border:1.5px dashed #b5bbc4;border-radius:16px;margin:23px 0 12px;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:242px;text-align:center;padding:22px}
+.drop.over{background:var(--tint);border-color:var(--red)}
+.drop b{font-size:19px;letter-spacing:-.32px}
+.drop span{font-size:14px;color:var(--muted)}
+.upload{color:var(--red);margin-bottom:9px}
+.drop .btn{margin-top:19px;min-width:170px}
+#import>.note{text-align:center}
+.import-options,.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:22px 0 8px}
+.import-options{border-top:1px solid var(--rule);padding-top:18px}
+.import-options label,.map label,.filter label{font-size:14px;font-weight:580}
+.csv-layout select{display:block;margin-top:6px;padding:10px 24px 10px 11px;font-size:15px;font-weight:440;min-width:0}
+.map{gap:11px;max-height:465px;overflow:auto;padding:5px;margin-inline:-5px}
+.mapping-row{padding:11px 13px;border:1px solid var(--rule);border-radius:11px}
+.mapping-row.used{background:#f6f7f9;border-color:#cdd3da}
+.mapping-row span{display:flex;gap:7px;align-items:baseline}
+.mapping-row small{color:var(--muted)}
+.mapping-row b{font-weight:610}
+.mapping-row select{background:#fff}
+.mode{display:flex;gap:12px;align-items:flex-start;margin-top:20px;font-size:15px}
+.mode input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--red);flex:none}
+.mode span.hint{margin-top:2px}
+.warning{margin-top:15px;padding:12px 15px;font-size:14px;line-height:1.5;border-radius:10px;color:#784213;background:#fff3dd;overflow-wrap:anywhere}
+.warning p+p{margin-top:5px}
+#reopen,.filter,#pager,.match-head,.proof>div{display:flex;gap:12px;align-items:center;justify-content:space-between}
+#file-status,#reopen{font-size:14px;margin-top:15px;color:var(--muted)}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 14px;padding:18px 0;background:var(--base);border-radius:14px}
+.totals>div{display:flex;flex-direction:column;gap:2px;padding:0 18px;font-size:13px;color:var(--muted);line-height:1.3}
+.totals>div+div{border-left:1px solid #d5d9de}
+.totals b{font-size:30px;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
+.totals>div:first-child b{color:var(--red)}
+#outcome{font-size:15px}
+.filter{padding:20px 0 12px;border-top:1px solid var(--rule);margin-top:22px}
+.filter select{margin:0;width:auto}
+.match{border:1px solid #dfe2e7;border-radius:15px;padding:18px;margin-top:10px;break-inside:avoid}
+.match h3{font-size:18px}
+.match .rows{font-size:14px;margin-top:6px;color:var(--muted)}
+.chain{padding:5px 10px;background:#fff0d6;color:#80501b;border-radius:8px;font-size:13px;font-weight:600}
+.proof{margin-top:11px;font-size:14px}
+.proof>div{align-items:flex-start;justify-content:flex-start;border-top:1px solid var(--rule);padding:10px 0 2px}
+.proof>div+div{margin-top:6px}
+.proof b{flex-basis:46%;flex-shrink:0;font-weight:590}
+.proof span{overflow-wrap:anywhere}
+#pager{font-size:14px;margin-top:19px}
+#filter{scroll-margin-top:12px}
+#cards{margin-bottom:8px}
+#map-error{scroll-margin:20px}
+@media(max-width:1050px){.csv-layout{gap:18px}.csv-main .body,.guide .body{padding:20px}.phone .pills span{padding-inline:9px}.map{gap:9px}}
+@media(max-width:870px){.csv-layout{display:flex;flex-direction:column}.csv-main,.guide{width:100%}.csv-layout .body{padding:23px}.phone .pills span{padding-inline:12px}}
+@media(max-width:625px){
+.csv-layout .body{padding:19px 16px}.csv-layout{gap:13px}.drop{min-height:190px;padding:16px 8px;margin:16px 0 12px}.drop b{font-size:16px}.drop span{font-size:13px}.upload{height:36px;width:36px}.drop .btn{margin-top:14px}
+.import-options,.map{grid-template-columns:minmax(0,1fr);gap:10px}
+.csv-layout select{font-size:16px}.map{max-height:380px}.mapping-row{padding:9px 10px}.totals>div{font-size:12px;padding:0 9px}.totals b{font-size:24px}
+#result .export{display:flex;gap:9px;justify-content:flex-start}
+.match{padding:14px}.proof>div{display:block}.proof span{display:block;font-size:13px;color:var(--muted)}
+#reopen,.filter,.csv-layout .switch{flex-wrap:wrap}.filter select{width:100%}
+.csv-layout .switch .btn,#reopen .btn{font-size:13px;padding:10px}
+.phone .pills{display:grid;grid-template-columns:1fr 1fr}.phone .pills span{padding:9px 4px;gap:5px}
+.phone .clear-mark{float:none;margin:10px 0 0}.phone details{margin-top:9px}.phone .how{margin:0 0 12px}
+.phone .expected{font-size:14px}
+}
+@media print{.how,#import,#mapping,.csv-layout aside,.filter,#pager,#demo-msg{display:none!important}.csv-layout{display:block}.phone .result-line{font-size:10pt;padding:2pt 0;break-inside:avoid}.phone .row-link{font-size:11pt}#output .entry{break-inside:avoid}}</style></head>
+<body class="phone"><header><div class="wrap bar">
+<div class="brand"><svg width="35" height="32" fill="#c13221" viewBox="0 0 36 32" aria-hidden="true"><path d="M1 29 13 3h8L9 29H1Zm12 0L24 5l11 24h-8l-3.1-7.5L20.5 29Z"/></svg><span>AutoBIT<b>24</b></span></div>
+<div class="tools"><button class="plain" id="demo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z M9 8h6M9 12h6M9 16h3"/></svg><span>Пример</span></button><button class="btn" id="results"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z M14 3v5h4M9 12h6M9 16h4"/></svg>Мой отчёт</button></div></div></header>
+<main class="wrap"><div class="hero"><div><h1>Проверка телефонии <span>Битрикс24</span></h1><p>Пройдите 16 сценариев от первого звонка до перезвона. Узнайте, где теряются обращения, и скачайте план исправлений для команды.</p></div><svg class="art" viewBox="0 0 336 182" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#c6cbd1"/></pattern></defs>
+<path d="M5 24h321v134H5z" fill="url(#dots)"/>
+<path d="M15 120h25q12 0 12-12V73q0-12 12-12h25M236 121h44q11 0 11-11V78q0-12 12-12h17" stroke="#9ba0a7" stroke-width="2" stroke-dasharray="4 5"/>
+<g transform="translate(82 9) rotate(-10 52 82)">
+<rect x="4" y="5" width="99" height="160" fill="#cdd1d6" rx="17"/>
+<rect width="99" height="160" fill="#30353c" rx="17"/>
+<rect x="6" y="6" width="87" height="148" fill="#fff" rx="12"/>
+<path d="M34 6h31v3q0 5-6 5H40q-6 0-6-5Z" fill="#30353c"/>
+<circle cx="49" cy="68" r="31" fill="#fce8e4"/>
+<path fill="#c13221" d="M33 53c3-4 7-5 10 0l4 7c1 2-1 4-4 6 2 5 6 9 11 11 3-4 5-5 7-4l6 4c6 4-2 12-7 11-13-2-29-17-30-29Z"/>
+<path d="M54 57q7 1 8 8m-8-15q13 1 15 15" stroke="#c13221" stroke-width="3"/>
+<path d="M28 115h43" stroke="#343940" stroke-width="5"/><path d="M36 125h27" stroke="#c2c7ce" stroke-width="4"/><path d="M36 146h27" stroke="#464b52" stroke-width="3"/></g>
+<g transform="translate(159 48) rotate(7 58 45)">
+<rect x="3" y="5" width="120" height="79" rx="14" fill="#d2d6dc"/>
+<path d="M14 0h92q14 0 14 14v50q0 14-14 14H47L23 94V78H14Q0 78 0 64V14Q0 0 14 0Z" fill="#fff" stroke="#333940" stroke-width="2.4"/>
+<path d="M16 39v3m8-11v18m8-26v33m8-23v14m8-11v8m8-24v40m8-34v29m8-21v12m8-21v30m8-24v17m8-12v7m8-5v3" stroke="#c13221" stroke-width="4"/></g>
+<circle cx="256" cy="50" r="25" fill="#c13221" stroke="#f5f6f8" stroke-width="4"/><path d="m246 50 7 7 13-15" stroke="#fff" stroke-width="4"/>
+</svg></div>
+<noscript><p>Для интерактивного режима и экспорта включите JavaScript в браузере.</p></noscript>
+
+<div id="demo-msg" hidden>Открыт учебный пример. Все отметки условные. <button id="fresh">Начать заново</button></div>
+<div class="layout" id="workspace">
+<aside><div class="menu"><div class="card side">
+<div class="meter"><div><b>Заполнено</b><span id="counter"></span></div><progress id="progress" aria-label="Заполнено вопросов" max="1" value="0"></progress></div>
+<nav aria-label="Разделы"><button data-go="0"><span class="num">1</span><span>Карточка клиента</span><span class="count"></span></button><button data-go="1"><span class="num">2</span><span>Маршрутизация</span><span class="count"></span></button><button data-go="2"><span class="num">3</span><span>Пропуски и перезвон</span><span class="count"></span></button><button data-go="3"><span class="num">4</span><span>История и контроль</span><span class="count"></span></button></nav><select id="jump" aria-label="Перейти к разделу"><option value="0">1. Карточка клиента</option><option value="1">2. Маршрутизация</option><option value="2">3. Пропуски и перезвон</option><option value="3">4. История и контроль</option><option value="report" disabled>Мой отчёт</option></select>
+</div>
+<div class="privacy"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><p>Ответы остаются в этой вкладке. Скачайте результат до перезагрузки страницы. Используйте учебные звонки. Инструмент не подключается к CRM или АТС.</p></div>
+<button id="reset" class="plain"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Сбросить ответы</button></div></aside>
+<div>
+<div class="card body" id="editor"><details class="how"><summary>Как выбрать статус</summary><p>«Совпало» — результат соответствует договорённости. «Критично» — вызов потерян, недоступен или попал не тому сотруднику. «Замечание» — есть отклонение, но работу можно продолжить. «Вне задачи» — сценарий не предусмотрен в проекте. Оставьте без отметки всё, что пока не проверяли.</p></details><section class="group" id="sec-0"><div class="topline">Раздел 1 из 4</div><h2 tabindex="-1">Карточка клиента</h2><p class="lead">Возьмите два учебных номера и тестовую линию. До звонка запишите, кто должен ответить, в какой карточке ждать событие и сколько времени отведено на обработку.</p><article id="p01"><fieldset aria-describedby="hint01 expect01"><legend class="q"><span class="n">01</span> Новый клиент</legend>
+<p class="hint" id="hint01">Позвоните с учебного номера, которого пока нет в CRM. Ответьте и завершите разговор.</p><p class="expected" id="expect01"><b>Ожидаемый результат.</b> В детализации есть принятый вызов. В CRM видно одно обращение, его источник и ответственного по вашему правилу.</p>
+<div class="pills"><label><input autocomplete="off" type="radio" name="p01" value="ok"><span>Совпало</span></label><label><input autocomplete="off" type="radio" name="p01" value="critical"><span>Критично</span></label><label><input autocomplete="off" type="radio" name="p01" value="issue"><span>Замечание</span></label><label><input autocomplete="off" type="radio" name="p01" value="skip"><span>Вне задачи</span></label></div></fieldset><button class="clear-mark" hidden>Снять отметку</button>
+<details><summary>Что проверить при расхождении</summary><p>Сопоставьте маршрут линии, правила создания карточек и назначение ответственного. Повторите тест с новым номером.<br><b>Администратор CRM</b></p></details></article><article id="p02"><fieldset aria-describedby="hint02 expect02"><legend class="q"><span class="n">02</span> Знакомый номер в другом формате</legend>
+<p class="hint" id="hint02">Сохраните учебный номер в карточке в привычном формате. Позвоните с него и проверьте, как он пришёл от оператора.</p><p class="expected" id="expect02"><b>Ожидаемый результат.</b> Звонок связан с нужным контактом. Различия в пробелах, скобках и согласованной записи кода страны не создали дубль.</p>
+<div class="pills"><label><input autocomplete="off" type="radio" name="p02" value="ok"><span>Совпало</span></label><label><input autocomplete="off" type="radio" name="p02" value="critical"><span>Критично</span></label><label><input autocomplete="off" type="radio" name="p02" value="issue"><span>Замечание</span></label><label><input autocomplete="off" type="radio" name="p02" value="skip"><span>Вне задачи</span></label></div></fieldset><button class="clear-mark" hidden>Снять отметку</button>
+<details><summary>Что проверить при расхождении</summary><p>Сверьте полное значение номера до и после преобразования. Проверьте повторный поиск в существующих контактах.<br><b>Администратор CRM</b></p></details></article><article id="p03"><fieldset aria-describedby="hint03 expect03"><legend class="q"><span class="n">03</span> Общий номер двух контактов</legend>
+<p class="hint" id="hint03">Привяжите один тестовый рабочий телефон к двум учебным контактам. Позвоните с него.</p><p class="expected" id="expect03"><b>Ожидаемый результат.</b> Сотрудник видит неоднозначность или предусмотренный общий контакт. Система не относит разговор к случайному человеку.</p>
+<div class="pills"><label><input autocomplete="off" type="radio" name="p03" value="ok"><span>Совпало</span></label><label><input autocomplete="off" type="radio" name="p03" value="critical"><span>Критично</span></label><label><input autocomplete="off" type="radio" name="p03" value="issue"><span>Замечание</span></label><label><input autocomplete="off" type="radio" name="p03" value="skip"><span>Вне задачи</span></label></div></fieldset><button class="clear-mark" hidden>Снять отметку</button>
+<details><summary>Что проверить при расхождении</summary><p>Определите правило для общей линии. Дайте менеджеру способ уточнить клиента до привязки разговора.<br><b>Руководитель продаж</b></p></details></article><article id="p04"><fieldset aria-describedby="hint04 expect04"><legend class="q"><span class="n">04</span> Две активные сделки</legend>
+<p class="hint" id="hint04">Создайте для учебного контакта две сделки по разным заказам. Позвоните по поводу одной из них.</p><p class="expected" id="expect04"><b>Ожидаемый результат.</b> Разговор можно найти у нужного клиента и связать с выбранным заказом. Вторая сделка не изменилась без основания.</p>
+<div class="pills"><label><input autocomplete="off" type="radio" name="p04" value="ok"><span>Совпало</span></label><label><input autocomplete="off" type="radio" name="p04" value="critical"><span>Критично</span></label><label><input autocomplete="off" type="radio" name="p04" value="issue"><span>Замечание</span></label><label><input autocomplete="off" type="radio" name="p04" value="skip"><span>Вне задачи</span></label></div></fieldset><button class="clear-mark" hidden>Снять отметку</button>
+<details><summary>Что проверить при расхождении</summary><p>Согласуйте порядок выбора сделки. Проверьте, что смена ответственного или стадии затрагивает только выбранную запись.<br><b>Администратор CRM</b></p></details></article></section><section class="group" id="sec-1"><div class="topline">Раздел 2 из 4</div><h2 tabindex="-1">Маршрутизация</h2><p class="lead">Договоритесь с двумя сотрудниками об учебном вызове. Рядом откройте журнал оператора, детализацию звонков и карточку клиента.</p><article id="p05"><fieldset aria-describedby="hint05 expect05"><legend class="q"><span class="n">05</span> Дежурный и рабочая очередь</legend>
+<p class="hint" id="hint05">Сделайте вызов в рабочее время. Попросите первого дежурного пропустить вызов, а следующего принять.</p><p class="expected" id="expect05"><b>Ожидаемый результат.</b> Вызов дошёл до следующего сотрудника. Итоговый разговор не породил лишнюю задачу о пропущенном звонке.</p>
+<div class="pills"><label><input autocomplete="off" type="radio" name="p05" value="ok"><span>Совпало</span></label><label><input autocomplete="off" type="radio" name="p05" value="critical"><span>Критично</span></label><label><input autocomplete="off" type="radio" name="p05" value="issue"><span>Замечание</span></label><label><input autocomplete="off" type="radio" name="p05" value="skip"><span>Вне задачи</span></label></div></fieldset><button class="clear-mark" hidden>Снять отметку</button>
+<details><summary>Что проверить при расхождении</summary><p>Сверьте очередь, время ожидания и общий итог звонка после ответа второго сотрудника.<br><b>Администратор телефонии</b></p></details></article><article id="p06"><fieldset aria-describedby="hint06 expect06"><legend class="q"><span class="n">06</span> Ответственный недоступен</legend>
+<p class="hint" id="hint06">На тестовой линии воспроизведите звонок клиентского контакта, когда закреплённый менеджер отсутствует.</p><p class="expected" id="expect06"><b>Ожидаемый результат.</b> Сработал резервный маршрут. Понятно, кто ответил и за кем остаётся работа по сделке.</p>
+<div class="pills"><label><input autocomplete="off" type="radio" name="p06" value="ok"><span>Совпало</span></label><label><input autocomplete="off" type="radio" name="p06" value="critical"><span>Критично</span></label><label><input autocomplete="off" type="radio" name="p06" value="issue"><span>Замечание</span></label><label><input autocomplete="off" type="radio" name="p06" value="skip"><span>Вне задачи</span></label></div></fieldset><button class="clear-mark" hidden>Снять отметку</button>
+<details><summary>Что проверить при расхождении</summary><p>Назначьте резерв на время отсутствия. Проверьте, что после ответа не теряется история обращения.<br><b>Руководитель продаж</b></p></details></article><article id="p07"><fieldset aria-describedby="hint07 expect07"><legend class="q"><span class="n">07</span> Перевод между сотрудниками</legend>
+<p class="hint" id="hint07">Первый сотрудник принимает звонок и переводит его второму. Сопоставьте время и идентификаторы связанных частей вызова.</p><p class="expected" id="expect07"><b>Ожидаемый результат.</b> Второй сотрудник получил разговор. Если у звонка несколько записей, команда видит один запрос без повторных задач и сделок.</p>
+<div class="pills"><label><input autocomplete="off" type="radio" name="p07" value="ok"><span>Совпало</span></label><label><input autocomplete="off" type="radio" name="p07" value="critical"><span>Критично</span></label><label><input autocomplete="off" type="radio" name="p07" value="issue"><span>Замечание</span></label><label><input autocomplete="off" type="radio" name="p07" value="skip"><span>Вне задачи</span></label></div></fieldset><button class="clear-mark" hidden>Снять отметку</button>
+<details><summary>Что проверить при расхождении</summary><p>Сверьте связь между частями перевода и условия запуска автоматизации. Не определяйте перевод только по совпадению номера.<br><b>Администратор телефонии</b></p></details></article><article id="p08"><fieldset aria-describedby="hint08 expect08"><legend class="q"><span class="n">08</span> Вне рабочего времени</legend>
+<p class="hint" id="hint08">Проверьте журнал учебного вызова после закрытия или смоделируйте этот маршрут на отдельной линии.</p><p class="expected" id="expect08"><b>Ожидаемый результат.</b> Клиент слышит согласованный ответ. Понятно, куда попадёт обращение и кто разберёт его в следующую смену.</p>
+<div class="pills"><label><input autocomplete="off" type="radio" name="p08" value="ok"><span>Совпало</span></label><label><input autocomplete="off" type="radio" name="p08" value="critical"><span>Критично</span></label><label><input autocomplete="off" type="radio" name="p08" value="issue"><span>Замечание</span></label><label><input autocomplete="off" type="radio" name="p08" value="skip"><span>Вне задачи</span></label></div></fieldset><button class="clear-mark" hidden>Снять отметку</button>
+<details><summary>Что проверить при расхождении</summary><p>Сверьте график, часовой пояс, исключения для выходных и исполнителя утренней очереди.<br><b>Администратор телефонии</b></p></details></article></section><section class="group" id="sec-2"><div class="topline">Раздел 3 из 4</div><h2 tabindex="-1">Пропуски и перезвон</h2><p class="lead">Сначала дождитесь итоговой статистики вызова. Закрытое дело в CRM само по себе не подтверждает разговор. Если результата ещё нет, оставьте пункт без отметки.</p><article id="p09"><fieldset aria-describedby="hint09 expect09"><legend class="q"><span class="n">09</span> Никто не ответил</legend>
+<p class="hint" id="hint09">Позвоните на тестовую линию и дождитесь завершения вызова без ответа всей очереди.</p><p class="expected" id="expect09"><b>Ожидаемый результат.</b> Пропуск есть в детализации и в рабочем списке. Назначены исполнитель и срок обратного звонка.</p>
+<div class="pills"><label><input autocomplete="off" type="radio" name="p09" value="ok"><span>Совпало</span></label><label><input autocomplete="off" type="radio" name="p09" value="critical"><span>Критично</span></label><label><input autocomplete="off" type="radio" name="p09" value="issue"><span>Замечание</span></label><label><input autocomplete="off" type="radio" name="p09" value="skip"><span>Вне задачи</span></label></div></fieldset><button class="clear-mark" hidden>Снять отметку</button>
+<details><summary>Что проверить при расхождении</summary><p>Сопоставьте итог вызова с правилом постановки дела. Проверьте исполнителя, срок и уведомление на новой попытке.<br><b>Администратор CRM</b></p></details></article><article id="p10"><fieldset aria-describedby="hint10 expect10"><legend class="q"><span class="n">10</span> Два пропуска подряд</legend>
+<p class="hint" id="hint10">Сделайте два отдельных вызова с одного учебного номера до перезвона. Сверьте обе попытки по времени.</p><p class="expected" id="expect10"><b>Ожидаемый результат.</b> Сохранились оба события. Число открытых дел соответствует согласованному правилу повторов, а ответственные не конкурируют.</p>
+<div class="pills"><label><input autocomplete="off" type="radio" name="p10" value="ok"><span>Совпало</span></label><label><input autocomplete="off" type="radio" name="p10" value="critical"><span>Критично</span></label><label><input autocomplete="off" type="radio" name="p10" value="issue"><span>Замечание</span></label><label><input autocomplete="off" type="radio" name="p10" value="skip"><span>Вне задачи</span></label></div></fieldset><button class="clear-mark" hidden>Снять отметку</button>
+<details><summary>Что проверить при расхождении</summary><p>Отличите повтор события от нового звонка. Согласуйте, когда сохранять одно дело и когда создавать новое.<br><b>Руководитель продаж</b></p></details></article><article id="p11"><fieldset aria-describedby="hint11 expect11"><legend class="q"><span class="n">11</span> Перезвонили, но не дозвонились</legend>
+<p class="hint" id="hint11">Из учебной карточки перезвоните на согласованный тестовый номер. На другом конце не отвечайте.</p><p class="expected" id="expect11"><b>Ожидаемый результат.</b> В истории видна неудачная попытка. Обращение остаётся на контроле с понятным следующим шагом.</p>
+<div class="pills"><label><input autocomplete="off" type="radio" name="p11" value="ok"><span>Совпало</span></label><label><input autocomplete="off" type="radio" name="p11" value="critical"><span>Критично</span></label><label><input autocomplete="off" type="radio" name="p11" value="issue"><span>Замечание</span></label><label><input autocomplete="off" type="radio" name="p11" value="skip"><span>Вне задачи</span></label></div></fieldset><button class="clear-mark" hidden>Снять отметку</button>
+<details><summary>Что проверить при расхождении</summary><p>Отделите попытку связи от состоявшегося разговора. Настройте повторное действие или согласованную причину завершения.<br><b>Руководитель продаж</b></p></details></article><article id="p12"><fieldset aria-describedby="hint12 expect12"><legend class="q"><span class="n">12</span> Успешный обратный звонок</legend>
+<p class="hint" id="hint12">Повторите исходящий вызов и примите его. Проверьте результат у клиента и у сотрудника после обновления журнала.</p><p class="expected" id="expect12"><b>Ожидаемый результат.</b> В истории есть исходящий разговор. Напоминание по обработанному пропуску снято, другие обращения остались на месте.</p>
+<div class="pills"><label><input autocomplete="off" type="radio" name="p12" value="ok"><span>Совпало</span></label><label><input autocomplete="off" type="radio" name="p12" value="critical"><span>Критично</span></label><label><input autocomplete="off" type="radio" name="p12" value="issue"><span>Замечание</span></label><label><input autocomplete="off" type="radio" name="p12" value="skip"><span>Вне задачи</span></label></div></fieldset><button class="clear-mark" hidden>Снять отметку</button>
+<details><summary>Что проверить при расхождении</summary><p>Уточните способ связи перезвона с исходным пропуском. Проверьте закрытие дела и отмену просроченного напоминания.<br><b>Администратор CRM</b></p></details></article></section><section class="group" id="sec-3"><div class="topline">Раздел 4 из 4</div><h2 tabindex="-1">История и контроль</h2><p class="lead">Сверяйте результат вручную по учебным примерам. Для сценариев со сбоями используйте тестовую среду или обезличенный журнал.</p><article id="p13"><fieldset aria-describedby="hint13 expect13"><legend class="q"><span class="n">13</span> Исходящий номер и линия</legend>
+<p class="hint" id="hint13">Запустите исходящий вызов из карточки. На тестовом аппарате посмотрите, какой номер отображается, затем перезвоните.</p><p class="expected" id="expect13"><b>Ожидаемый результат.</b> Вызов записан за сотрудником и нужным клиентом. Ответный звонок приходит в согласованный отдел.</p>
+<div class="pills"><label><input autocomplete="off" type="radio" name="p13" value="ok"><span>Совпало</span></label><label><input autocomplete="off" type="radio" name="p13" value="critical"><span>Критично</span></label><label><input autocomplete="off" type="radio" name="p13" value="issue"><span>Замечание</span></label><label><input autocomplete="off" type="radio" name="p13" value="skip"><span>Вне задачи</span></label></div></fieldset><button class="clear-mark" hidden>Снять отметку</button>
+<details><summary>Что проверить при расхождении</summary><p>Проверьте выбор исходящей линии для сотрудника, подстановку номера и обратный маршрут.<br><b>Администратор телефонии</b></p></details></article><article id="p14"><fieldset aria-describedby="hint14 expect14"><legend class="q"><span class="n">14</span> Доступ к записи разговора</legend>
+<p class="hint" id="hint14">Если запись предусмотрена, используйте разрешённую учебную запись. Сравните доступ под двумя ролями.</p><p class="expected" id="expect14"><b>Ожидаемый результат.</b> Сотрудник с правом доступа открывает нужное аудио. Роль без права не может его прослушать.</p>
+<div class="pills"><label><input autocomplete="off" type="radio" name="p14" value="ok"><span>Совпало</span></label><label><input autocomplete="off" type="radio" name="p14" value="critical"><span>Критично</span></label><label><input autocomplete="off" type="radio" name="p14" value="issue"><span>Замечание</span></label><label><input autocomplete="off" type="radio" name="p14" value="skip"><span>Вне задачи</span></label></div></fieldset><button class="clear-mark" hidden>Снять отметку</button>
+<details><summary>Что проверить при расхождении</summary><p>Сверьте права на звонки и записи, время готовности файла и правила хранения у оператора.<br><b>Администратор CRM</b></p></details></article><article id="p15"><fieldset aria-describedby="hint15 expect15"><legend class="q"><span class="n">15</span> Задержка статистики</legend>
+<p class="hint" id="hint15">По учебному журналу разберите вызов, итог которого появился позже карточки. Сравните первый и повторный разбор.</p><p class="expected" id="expect15"><b>Ожидаемый результат.</b> До получения итога вызов остаётся на проверке. После уточнения не возникает второй задачи по тому же событию.</p>
+<div class="pills"><label><input autocomplete="off" type="radio" name="p15" value="ok"><span>Совпало</span></label><label><input autocomplete="off" type="radio" name="p15" value="critical"><span>Критично</span></label><label><input autocomplete="off" type="radio" name="p15" value="issue"><span>Замечание</span></label><label><input autocomplete="off" type="radio" name="p15" value="skip"><span>Вне задачи</span></label></div></fieldset><button class="clear-mark" hidden>Снять отметку</button>
+<details><summary>Что проверить при расхождении</summary><p>Добавьте контроль ожидающих событий и повторную сверку. Настройте отдельный разбор случаев, где итог так и не получен.<br><b>Специалист по интеграции</b></p></details></article><article id="p16"><fieldset aria-describedby="hint16 expect16"><legend class="q"><span class="n">16</span> Сверка за смену</legend>
+<p class="hint" id="hint16">Сопоставьте за один интервал три примера — принятый, переведённый и пропущенный с перезвоном.</p><p class="expected" id="expect16"><b>Ожидаемый результат.</b> Каждое обращение объяснимо в журнале и CRM. Отдельно видны части перевода, исходящие попытки и пропуски без ответа.</p>
+<div class="pills"><label><input autocomplete="off" type="radio" name="p16" value="ok"><span>Совпало</span></label><label><input autocomplete="off" type="radio" name="p16" value="critical"><span>Критично</span></label><label><input autocomplete="off" type="radio" name="p16" value="issue"><span>Замечание</span></label><label><input autocomplete="off" type="radio" name="p16" value="skip"><span>Вне задачи</span></label></div></fieldset><button class="clear-mark" hidden>Снять отметку</button>
+<details><summary>Что проверить при расхождении</summary><p>Зафиксируйте период, часовой пояс и единицу подсчёта. Разберите расхождения по каждому вызову до изменения отчёта.<br><b>Руководитель продаж</b></p></details></article></section>
+<div class="switch"><button id="back" class="plain"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Назад</button><button id="next" class="btn primary"><span>Далее</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+</div>
+<section class="card body" id="report" hidden><div class="topline">AutoBIT24 · Битрикс24</div><h2 tabindex="-1">Протокол проверки телефонии</h2><p id="status" role="status"></p><div class="export"><button class="btn primary" id="save"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать TXT</button><button class="btn" id="print"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>Печать / PDF</button><button class="plain" id="edit">К ответам</button></div>
+<p class="notice">В отчёт войдут статусы и рекомендации. Перед отправкой проверьте содержимое.</p><div id="output"></div>
+<div class="switch"><button id="resume" class="plain"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>К ответам</button><button class="btn primary" id="download"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать TXT</button></div></section>
+<div class="after"><a target="_blank" rel="noopener noreferrer" href="https://autobit24.ru/blog/detalizatsiya-zvonkov-kak-poluchit-dannye-o-zvonkah-140/">Как читать детализацию звонков <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Руководство AutoBIT24</span></div></div></div>
+
+</main>
+<footer class="wrap"><span>AutoBIT24</span><a target="_blank" rel="noopener noreferrer" href="https://artemivaschenko2606-web.github.io/AUTOBIT24/bitrix24-audit/">Аудит Битрикс24 за 15 минут <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+<dialog id="dialog" aria-labelledby="modal-title"><h2 id="modal-title"></h2><p id="modal-hint"></p><div class="switch"><button class="btn" id="cancel" autofocus>Отмена</button><button class="btn primary" id="ok">Продолжить</button></div></dialog>
+<script>(() => {
+'use strict';
+const data={
+  "v": 1,
+  "kind": "phone",
+  "slug": "bitrix24-telephony",
+  "title": "Проверка телефонии Битрикс24",
+  "head": "Проверка телефонии",
+  "accent": "Битрикс24",
+  "lead": "Пройдите 16 сценариев от первого звонка до перезвона. Узнайте, где теряются обращения, и скачайте план исправлений для команды.",
+  "guide": "https://autobit24.ru/blog/detalizatsiya-zvonkov-kak-poluchit-dannye-o-zvonkah-140/",
+  "link": "Как читать детализацию звонков",
+  "groups": [
+    {
+      "title": "Карточка клиента",
+      "intro": "Возьмите два учебных номера и тестовую линию. До звонка запишите, кто должен ответить, в какой карточке ждать событие и сколько времени отведено на обработку.",
+      "items": [
+        {
+          "id": "01",
+          "name": "Новый клиент",
+          "action": "Позвоните с учебного номера, которого пока нет в CRM. Ответьте и завершите разговор.",
+          "expected": "В детализации есть принятый вызов. В CRM видно одно обращение, его источник и ответственного по вашему правилу.",
+          "fix": "Сопоставьте маршрут линии, правила создания карточек и назначение ответственного. Повторите тест с новым номером.",
+          "owner": "Администратор CRM",
+          "example": "ok"
+        },
+        {
+          "id": "02",
+          "name": "Знакомый номер в другом формате",
+          "action": "Сохраните учебный номер в карточке в привычном формате. Позвоните с него и проверьте, как он пришёл от оператора.",
+          "expected": "Звонок связан с нужным контактом. Различия в пробелах, скобках и согласованной записи кода страны не создали дубль.",
+          "fix": "Сверьте полное значение номера до и после преобразования. Проверьте повторный поиск в существующих контактах.",
+          "owner": "Администратор CRM",
+          "example": "issue"
+        },
+        {
+          "id": "03",
+          "name": "Общий номер двух контактов",
+          "action": "Привяжите один тестовый рабочий телефон к двум учебным контактам. Позвоните с него.",
+          "expected": "Сотрудник видит неоднозначность или предусмотренный общий контакт. Система не относит разговор к случайному человеку.",
+          "fix": "Определите правило для общей линии. Дайте менеджеру способ уточнить клиента до привязки разговора.",
+          "owner": "Руководитель продаж",
+          "example": "ok"
+        },
+        {
+          "id": "04",
+          "name": "Две активные сделки",
+          "action": "Создайте для учебного контакта две сделки по разным заказам. Позвоните по поводу одной из них.",
+          "expected": "Разговор можно найти у нужного клиента и связать с выбранным заказом. Вторая сделка не изменилась без основания.",
+          "fix": "Согласуйте порядок выбора сделки. Проверьте, что смена ответственного или стадии затрагивает только выбранную запись.",
+          "owner": "Администратор CRM",
+          "example": "ok"
+        }
+      ]
+    },
+    {
+      "title": "Маршрутизация",
+      "intro": "Договоритесь с двумя сотрудниками об учебном вызове. Рядом откройте журнал оператора, детализацию звонков и карточку клиента.",
+      "items": [
+        {
+          "id": "05",
+          "name": "Дежурный и рабочая очередь",
+          "action": "Сделайте вызов в рабочее время. Попросите первого дежурного пропустить вызов, а следующего принять.",
+          "expected": "Вызов дошёл до следующего сотрудника. Итоговый разговор не породил лишнюю задачу о пропущенном звонке.",
+          "fix": "Сверьте очередь, время ожидания и общий итог звонка после ответа второго сотрудника.",
+          "owner": "Администратор телефонии",
+          "example": "ok"
+        },
+        {
+          "id": "06",
+          "name": "Ответственный недоступен",
+          "action": "На тестовой линии воспроизведите звонок клиентского контакта, когда закреплённый менеджер отсутствует.",
+          "expected": "Сработал резервный маршрут. Понятно, кто ответил и за кем остаётся работа по сделке.",
+          "fix": "Назначьте резерв на время отсутствия. Проверьте, что после ответа не теряется история обращения.",
+          "owner": "Руководитель продаж",
+          "example": "ok"
+        },
+        {
+          "id": "07",
+          "name": "Перевод между сотрудниками",
+          "action": "Первый сотрудник принимает звонок и переводит его второму. Сопоставьте время и идентификаторы связанных частей вызова.",
+          "expected": "Второй сотрудник получил разговор. Если у звонка несколько записей, команда видит один запрос без повторных задач и сделок.",
+          "fix": "Сверьте связь между частями перевода и условия запуска автоматизации. Не определяйте перевод только по совпадению номера.",
+          "owner": "Администратор телефонии",
+          "example": "issue"
+        },
+        {
+          "id": "08",
+          "name": "Вне рабочего времени",
+          "action": "Проверьте журнал учебного вызова после закрытия или смоделируйте этот маршрут на отдельной линии.",
+          "expected": "Клиент слышит согласованный ответ. Понятно, куда попадёт обращение и кто разберёт его в следующую смену.",
+          "fix": "Сверьте график, часовой пояс, исключения для выходных и исполнителя утренней очереди.",
+          "owner": "Администратор телефонии",
+          "example": "ok"
+        }
+      ]
+    },
+    {
+      "title": "Пропуски и перезвон",
+      "intro": "Сначала дождитесь итоговой статистики вызова. Закрытое дело в CRM само по себе не подтверждает разговор. Если результата ещё нет, оставьте пункт без отметки.",
+      "items": [
+        {
+          "id": "09",
+          "name": "Никто не ответил",
+          "action": "Позвоните на тестовую линию и дождитесь завершения вызова без ответа всей очереди.",
+          "expected": "Пропуск есть в детализации и в рабочем списке. Назначены исполнитель и срок обратного звонка.",
+          "fix": "Сопоставьте итог вызова с правилом постановки дела. Проверьте исполнителя, срок и уведомление на новой попытке.",
+          "owner": "Администратор CRM",
+          "example": "critical"
+        },
+        {
+          "id": "10",
+          "name": "Два пропуска подряд",
+          "action": "Сделайте два отдельных вызова с одного учебного номера до перезвона. Сверьте обе попытки по времени.",
+          "expected": "Сохранились оба события. Число открытых дел соответствует согласованному правилу повторов, а ответственные не конкурируют.",
+          "fix": "Отличите повтор события от нового звонка. Согласуйте, когда сохранять одно дело и когда создавать новое.",
+          "owner": "Руководитель продаж",
+          "example": "ok"
+        },
+        {
+          "id": "11",
+          "name": "Перезвонили, но не дозвонились",
+          "action": "Из учебной карточки перезвоните на согласованный тестовый номер. На другом конце не отвечайте.",
+          "expected": "В истории видна неудачная попытка. Обращение остаётся на контроле с понятным следующим шагом.",
+          "fix": "Отделите попытку связи от состоявшегося разговора. Настройте повторное действие или согласованную причину завершения.",
+          "owner": "Руководитель продаж",
+          "example": "critical"
+        },
+        {
+          "id": "12",
+          "name": "Успешный обратный звонок",
+          "action": "Повторите исходящий вызов и примите его. Проверьте результат у клиента и у сотрудника после обновления журнала.",
+          "expected": "В истории есть исходящий разговор. Напоминание по обработанному пропуску снято, другие обращения остались на месте.",
+          "fix": "Уточните способ связи перезвона с исходным пропуском. Проверьте закрытие дела и отмену просроченного напоминания.",
+          "owner": "Администратор CRM",
+          "example": "ok"
+        }
+      ]
+    },
+    {
+      "title": "История и контроль",
+      "intro": "Сверяйте результат вручную по учебным примерам. Для сценариев со сбоями используйте тестовую среду или обезличенный журнал.",
+      "items": [
+        {
+          "id": "13",
+          "name": "Исходящий номер и линия",
+          "action": "Запустите исходящий вызов из карточки. На тестовом аппарате посмотрите, какой номер отображается, затем перезвоните.",
+          "expected": "Вызов записан за сотрудником и нужным клиентом. Ответный звонок приходит в согласованный отдел.",
+          "fix": "Проверьте выбор исходящей линии для сотрудника, подстановку номера и обратный маршрут.",
+          "owner": "Администратор телефонии",
+          "example": "ok"
+        },
+        {
+          "id": "14",
+          "name": "Доступ к записи разговора",
+          "action": "Если запись предусмотрена, используйте разрешённую учебную запись. Сравните доступ под двумя ролями.",
+          "expected": "Сотрудник с правом доступа открывает нужное аудио. Роль без права не может его прослушать.",
+          "fix": "Сверьте права на звонки и записи, время готовности файла и правила хранения у оператора.",
+          "owner": "Администратор CRM",
+          "example": "skip"
+        },
+        {
+          "id": "15",
+          "name": "Задержка статистики",
+          "action": "По учебному журналу разберите вызов, итог которого появился позже карточки. Сравните первый и повторный разбор.",
+          "expected": "До получения итога вызов остаётся на проверке. После уточнения не возникает второй задачи по тому же событию.",
+          "fix": "Добавьте контроль ожидающих событий и повторную сверку. Настройте отдельный разбор случаев, где итог так и не получен.",
+          "owner": "Специалист по интеграции",
+          "example": "ok"
+        },
+        {
+          "id": "16",
+          "name": "Сверка за смену",
+          "action": "Сопоставьте за один интервал три примера — принятый, переведённый и пропущенный с перезвоном.",
+          "expected": "Каждое обращение объяснимо в журнале и CRM. Отдельно видны части перевода, исходящие попытки и пропуски без ответа.",
+          "fix": "Зафиксируйте период, часовой пояс и единицу подсчёта. Разберите расхождения по каждому вызову до изменения отчёта.",
+          "owner": "Руководитель продаж",
+          "example": "ok"
+        }
+      ]
+    }
+  ],
+  "states": {
+    "ok": "Совпало",
+    "critical": "Критично",
+    "issue": "Замечание",
+    "skip": "Вне задачи"
+  }
+};
+const id=n=>document.getElementById(n), all=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const set=(key,s)=>id(key).textContent=s;
+const on=(el,fn,ev='click')=>id(el).addEventListener(ev,fn);
+function add(node,tag,text='',cls=''){
+ const e=document.createElement(tag);e.className=cls;e.textContent=text;node.append(e);return e;
+}
+function move(el){
+ el.focus({preventScroll:true});el.scrollIntoView({block:'start',behavior:'instant'});
+}
+function download(name,lines){
+ const csv=name.endsWith('.csv');
+ const url=URL.createObjectURL(new Blob(['\uFEFF',lines.join('\r\n')+'\r\n'],{type:(csv?'text/csv':'text/plain')+';charset=utf-8'}));
+ const a=document.createElement('a');a.download='AutoBIT24-'+name;a.href=url;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+let yes=null;
+function confirmAction(title,hint,label,fn){
+ set('modal-title',title);set('modal-hint',hint);set('ok',label);
+ yes=fn;id('dialog').showModal();
+}
+on('cancel',()=>id('dialog').close());
+on('ok',()=>{const fn=yes;yes=null;id('dialog').close();if(fn)fn()});
+on('dialog',()=>yes=null,'close');
+document.documentElement.classList.add('js');
+const nav=all('nav button'),groups=all('.group');
+const rows=data.groups.flatMap((g,i)=>g.items.map(v=>({...v,group:i,el:id('p'+v.id)})));
+let current=0,demo=false,printWasOpen=false;
+function update(){
+ const s={ok:[],critical:[],issue:[],skip:[],open:[]};
+ for(const r of rows){
+  r.value=r.el.querySelector('input:checked')?.value||'open';
+  s[r.value].push(r);r.el.querySelector('.clear-mark').hidden=r.value==='open';
+ }
+ const marked=rows.length-s.open.length;
+ set('counter',marked+' из '+rows.length);id('progress').max=rows.length;id('progress').value=marked;id('reset').disabled=!marked;
+ nav.forEach((b,i)=>{
+  const items=rows.filter(q=>q.group===i),n=items.filter(q=>q.value!=='open').length;
+  b.classList.toggle('filled',n===items.length);
+  const text=n+'/'+items.length;b.lastElementChild.textContent=text;
+  id('jump').options[i].textContent=(i+1)+'. '+data.groups[i].title+' · '+text;
+ });
+ id('demo-msg').hidden=!demo;
+ id('back').disabled=current===0;id('next').firstElementChild.textContent=current===groups.length-1?'Мой отчёт':'Далее';
+ return s;
+}
+function show(i,scroll=true,r=null){
+ if(!groups[i])return;
+ current=i;id('editor').hidden=false;id('report').hidden=true;id('results').disabled=false;
+ groups.forEach((g,n)=>g.hidden=n!==i);id('jump').value=String(i);
+ nav.forEach((b,n)=>i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+ update();
+ if(scroll)move(r?(r.el.querySelector('input:checked')||r.el.querySelector('input')):groups[i].querySelector('h2'));
+}
+function render(){
+ const s=update(),out=id('output');out.replaceChildren();
+ const scope=rows.length-s.skip.length,n=scope-s.open.length;
+ const next=s.critical[0]||s.issue[0]||s.open[0];
+ const title=r=>r.id+'. '+r.name;
+ let msg=!scope?'Все проверки вне задачи. Результатов нет.':!n?'Проверенных звонков пока нет.':s.critical.length?'Сначала разберите критичные отклонения.':s.issue.length?'Есть замечания для разбора.':s.open.length?'Часть сценариев ещё не проверена.':'Все применимые сценарии совпали с ожиданиями.';
+ const counts='Проверено '+n+' из '+scope+'. Совпало — '+s.ok.length+'. Критично — '+s.critical.length+'. Замечания — '+s.issue.length+'. Без отметки — '+s.open.length+'. Вне задачи — '+s.skip.length+'.';
+ const heading=(demo?'Учебный пример · ':'')+(s.open.length?'Черновик · ':'')+counts;
+ set('status',heading+' '+msg);
+ const lines=['AutoBIT24   /   '+data.title,new Date().toLocaleDateString('ru-RU'),heading,msg];
+ for(const k of ['save','print','download'])id(k).disabled=s.open.length===rows.length;
+ set('resume',next?'К пункту '+next.id:'К проверкам');
+ for(const [key,caption]of [['critical','Критичные отклонения'],['issue','Замечания'],['open','Ещё не проверено']]){
+  if(!s[key].length)continue;
+  const sec=add(out,'section','',key);add(sec,'h3',caption+' · '+s[key].length);lines.push('',caption.toUpperCase());
+  for(const r of s[key]){
+   const entry=add(sec,'div','','entry');
+   const b=add(entry,'button',title(r),'row-link');b.addEventListener('click',()=>show(r.group,true,r));lines.push('',title(r));
+   const parts=key==='open'?[r.action,'Ожидаемый результат. '+r.expected]:[r.fix,'Ответственный — '+r.owner.toLowerCase()+'.','Повторная проверка. '+r.expected];
+   for(const p of parts){add(entry,'p',p);lines.push(p)}
+  }
+ }
+ const sec=add(out,'section');add(sec,'h3','Результаты по сценариям');lines.push('','РЕЗУЛЬТАТЫ ПО СЦЕНАРИЯМ');
+ for(const r of rows){
+  const line=title(r)+' — '+(data.states[r.value]||'Не проверено');add(sec,'p',line,'result-line');lines.push(line);
+ }
+ lines.push('','Оценка по ручным отметкам. Сверьте результат с детализацией вызовов.',data.guide);
+ return {lines,next};
+}
+function report(){
+ render();id('editor').hidden=true;id('report').hidden=false;id('results').disabled=true;id('jump').value='report';
+ nav.forEach(b=>b.removeAttribute('aria-current'));move(id('report').querySelector('h2'));
+}
+function replace(ex){
+ demo=ex;for(const r of rows){
+  for(const el of all('input',r.el))el.checked=ex&&el.value===r.example;
+ }
+ all('details').forEach(e=>e.open=false);
+ show(0,false);if(ex)report();else {id('demo').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function start(ex){
+ if(id('reset').disabled)return replace(ex);
+ confirmAction(ex?'Открыть учебный пример?':'Сбросить все отметки?','Текущие отметки будут удалены. Сначала скачайте отчёт, если он нужен.',ex?'Заменить':'Сбросить',()=>replace(ex));
+}
+rows.forEach(r=>r.el.querySelector('.clear-mark').addEventListener('click',()=>{
+ const field=r.el.querySelector('input:checked');if(field){field.checked=false;field.focus()}update()
+}));
+on('editor',update,'change');
+nav.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+on('jump',e=>show(Number(e.target.value)),'change');on('back',()=>show(current-1));
+on('next',()=>current===groups.length-1?report():show(current+1));
+on('results',report);on('edit',()=>show(current));on('resume',()=>{const {next}=render();show(next?next.group:current,true,next)});
+for(const k of ['save','download'])on(k,()=>{const {lines}=render();if(!id('save').disabled)download('Telephony'+(demo?'-example':'')+'.txt',lines)});
+for(const k of ['demo','fresh','reset'])on(k,()=>start(k==='demo'));
+on('print',()=>window.print());
+window.addEventListener('beforeprint',()=>{printWasOpen=!id('report').hidden;render();id('report').hidden=false});
+window.addEventListener('afterprint',()=>id('report').hidden=!printWasOpen);
+window.addEventListener('pageshow',()=>{update();if(!id('report').hidden)render()});
+show(0,false);
+})();</script></body></html>
