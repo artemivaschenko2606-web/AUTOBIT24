@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5eN8sD0owpSdpRDmzRySJtyrXTr59b5HEOkAGj/f1Bo='; style-src 'sha256-i37VNh8GXhlaskm3o+xh6qHfpkNQ1v7mRxBG9xKOl/0='; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поиск дублей клиентов Битрикс24 по CSV · AutoBIT24</title>
+<meta name="description" content="Найдите совпадения по телефону и электронной почте. Проверьте, какие строки связаны между собой, и скачайте список для разбора.">
+<style>:root{--ink:#202226;--muted:#60656d;--rule:#e3e5e9;--base:#f5f6f8;--red:#c13221;--tint:#fcf0ed;--green:#176d52;--amber:#915510;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--base);-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,p,h1,h2,h3,ul,fieldset,legend{margin:0;padding:0}
+button,select,textarea,input{font:inherit;color:inherit}
+button,select,summary,input[type=radio],label:has(input){cursor:pointer;touch-action:manipulation}
+button{border:none;background:none;padding:0;text-align:inherit}
+button:disabled{opacity:.52;cursor:default}
+button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible,.pills input:focus-visible+span{outline:3px solid #3475cd;outline-offset:3px}
+h1,h2,h3{line-height:1.19}
+h2{font-size:clamp(23px,2.1vw,28px);letter-spacing:-.7px;scroll-margin-top:68px}
+h3{font-size:20px;letter-spacing:-.4px}
+p,li,b,.row-link{overflow-wrap:anywhere}
+[tabindex="-1"]:focus{outline:none}
+.wrap{width:min(1152px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--rule)}
+.bar,.brand,.tools,.btn,.plain,.hero,.meter>div,.switch,.after,footer,.export,.money,.after a,footer a{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{min-height:74px}
+.brand{font-size:23px;font-weight:800;letter-spacing:-1px;gap:8px}
+.brand b,.hero h1 span,.topline,.count{color:var(--red)}
+.icon{width:19px;height:19px;flex-shrink:0;vertical-align:middle}
+.btn,.plain,.after a,footer a{justify-content:center;gap:8px;font-size:14px;line-height:1.3;font-weight:580;text-decoration:none}
+.btn,.plain{min-height:42px}
+.btn{padding:10px 17px;border-radius:10px;border:1px solid #d6d9df;background:white;box-shadow:0 2px 3px #16232308}
+.tools{gap:26px}
+.plain,footer,.after{color:var(--muted)}
+.btn:hover:enabled{background:#f8f9fa;border-color:#aaaeb5}
+.primary{background:var(--red);border-color:transparent;color:#fff}
+.primary:hover:enabled{background:#a42718;border-color:#a42718}
+.plain:enabled:hover,.after a:hover,footer a:hover,.row-link:hover,summary:hover{color:var(--red)}
+.hero{padding:26px 0 29px;min-height:223px;gap:18px}
+.hero h1{font-size:clamp(34px,3.54vw,49px);letter-spacing:-.041em;line-height:1.08;font-weight:750}
+.hero h1 span{display:block}
+.hero p{font-size:17px;color:#525760;max-width:673px;line-height:1.48;margin-top:13px}
+.art{width:30%;max-width:335px;flex:none;margin-right:3%}
+.layout{display:grid;grid-template-columns:26.4% minmax(0,1fr);align-items:start;gap:26px}
+aside{position:sticky;top:17px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:19px;box-shadow:0 2px 3px #1b253004,0 6px 16px #22293603}
+.side{padding:20px 12px 12px}
+.meter{padding:0 10px 18px;font-size:14px;font-variant-numeric:tabular-nums}
+.meter span{color:var(--muted);font-weight:550}
+progress{display:block;appearance:none;width:100%;height:6px;border:0;border-radius:6px;background:#eceef1;margin-top:11px;overflow:hidden}
+progress::-webkit-progress-bar{background:#eceef1}
+progress::-webkit-progress-value{background:var(--red);border-radius:8px}
+progress::-moz-progress-bar{background:var(--red)}
+nav{border-top:1px solid var(--rule);padding-top:12px}
+nav button{display:grid;width:100%;grid-template-columns:25px 1fr auto;gap:10px;align-items:center;border-radius:10px;padding:12px 10px;font-size:14px;font-weight:540;line-height:1.35;color:#3e444d}
+nav button+button{margin-top:3px}
+nav button:hover{background:#f7f8fa}
+.num{height:25px;border:1px solid #dedfe3;border-radius:8px;display:grid;place-items:center;font-size:12px;color:var(--muted);font-weight:650}
+.count{font-size:12px;color:var(--muted);font-weight:450;font-variant-numeric:tabular-nums}
+.filled .num{background:#e5f5ee;color:var(--green);border-color:transparent}
+nav button[aria-current]{background:var(--tint);color:#ab2819;font-weight:640}
+nav button[aria-current] .num{background:var(--red);color:white;border-color:transparent}
+nav button[aria-current] .count{color:#ab2819}
+#jump{display:none}
+.privacy{display:flex;align-items:flex-start;gap:9px;padding:18px 13px 3px;color:var(--muted);font-size:13px;line-height:1.52}
+#reset{margin:0 13px;font-size:13px;font-weight:500}
+.body{padding:29px 35px 24px}
+.topline{font-size:12px;line-height:1.5;text-transform:uppercase;letter-spacing:.085em;font-weight:680;margin-bottom:7px}
+.lead,#status{color:var(--muted);font-size:15px;margin-top:9px;max-width:680px}
+.group article,.cost{margin-top:21px;padding-top:21px;border-top:1px solid var(--rule)}
+.q,.cost b{display:block;line-height:1.4;font-weight:635;letter-spacing:-.22px;font-size:17px}
+fieldset{border:0;min-width:0}
+.hint,details p,.notice,.note{display:block;color:var(--muted);font-size:14px;line-height:1.5;margin-top:5px}
+textarea,.money,select{background:#fcfcfd;border:1px solid #ccd0d5;border-radius:10px;width:100%}
+textarea{display:block;padding:11px 14px;resize:vertical;min-height:75px;margin-top:12px;line-height:1.45;scroll-margin-top:148px}
+textarea:focus,.money:focus-within{outline:3px solid #f9ded9;border-color:var(--red);background:#fff}
+details{margin-top:7px}
+details p{background:var(--base);padding:11px 15px;border-radius:10px}
+summary{font-size:13px;color:var(--muted);font-weight:520;width:max-content}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.pills label{position:relative;display:flex}
+.pills input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;scroll-margin-top:160px}
+.pills span{font-size:14px;font-weight:520;display:flex;align-items:center;gap:8px;justify-content:center;padding:9px 16px;border:1px solid #d8dbe0;border-radius:10px;min-height:42px;line-height:1.27;color:#464b54}
+.pills span:before{content:"";width:12px;height:12px;border:1px solid #b4b8bf;border-radius:50%;flex:none}
+.pills label:hover span{border-color:#9a9fa6;background:#fafafa}
+.pills input:checked+span{--color:var(--red);--bg:var(--tint);background:var(--bg);color:var(--color);border-color:var(--color)}
+.pills input:checked+span:before{background:var(--color);border-color:var(--color);box-shadow:inset 0 0 0 2px var(--bg)}
+.pills input[value=ok]:checked+span{--color:var(--green);--bg:#edf8f2}
+.pills input[value=ask]:checked+span{--color:var(--amber);--bg:#fff6e8}
+.pills input[value=skip]:checked+span{--color:#494e57;--bg:#f4f5f6}
+.switch{border-top:1px solid var(--rule);margin-top:26px;padding-top:21px}
+#next{min-width:124px}
+.after,footer{font-size:13px;padding:20px 4px;flex-wrap:wrap}
+.after a,footer a{color:#414752}
+footer{border-top:1px solid #dddfe3;margin-top:25px!important;padding-bottom:32px}
+#demo-msg{font-size:14px;background:#fff2dc;border-radius:12px;padding:12px 18px;margin-bottom:18px;color:#764918}
+#fresh{text-decoration:underline;text-underline-offset:3px}
+.cost{display:grid;grid-template-columns:1fr 32%;gap:16px;align-items:center}
+.money{padding:10px 14px;gap:7px;color:var(--muted)}
+.money input{min-width:0;width:100%;font-variant-numeric:tabular-nums;border:0;outline:none;background:transparent;color:var(--ink);scroll-margin-top:100px}
+.cost small{display:block;color:var(--red)}
+.money:has(input[aria-invalid=true]){border-color:var(--red)}
+.summary,.budget-result{padding:19px;background:var(--base);border-radius:14px;margin-top:20px;font-variant-numeric:tabular-nums}
+.summary p,.budget-result>p{font-size:14px;color:#474b54;margin-top:6px}
+#delta,.difference{font-weight:630}
+.export{justify-content:flex-start;flex-wrap:wrap;margin-top:20px}
+.export .plain{margin-left:auto}
+.notice{font-size:13px;margin-top:11px}
+#output section{margin-top:22px;border-top:1px solid var(--rule);padding-top:20px}
+#output .budget-result{border-top:none}
+#output h3{margin-bottom:13px}
+.entry+.entry,.row-link+.row-link{margin-top:14px}
+.entry b{font-size:15px;font-weight:620;line-height:1.35}
+.entry p{white-space:pre-wrap;margin-top:4px;color:#424850;font-size:15px}
+.row-link{display:block;color:#444953;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.no h3{color:var(--red)}
+.ask h3,.pending h3{color:var(--amber)}
+#output ul{padding-left:22px}
+#output li{margin-top:10px;font-size:15px}
+#output .note{margin-top:18px}
+dialog{max-width:min(440px,93%);border:0;box-shadow:0 14px 60px #13233432;border-radius:19px;padding:25px;color:var(--ink)}
+dialog h2{font-size:22px}
+dialog p{margin-top:14px;color:var(--muted)}
+dialog::backdrop{background:#14161766}
+html:not(.js) :is(.tools,aside,.switch,.pills,textarea){display:none}
+html:not(.js) .layout{display:block}
+html:not(.js) .group+.group{margin-top:38px}
+@media(max-width:1060px){.layout{grid-template-columns:255px minmax(0,1fr);gap:18px}.body{padding:25px}.art{margin-right:0}.pills span{padding:9px 12px}.hero p{font-size:16px}.side{padding-inline:9px}nav button{padding:11px 8px;gap:8px}}
+@media(max-height:600px){aside{position:static}}
+@media(max-width:870px){
+.layout{display:block}.wrap{max-width:720px}.hero{padding:26px 0;min-height:0}.art{width:25%}.hero h1{font-size:clamp(29px,4.35vw,37px)}
+aside{position:static;margin-bottom:14px}.side{padding:14px 17px;display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,44%);align-items:center;gap:20px}
+nav{display:none}#jump{display:block;font-size:16px;padding:10px 6px;color:var(--ink)}.meter{padding:0}
+.menu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}.side{grid-column:1/-1}.privacy{padding:0 3px;align-self:center}#reset{margin:0;align-self:center}
+}
+@media(max-width:625px){
+.wrap{width:calc(100% - 32px)}.bar{min-height:62px}.brand{font-size:19px;gap:5px}.brand svg{width:26px}.tools{gap:13px}.tools .icon,.art{display:none}
+.tools .btn,.tools .plain{font-size:13px}.tools .btn{min-height:38px;padding:9px 11px}.hero{padding:23px 0 18px}.hero h1{font-size:clamp(25px,6.6vw,34px);line-height:1.13}.hero p{font-size:15px;margin-top:10px}
+.card{border-radius:15px}.side{display:block;padding:14px 15px}.meter{font-size:13px}progress{margin-top:7px}#jump{margin-top:12px}
+.menu{gap:10px}.privacy{font-size:12px;gap:6px}.privacy .icon{width:15px}#reset{width:75px;flex-direction:column;gap:4px;font-size:12px;text-align:center}
+.body{padding:19px 17px}.group article,.cost{padding-top:17px;margin-top:17px}.q,.cost b{font-size:16px}.topline{font-size:11px}.hint,.lead,#status{font-size:14px}
+.pills{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pills span{width:100%;font-size:13px;min-height:44px;padding:8px 5px;gap:6px}.spec .pills label:last-child{grid-column:1/-1}
+.after,footer{gap:8px}.after span{display:none}.cost{display:block}.money{margin-top:10px}.export{display:grid;grid-template-columns:1fr 1fr;gap:8px}.export .btn,.switch .btn{padding-inline:9px;font-size:13px;gap:6px}.export .plain{margin:0;grid-column:1/-1;min-height:30px}
+#output h3{font-size:18px}.switch{gap:9px}.switch .plain{font-size:13px}.btn .icon{width:16px}.summary,.budget-result{padding:14px}
+}
+@media(max-width:370px){.wrap{width:calc(100% - 24px)}.brand{font-size:17px}.brand svg{width:21px}.tools{gap:9px}.tools .btn,.tools .plain{font-size:12px}.tools .btn{padding-inline:8px}.body{padding:18px 13px}.export .icon,.switch .icon{display:none}.hero h1{font-size:24px}.q{font-size:15px}.pills span{font-size:12px}}
+@media print{
+ @page{size:A4;margin:16mm}
+ html,body{background:#fff;color:#161616;font-size:11pt}
+ .wrap{width:100%}.layout{display:block}header,.hero,aside,#editor,.switch,.export,.notice,.after,footer,#demo-msg,dialog,#output .btn{display:none!important}
+ .card{border:0;padding:0;box-shadow:none}.topline{font-size:10pt}h2{font-size:19pt}h3,#output h3{font-size:14pt;margin:0 0 5pt;break-after:avoid}
+ #output section{padding-top:9pt;margin-top:10pt}#output .budget-result{padding:0}#output .entry,.row-link,li,.note,.budget-result{break-inside:avoid}
+ .entry+.entry,.row-link+.row-link{margin-top:7pt}.entry b,.entry p,#output li,#output .row-link,#output p,#status{font-size:10.5pt;line-height:1.36}
+ .row-link{text-decoration:none}.entry p{margin-top:1pt}#status{margin-top:5pt}
+}
+@media print{.acceptance h3+p{break-after:avoid}.acceptance h3{break-after:avoid}.entry b{break-after:avoid}.entry p{widows:3;orphans:3}}
+.phone .n{font-weight:550;font-size:15px;margin-right:5px;color:var(--red);font-variant-numeric:tabular-nums}
+.expected{font-size:14px;color:#3e444d;margin-top:8px;line-height:1.55}
+.expected b{font-weight:600}
+.phone .pills span{padding-inline:13px}
+.pills input[value=issue]:checked+span{--color:var(--amber);--bg:#fff6e8}
+.phone .pills input{scroll-margin-top:210px}
+.clear-mark{float:right;font-size:13px;margin:6px 0 0 8px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.phone .how{margin:0 0 17px}
+.phone .how summary{color:#454b52;font-size:14px}
+.phone article:after{content:"";clear:both;display:block}
+.phone summary{max-width:100%}
+.phone details p{line-height:1.6}
+.critical h3{color:var(--red)}
+.issue h3{color:var(--amber)}
+.result-line{font-size:14px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.phone .row-link{font-weight:630;font-size:16px}
+.csv-layout{display:grid;grid-template-columns:minmax(0,1fr) 31%;gap:24px;align-items:start}
+.csv-layout aside{position:static}
+.csv-main .body{padding:30px 34px}
+.guide .body{padding:23px}
+.guide section+section{margin-top:16px}
+.guide h3,.seal{font-size:18px;font-weight:650;letter-spacing:-.3px}
+.seal{display:flex;align-items:center;gap:8px;color:var(--green)}
+.guide p,.guide li{font-size:14px;line-height:1.56;margin-top:10px;color:#505761}
+.guide ul{padding-left:17px}
+.guide summary,.text-btn{color:#a32b1d;font-size:14px;font-weight:570;margin-top:12px}
+.text-btn{margin:0;text-decoration:underline;text-underline-offset:3px}
+.guide a{display:block;color:#444953;font-size:14px;margin:16px 3px;text-decoration:none}
+.guide a:hover,.text-btn:hover{color:var(--red)}
+.drop{background:#fcfcfd;border:1.5px dashed #b5bbc4;border-radius:16px;margin:23px 0 12px;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:242px;text-align:center;padding:22px}
+.drop.over{background:var(--tint);border-color:var(--red)}
+.drop b{font-size:19px;letter-spacing:-.32px}
+.drop span{font-size:14px;color:var(--muted)}
+.upload{color:var(--red);margin-bottom:9px}
+.drop .btn{margin-top:19px;min-width:170px}
+#import>.note{text-align:center}
+.import-options,.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:22px 0 8px}
+.import-options{border-top:1px solid var(--rule);padding-top:18px}
+.import-options label,.map label,.filter label{font-size:14px;font-weight:580}
+.csv-layout select{display:block;margin-top:6px;padding:10px 24px 10px 11px;font-size:15px;font-weight:440;min-width:0}
+.map{gap:11px;max-height:465px;overflow:auto;padding:5px;margin-inline:-5px}
+.mapping-row{padding:11px 13px;border:1px solid var(--rule);border-radius:11px}
+.mapping-row.used{background:#f6f7f9;border-color:#cdd3da}
+.mapping-row span{display:flex;gap:7px;align-items:baseline}
+.mapping-row small{color:var(--muted)}
+.mapping-row b{font-weight:610}
+.mapping-row select{background:#fff}
+.mode{display:flex;gap:12px;align-items:flex-start;margin-top:20px;font-size:15px}
+.mode input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--red);flex:none}
+.mode span.hint{margin-top:2px}
+.warning{margin-top:15px;padding:12px 15px;font-size:14px;line-height:1.5;border-radius:10px;color:#784213;background:#fff3dd;overflow-wrap:anywhere}
+.warning p+p{margin-top:5px}
+#reopen,.filter,#pager,.match-head,.proof>div{display:flex;gap:12px;align-items:center;justify-content:space-between}
+#file-status,#reopen{font-size:14px;margin-top:15px;color:var(--muted)}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 14px;padding:18px 0;background:var(--base);border-radius:14px}
+.totals>div{display:flex;flex-direction:column;gap:2px;padding:0 18px;font-size:13px;color:var(--muted);line-height:1.3}
+.totals>div+div{border-left:1px solid #d5d9de}
+.totals b{font-size:30px;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
+.totals>div:first-child b{color:var(--red)}
+#outcome{font-size:15px}
+.filter{padding:20px 0 12px;border-top:1px solid var(--rule);margin-top:22px}
+.filter select{margin:0;width:auto}
+.match{border:1px solid #dfe2e7;border-radius:15px;padding:18px;margin-top:10px;break-inside:avoid}
+.match h3{font-size:18px}
+.match .rows{font-size:14px;margin-top:6px;color:var(--muted)}
+.chain{padding:5px 10px;background:#fff0d6;color:#80501b;border-radius:8px;font-size:13px;font-weight:600}
+.proof{margin-top:11px;font-size:14px}
+.proof>div{align-items:flex-start;justify-content:flex-start;border-top:1px solid var(--rule);padding:10px 0 2px}
+.proof>div+div{margin-top:6px}
+.proof b{flex-basis:46%;flex-shrink:0;font-weight:590}
+.proof span{overflow-wrap:anywhere}
+#pager{font-size:14px;margin-top:19px}
+#filter{scroll-margin-top:12px}
+#cards{margin-bottom:8px}
+#map-error{scroll-margin:20px}
+@media(max-width:1050px){.csv-layout{gap:18px}.csv-main .body,.guide .body{padding:20px}.phone .pills span{padding-inline:9px}.map{gap:9px}}
+@media(max-width:870px){.csv-layout{display:flex;flex-direction:column}.csv-main,.guide{width:100%}.csv-layout .body{padding:23px}.phone .pills span{padding-inline:12px}}
+@media(max-width:625px){
+.csv-layout .body{padding:19px 16px}.csv-layout{gap:13px}.drop{min-height:190px;padding:16px 8px;margin:16px 0 12px}.drop b{font-size:16px}.drop span{font-size:13px}.upload{height:36px;width:36px}.drop .btn{margin-top:14px}
+.import-options,.map{grid-template-columns:minmax(0,1fr);gap:10px}
+.csv-layout select{font-size:16px}.map{max-height:380px}.mapping-row{padding:9px 10px}.totals>div{font-size:12px;padding:0 9px}.totals b{font-size:24px}
+#result .export{display:flex;gap:9px;justify-content:flex-start}
+.match{padding:14px}.proof>div{display:block}.proof span{display:block;font-size:13px;color:var(--muted)}
+#reopen,.filter,.csv-layout .switch{flex-wrap:wrap}.filter select{width:100%}
+.csv-layout .switch .btn,#reopen .btn{font-size:13px;padding:10px}
+.phone .pills{display:grid;grid-template-columns:1fr 1fr}.phone .pills span{padding:9px 4px;gap:5px}
+.phone .clear-mark{float:none;margin:10px 0 0}.phone details{margin-top:9px}.phone .how{margin:0 0 12px}
+.phone .expected{font-size:14px}
+}
+@media print{.how,#import,#mapping,.csv-layout aside,.filter,#pager,#demo-msg{display:none!important}.csv-layout{display:block}.phone .result-line{font-size:10pt;padding:2pt 0;break-inside:avoid}.phone .row-link{font-size:11pt}#output .entry{break-inside:avoid}}</style></head>
+<body class="duplicates"><header><div class="wrap bar">
+<div class="brand"><svg width="35" height="32" fill="#c13221" viewBox="0 0 36 32" aria-hidden="true"><path d="M1 29 13 3h8L9 29H1Zm12 0L24 5l11 24h-8l-3.1-7.5L20.5 29Z"/></svg><span>AutoBIT<b>24</b></span></div>
+<div class="tools"><button class="plain" id="demo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z M9 8h6M9 12h6M9 16h3"/></svg><span>Пример</span></button><button class="btn" id="sample"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Образец CSV</span></button></div></div></header>
+<main class="wrap"><div class="hero"><div><h1>Поиск дублей клиентов <span>по выгрузке CSV</span></h1><p>Найдите совпадения по телефону и электронной почте. Проверьте, какие строки связаны между собой, и скачайте список для разбора.</p></div><svg class="art" viewBox="0 0 336 182" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#c6cbd1"/></pattern></defs>
+<path d="M5 24h321v134H5z" fill="url(#dots)"/>
+<path d="M14 110h20q10 0 10-10V75q0-10 10-10h35m138 40h58q10 0 10-10V75q0-10 10-10h15" stroke="#999fa6" stroke-dasharray="4 5" stroke-width="2"/>
+<g transform="translate(71 25) rotate(-10 71 50)"><rect x="3" y="6" width="149" height="92" rx="12" fill="#d4d7db"/><rect width="149" height="92" rx="12" fill="#fff" stroke="#676f79" stroke-width="2"/>
+<circle cx="34" cy="33" r="12" fill="#9ea5ae"/><path d="M14 65a20 18 0 0 1 40 0Z" fill="#9ea5ae"/>
+<path d="M69 28h52" stroke="#30353c" stroke-width="6"/><path d="M69 44h63m-63 13h39" stroke="#a2aab5" stroke-width="4"/></g>
+<g transform="translate(121 64) rotate(8 72 45)"><rect x="3" y="6" width="149" height="92" rx="12" fill="#d4d7db"/><rect width="149" height="92" rx="12" fill="#fff" stroke="#30353c" stroke-width="2.5"/>
+<circle cx="34" cy="33" r="12" fill="#c13221"/><path d="M14 65a20 18 0 0 1 40 0Z" fill="#c13221"/>
+<path d="M69 28h52" stroke="#30353c" stroke-width="6"/><path d="M69 44h63m-63 13h39" stroke="#a2aab5" stroke-width="4"/>
+<path d="M16 78h114" stroke="#e2e4e6" stroke-width="4"/></g>
+<path d="M265 70l26 24" stroke="#30353c" stroke-width="12"/><circle cx="244" cy="50" r="30" fill="#fff" stroke="#c13221" stroke-width="7"/><path d="M233 45h22m-22 10h22" stroke="#c13221" stroke-width="4"/>
+</svg></div>
+<noscript><p>Для интерактивного режима и экспорта включите JavaScript в браузере.</p></noscript>
+<div class="csv-layout">
+<div class="csv-main">
+<section class="card body" id="import">
+ <div class="topline">Шаг 1 из 3</div>
+ <h2 tabindex="-1">Выберите выгрузку</h2>
+ <p class="lead">Подготовьте CSV с заголовками. Достаточно столбца телефона или почты. Номер карточки можно добавить для учёта повторных строк.</p>
+ <div class="drop" id="drop">
+ <svg class="upload" width="48" height="48" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M27 5H12a3 3 0 0 0-3 3v32a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3V17ZM27 5v12h12"/><path d="M24 35V21m-6 7 6-7 6 7"/></svg>
+ <b>Перетащите CSV сюда</b><span>До 5 МиБ и 30 000 записей</span>
+ <button class="btn primary" id="choose">Выбрать CSV</button>
+ <input id="file" type="file" accept=".csv,text/csv,.tsv,text/tab-separated-values" autocomplete="off" hidden>
+ </div>
+ <p class="note">Нет выгрузки под рукой? <button class="text-btn" id="try">Взять учебный пример</button></p>
+ <div class="import-options" id="options">
+  <label for="enc">Кодировка<select id="enc"><option value="auto">Автоматически</option><option value="utf-8">UTF-8</option><option value="windows-1251">Windows-1251</option><option value="utf-16le">UTF-16 LE</option><option value="utf-16be">UTF-16 BE</option></select></label>
+  <label for="sep">Разделитель<select id="sep"><option value="auto">Автоматически</option><option value=";">Точка с запятой</option><option value=",">Запятая</option><option value="tab">Табуляция</option></select></label>
+ </div>
+ <p id="file-status" role="status"></p>
+ <div id="issue" class="warning" role="alert" hidden></div>
+ <div id="reopen" hidden><button class="btn" id="again">Применить параметры</button><button class="text-btn" id="drop-file">Очистить данные</button></div>
+</section>
+<section class="card body" id="mapping" hidden>
+ <div class="topline">Шаг 2 из 3</div><h2 tabindex="-1">Проверьте столбцы</h2>
+ <p class="lead" id="overview"></p>
+ <p class="hint">Сверьте назначение полей. Можно выбрать несколько телефонов и адресов. Оставьте ID только для уникального номера карточки одной сущности.</p>
+ <div class="map" id="map"></div>
+ <label class="mode"><input id="ru" type="checkbox" checked autocomplete="off"><span><b>Российские номера</b><span class="hint">Сопоставлять 8 и +7 в начале номера из 11 цифр. К десяти цифрам без кода добавлять 7. Отключите для международной базы.</span></span></label>
+ <div id="map-error" class="warning" role="alert" hidden></div>
+ <div class="switch"><button class="plain" id="return">К файлу</button><button class="btn primary" id="find">Найти дубли</button></div>
+</section>
+<section class="card body" id="result" hidden>
+ <div class="topline">Шаг 3 из 3</div><h2 tabindex="-1">Совпадения в выгрузке</h2>
+ <p class="lead" id="source"></p>
+ <div class="totals">
+  <div><b id="ng"></b><span>Групп</span></div>
+  <div><b id="nc"></b><span>Карточек в группах</span></div>
+  <div><b id="nu"></b><span>Карточек проверено</span></div>
+ </div>
+ <p role="status" id="outcome"></p>
+ <div id="quality"></div>
+ <div class="export"><button class="btn primary" id="export">Скачать группы CSV</button><button class="btn" id="summary">Сводка TXT</button><button class="plain" id="remap">К столбцам</button></div>
+ <p class="notice">В файлах только номера строк, тип связи и результаты проверки. Без имён, ID, телефонов и почты. Выгружаются все группы независимо от фильтра.</p>
+ <div id="matches">
+  <div class="filter"><label for="filter">Показать группы</label><select id="filter"><option value="all">Все группы</option><option value="phone">С телефоном</option><option value="mail">С почтой</option><option value="chain">Только цепочки</option></select></div>
+  <div id="cards"></div>
+  <div id="pager"><button class="btn" id="older">Назад</button><span id="range"></span><button class="btn" id="newer">Далее</button></div>
+ </div>
+ <div class="switch"><button id="restart" class="plain">Очистить данные</button><button id="another" class="btn">Другой файл</button></div>
+</section>
+</div>
+<aside class="guide">
+ <section class="card body">
+ <div class="seal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Только в браузере</div>
+ <p>Файл обрабатывается в этой вкладке. Инструмент не отправляет его на сервер и не вносит изменений в CRM.</p>
+ <p>Можно скачать страницу и запустить её без интернета. После проверки очистите данные.</p>
+ </section>
+ <section class="card body">
+ <h3>Как читать результат</h3>
+ <p>Одна карточка может совпасть с другой по телефону, а с третьей по почте. Такая группа отмечена как цепочка, если у неё нет общего реквизита для всех.</p>
+ <p>Проверьте каждую связь. Общий номер офиса ещё не означает, что клиенты одинаковые.</p>
+ <details><summary>Правила сравнения</summary><ul><li>Телефон сравнивается целиком. Добавочный остаётся частью номера. Разные добавочные и номер без добавочного не совпадают.</li><li>В режиме российских номеров 8 и +7 в начале номера из 11 цифр эквивалентны. К десяти цифрам без международного префикса добавляется 7.</li><li>Почта сравнивается целиком без учёта регистра. Точки и знаки + сохраняются.</li><li>Строки могут быть связаны через третью строку. Общая линия или почта отдела может принадлежать разным людям.</li><li>Каждая строка считается отдельной карточкой, кроме строк с одинаковым положительным числовым ID в выбранном столбце.</li></ul></details>
+ </section>
+ <a href="https://helpdesk.bitrix24.ru/open/20966844/" target="_blank" rel="noopener noreferrer">Как выгрузить данные из Битрикс24 ↗</a>
+</aside>
+</div>
+</main>
+<footer class="wrap"><span>AutoBIT24</span><a target="_blank" rel="noopener noreferrer" href="https://artemivaschenko2606-web.github.io/AUTOBIT24/bitrix24-audit/">Аудит Битрикс24 за 15 минут <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+<dialog id="dialog" aria-labelledby="modal-title"><h2 id="modal-title"></h2><p id="modal-hint"></p><div class="switch"><button class="btn" id="cancel" autofocus>Отмена</button><button class="btn primary" id="ok">Продолжить</button></div></dialog>
+<script>(() => {
+'use strict';
+const data={
+  "v": 1,
+  "kind": "duplicates",
+  "slug": "bitrix24-duplicates",
+  "title": "Поиск дублей клиентов Битрикс24 по CSV",
+  "head": "Поиск дублей клиентов",
+  "accent": "по выгрузке CSV",
+  "lead": "Найдите совпадения по телефону и электронной почте. Проверьте, какие строки связаны между собой, и скачайте список для разбора.",
+  "guide": "https://helpdesk.bitrix24.ru/open/20966844/",
+  "link": "Как выгрузить данные из Битрикс24",
+  "limits": {
+    "bytes": 5242880,
+    "records": 30000,
+    "columns": 150,
+    "cells": 600000,
+    "values": 240000
+  },
+  "example": [
+    [
+      "ID",
+      "Рабочий телефон",
+      "E-mail"
+    ],
+    [
+      "101",
+      "8 (000) 000-10-01",
+      "start@example.invalid"
+    ],
+    [
+      "102",
+      "+7 000 000 10 01",
+      "team@example.invalid"
+    ],
+    [
+      "103",
+      "",
+      "TEAM@example.invalid"
+    ],
+    [
+      "104",
+      "+7 000 000 10 02 доб. 5",
+      ""
+    ],
+    [
+      "105",
+      "8 (000) 000-10-02 доб. 5",
+      ""
+    ],
+    [
+      "106",
+      "+7 000 000 10 02 доб. 7",
+      ""
+    ],
+    [
+      "107",
+      "",
+      ""
+    ],
+    [
+      "108",
+      "",
+      "order@example.invalid"
+    ],
+    [
+      "109",
+      "",
+      "ORDER@example.invalid"
+    ]
+  ],
+  "rules": [
+    "Телефон сравнивается целиком. Добавочный остаётся частью номера. Разные добавочные и номер без добавочного не совпадают.",
+    "В режиме российских номеров 8 и +7 в начале номера из 11 цифр эквивалентны. К десяти цифрам без международного префикса добавляется 7.",
+    "Почта сравнивается целиком без учёта регистра. Точки и знаки + сохраняются.",
+    "Строки могут быть связаны через третью строку. Общая линия или почта отдела может принадлежать разным людям.",
+    "Каждая строка считается отдельной карточкой, кроме строк с одинаковым положительным числовым ID в выбранном столбце."
+  ]
+};
+const id=n=>document.getElementById(n), all=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const set=(key,s)=>id(key).textContent=s;
+const on=(el,fn,ev='click')=>id(el).addEventListener(ev,fn);
+function add(node,tag,text='',cls=''){
+ const e=document.createElement(tag);e.className=cls;e.textContent=text;node.append(e);return e;
+}
+function move(el){
+ el.focus({preventScroll:true});el.scrollIntoView({block:'start',behavior:'instant'});
+}
+function download(name,lines){
+ const csv=name.endsWith('.csv');
+ const url=URL.createObjectURL(new Blob(['\uFEFF',lines.join('\r\n')+'\r\n'],{type:(csv?'text/csv':'text/plain')+';charset=utf-8'}));
+ const a=document.createElement('a');a.download='AutoBIT24-'+name;a.href=url;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+let yes=null;
+function confirmAction(title,hint,label,fn){
+ set('modal-title',title);set('modal-hint',hint);set('ok',label);
+ yes=fn;id('dialog').showModal();
+}
+on('cancel',()=>id('dialog').close());
+on('ok',()=>{const fn=yes;yes=null;id('dialog').close();if(fn)fn()});
+on('dialog',()=>yes=null,'close');
+document.documentElement.classList.add('js');
+const limits=data.limits;
+function fail(message){throw new Error(message)}
+function decode(buffer,forced='auto'){
+ if(!buffer.byteLength)fail('В файле нет данных. Выберите другую выгрузку.');
+ if(buffer.byteLength>limits.bytes)fail('Файл больше 5 МиБ. Выгрузите только ID, телефоны и почту.');
+ const bytes=new Uint8Array(buffer);
+ const text=charset=>new TextDecoder(charset,{fatal:true}).decode(bytes);
+ const bom16=bytes[0]===255&&bytes[1]===254?'utf-16le':bytes[0]===254&&bytes[1]===255?'utf-16be':'';
+ let value,charset=forced;
+ try{
+  if(charset==='auto'){
+   charset=bom16||'utf-8';
+   try{value=text(charset)}
+   catch(e){if(bom16||bytes[0]===239&&bytes[1]===187&&bytes[2]===191)throw e; charset='windows-1251';value=text(charset)}
+  }else value=text(charset);
+ }catch(e){fail('Не удалось прочитать текст. Укажите кодировку вручную или пересохраните файл в UTF-8.')}
+ if(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(value))fail('Ожидался текстовый CSV. Проверьте кодировку и формат файла. Для таблицы Excel сначала выберите сохранение в CSV.');
+ return {text:value.replace(/^\uFEFF/,''),charset};
+}
+function separator(text){
+ const count=new Map([[';',0],[',',0],['\t',0]]);
+ let quoted=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(c==='"'){if(quoted&&text[i+1]==='"')i++;else quoted=!quoted}
+  else if(!quoted){if(c==='\n'||c==='\r')break;if(count.has(c))count.set(c,count.get(c)+1)}
+ }
+ const [best,second]=[...count].sort((a,b)=>b[1]-a[1]);
+ if(best[1]>0&&best[1]===second[1])fail('В заголовке несколько разделителей. Укажите нужный в параметрах CSV.');
+ return best[1]?best[0]:'';
+}
+function parseCSV(input,forced='auto'){
+ const decl=input.match(/^sep=([;,\t])(?:\r\n|\r|\n)/i);
+ const text=decl?input.slice(decl[0].length):input;
+ const sep=forced==='auto'?(decl?decl[1]:separator(text)):forced;
+ let line=[],word='',quoted=false,closed=false,no=1,header=null,ignored=0,cells=0;
+ const rows=[];
+ function finishField(){
+  if(++cells>limits.cells)fail('Больше 600 000 ячеек. Оставьте в файле только нужные столбцы.');
+  if(line.length>=limits.columns)fail('В файле больше 150 столбцов. Оставьте ID, телефоны и почту.');
+  line.push(word.trim());word='';closed=false;
+ }
+ function finishRow(){
+  finishField();
+  if(!header){
+   if(line.every(x=>!x))fail('Нет заголовка в первой строке. Добавьте названия столбцов и уберите пустые строки в начале.');
+   if(line.some(s=>s.length>200||/[\r\n]/.test(s)))fail('Проверьте заголовок и разделитель. Название каждого поля должно помещаться в одну строку до 200 символов.');
+   if(line.some(v=>/^[=+\-@]|\S+@\S+\.\S+/.test(v)||/^\+?[\d ()-]{7,}$/.test(v))||line.every(v=>/^\d*$/.test(v)))fail('В первой строке ожидаются названия столбцов. Добавьте заголовок и выберите файл ещё раз.');
+   header=line;
+  }else if(line.every(x=>!x))ignored++;
+  else{
+   if(line.length!==header.length)fail('Строка '+no+'. Полей '+line.length+', в заголовке '+header.length+'. Проверьте разделитель и кавычки.');
+   if(rows.length>=limits.records)fail('Больше 30 000 записей. Уменьшите выгрузку. Отдельные файлы нельзя сравнить между собой.');
+   rows.push({no,line});
+  }
+  no++;line=[];
+ }
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(quoted){
+   if(c==='"'){
+    if(text[i+1]==='"'){word+='"';i++}
+    else {quoted=false;closed=true}
+   }else word+=c;
+  }else if(c===sep)finishField();
+  else if(c==='\r'||c==='\n'){if(c==='\r'&&text[i+1]==='\n')i++;finishRow()}
+  else if(closed){if(c!==' '&&c!=='\t')fail('Строка '+no+'. После кавычек должен идти разделитель или конец записи.')}
+  else if(c==='"'){
+   if(word.trim())fail('Строка '+no+'. Кавычки внутри поля должны быть удвоены.');
+   quoted=true;word='';
+  }else word+=c;
+  if(word.length>65536)fail('Строка '+no+'. Поле длиннее 65 536 символов. Уберите из выгрузки длинные описания.');
+ }
+ if(quoted)fail('Строка '+no+'. Не закрыты кавычки. Проверьте файл и разделитель.');
+ if(closed||line.length||word)finishRow();
+ if(!header||!rows.length)fail('Нет записей под заголовком. Выберите CSV с клиентами.');
+ return {header,rows,sep,ignored,declared:!!decl};
+}
+function suggest(field){
+ const v=field.toLowerCase().replace(/ё/g,'е').replace(/[_./()\[\]#-]+/g,' ').replace(/\s+/g,' ').trim();
+ if(/^(?:id|id (?:контакта|клиента)|(?:contact|client) id|идентификатор (?:контакта|клиента))$/.test(v))return 'id';
+ if(/(?:статус|рассыл|подпис|согласи|комментар|примечани|проверен|валид|звонка|type|тип |домен|источник|отказ|подтвержд|запрет|unsubscrib|bounce)/.test(v))return 'off';
+ if(/(?:^| )(?:e ?mail|электронная почта|эл почта|эл адрес|почта|emailaddress|электронный адрес)(?: |$|\d)/.test(v))return 'mail';
+ if(/(?:^| )(?:телефон[аы]?|тел|мобильный|моб|сотовый|phone|mobile|telephone|cell)(?: |$|\d)/.test(v))return 'phone';
+ return 'off';
+}
+function phoneKey(src,ru){
+ let raw=src.replace(/^tel:\s*/i,'').replace(/^\u0027/,'').trim(),ext='';
+ const end=raw.match(/(?:[;,]?\s*(?:доб(?:авочный)?\.?|ext(?:ension)?\.?|x|х|#)\s*[:=]?\s*)(\d{1,8})\s*$/i);
+ if(end){ext='x'+end[1];raw=raw.slice(0,end.index).trim()}
+ if(!/^\+?[\d\s().\u2010-\u2015-]+$/.test(raw)||raw.includes('..'))return null;
+ const international=raw.startsWith('+')||raw.startsWith('00');
+ let n=raw.replace(/\D/g,'');
+ if(!raw.startsWith('+')&&n.startsWith('00'))n=n.slice(2);
+ if(n.length<7||n.length>15||/^(\d)\1+$/.test(n))return null;
+ if(ru&&!international){
+  if(n.length===11&&n.startsWith('8'))n='7'+n.slice(1);
+  else if(n.length===10)n='7'+n;
+ }
+ if(international&&n.startsWith('0')||n.length===11&&n[0]==='7'&&/^(\d)\1+$/.test(n.slice(1)))return null;
+ return n+ext;
+}
+function emailKey(src){
+ let value=src.trim().toLowerCase();
+ const display=value.match(/^[^<>]*<([^<>]+)>$/);
+ if(display)value=display[1].trim();
+ if(value.length>254||/[\s<>"()[\]\\,;:\u200b-\u200f\u202a-\u202e\u2060-\u206f]/.test(value))return null;
+ const p=value.split('@');if(p.length!==2)return null;
+ const [name,host]=p;
+ if(!name||name.length>64||name.startsWith('.')||name.endsWith('.')||name.includes('..')||!host.includes('.'))return null;
+ if(!host.split('.').every(x=>x.length>0&&x.length<=63&&!x.startsWith('-')&&!x.endsWith('-')&&/^[\p{L}\d-]+$/u.test(x)))return null;
+ return value;
+}
+function contactsInCell(cell,kind){
+ if(cell.length>4096)fail('В одном из выбранных полей больше 4 096 символов. Проверьте, верно ли выбраны столбцы.');
+ if(kind==='mail')return cell.split(/[;,\r\n|]+/);
+ return cell.replace(/[;,]\s*(?=(?:доб|ext|х|x|#))/gi,' ').split(/[;,\r\n|/]+/);
+}
+function analyze(table,mapping,ru){
+ const idCols=[],cols=[];
+ mapping.forEach((type,i)=>{if(type==='id')idCols.push(i);if(type==='phone'||type==='mail')cols.push([i,type])});
+ if(idCols.length>1)fail('Выберите только один столбец ID или отключите оба.');
+ if(!cols.length)fail('Назначьте хотя бы один столбец телефона или почты.');
+ const records=[],ids=new Map(),byKey=new Map(),badRows=[],emptyRows=[],badIds=[],sameIds=[];
+ let checked=0,bad=0;
+ for(const {no,line}of table.rows){
+  const raw=idCols.length?line[idCols[0]]:'',ident=/^[0-9]{1,24}$/.test(raw)&&!/^0+$/.test(raw)?raw.replace(/^0+/,''):'';
+  if(idCols.length&&!ident)badIds.push(no);
+  let r=ident?ids.get(ident):null;
+  if(!r){
+   r={i:records.length,nos:[],keys:new Set()};records.push(r);
+   if(ident)ids.set(ident,r)
+  }else sameIds.push(no);
+  r.nos.push(no);
+  let has=false,problem=false;
+  for(const [i,t]of cols){
+   if(!line[i])continue;
+   for(const part of contactsInCell(line[i],t)){
+    const value=part.trim();if(!value)continue;
+    if(++checked>limits.values)fail('Слишком много значений в выбранных полях. Проверьте назначение столбцов или уменьшите выгрузку.');
+    const normalized=t==='phone'?phoneKey(value,ru):emailKey(value);
+    if(!normalized){bad++;problem=true;continue}
+    const k=t+'|'+normalized;has=true;
+    if(!byKey.has(k))byKey.set(k,{ids:[],nos:[]});
+    const info=byKey.get(k);
+    if(info.nos[info.nos.length-1]!==no)info.nos.push(no);
+    if(r.keys.has(k))continue;
+    r.keys.add(k);info.ids.push(r.i);
+   }
+  }
+  if(!has)emptyRows.push(no);
+  if(problem)badRows.push(no);
+ }
+ const parent=records.map(r=>r.i),size=parent.map(()=>1);
+ function root(i){
+  while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i]}
+  return i
+ }
+ function union(a,b){
+  a=root(a);b=root(b);if(a===b)return;
+  if(size[a]<size[b])[a,b]=[b,a];parent[b]=a;size[a]+=size[b]
+ }
+ for(const {ids} of byKey.values())for(let j=1;j<ids.length;j++)union(ids[0],ids[j]);
+ const clusters=new Map();
+ for(const r of records){
+  const ix=root(r.i);if(size[ix]===1)continue;
+  if(!clusters.has(ix))clusters.set(ix,{n:clusters.size+1,rows:[],evidence:[],phone:false,mail:false,chain:true});
+  clusters.get(ix).rows.push(r);
+ }
+ for(const [k,{ids,nos}] of byKey){
+  if(ids.length<2)continue;
+  const g=clusters.get(root(ids[0])),type=k.startsWith('phone|')?'phone':'mail';
+  g[type]=true;if(ids.length===g.rows.length)g.chain=false;
+    const value=k.slice(k.indexOf('|')+1);
+  const mask=type==='phone'?'••• '+value.split('x')[0].slice(-4)+(value.includes('x')?' с добавочным':''):value.slice(0,1)+'•••@•••';
+  g.evidence.push({type,nos,index:g.evidence.length+1,mask});
+ }
+ const groups=[...clusters.values()];
+ return {records,groups,badRows,bad,emptyRows,sameIds,badIds,matched:groups.reduce((n,g)=>n+g.rows.length,0),
+ usable:records.filter(r=>r.keys.size).length,ru,hasId:!!idCols.length};
+}
+let raw=null,table=null,answer=null,example=false,page=0,serial=0;
+const sectionIds=['import','mapping','result'];
+const sepName={';':'точка с запятой',',':'запятая','\t':'табуляция','':'один столбец'};
+const typeName=t=>t==='phone'?'Телефон':'Почта';
+const concise=(a,n=12)=>a.slice(0,n).join(', ')+(a.length>n?' и ещё '+(a.length-n):'');
+const message=(field,value)=>{set(field,value);id(field).hidden=!value};
+function show(n){
+ sectionIds.forEach((s,i)=>id(s).hidden=i!==n);
+ id('reopen').hidden=!raw;
+ const el=id(sectionIds[n]);move(el.querySelector('h2'));
+}
+function forget(){
+ serial++;raw=null;table=null;answer=null;example=false;page=0;id('file').value='';
+ for(const k of ['cards','quality','map'])id(k).replaceChildren();
+ for(const k of ['issue','map-error','source','overview','file-status','range','outcome','ng','nc','nu'])set(k,'');
+ message('issue','');message('map-error','');id('reopen').hidden=true;id('choose').disabled=false;
+ id('filter').value='all';
+}
+function reset(){
+ forget();id('ru').checked=true;id('sep').value='auto';id('enc').value='auto';
+ show(0);window.scrollTo(0,0);
+}
+function rowNumbers(list){return 'Строки '+concise(list)}
+function parse(){
+ table=null;answer=null;id('map').replaceChildren();message('issue','');message('map-error','');
+ try{
+  const result=decode(raw,id('enc').value);
+  const forced=id('sep').value==='tab'?'\t':id('sep').value;
+  table=parseCSV(result.text,forced);table.charset=result.charset;
+  const info=(example?'Учебный пример. ':'')+'Строк данных — '+table.rows.length+'. Столбцов — '+table.header.length+'. '+table.charset.toUpperCase()+', '+sepName[table.sep]+'.';
+  set('overview',info);set('file-status',info);
+  for(const [i,name]of table.header.entries()){
+   const field=add(id('map'),'label','','mapping-row');
+   const title=add(field,'span');
+   add(title,'small',String(i+1).padStart(2,'0'));
+   add(title,'b',name.replace(/[\u202a-\u202e\u2066-\u2069]/g,'').trim()||'Без названия');
+   const select=add(field,'select');select.id='col-'+i;
+   for(const [key,text]of [['off','Пропустить'],['phone','Телефон'],['mail','Почта'],['id','ID карточки']]){
+    add(select,'option',text).value=key;
+   }
+   select.value=suggest(name);
+   const indicate=()=>field.classList.toggle('used',select.value!=='off');
+   indicate();select.addEventListener('change',indicate);
+  }
+  show(1);return true;
+ }catch(e){set('file-status','');message('issue',e.message+' Можно изменить параметры и прочитать файл повторно.');show(0);return false}
+}
+async function load(files){
+ if(!files.length)return;
+ const f=files[0],count=files.length;forget();
+ const problem=count!==1?'Выберите один CSV. Сравнение нескольких файлов не поддерживается.':
+  !/\.(csv|tsv)$/i.test(f.name)?'Выберите файл .csv или .tsv. Для Excel сначала сохраните таблицу в CSV.':
+  f.size>limits.bytes?'Размер больше 5 МиБ. Выгрузите только ID, телефоны и почту.':
+  !f.size?'Выбран пустой файл. Выберите другую выгрузку.':'';
+ if(problem){message('issue',problem);show(0);return}
+ const request=serial;set('file-status','Читаем файл на устройстве…');id('choose').disabled=true;
+ try{
+  const bytes=await f.arrayBuffer();if(request!==serial)return;
+  raw=bytes;parse();
+ }catch(e){if(serial===request){message('issue','Не удалось открыть файл. Выберите локальную копию CSV.');set('file-status','');show(0)}}
+ finally{if(request===serial)id('choose').disabled=false}
+}
+function records(g){return g.rows.flatMap(r=>r.nos).sort((a,b)=>a-b)}
+function renderPage(){
+ const groups=answer.groups,mode=id('filter').value;
+ const list=mode==='all'?groups:groups.filter(g=>g[mode]),wrap=id('cards');
+ wrap.replaceChildren();
+ const size=6,from=size*page;
+ if(!list.length)add(wrap,'p','Таких групп нет. Выберите другой фильтр.','note');
+ for(const g of list.slice(from,from+size)){
+  const card=add(wrap,'article','','match');
+  const top=add(card,'div','','match-head');
+  add(top,'h3','Группа '+g.n);
+  if(g.chain)add(top,'span','Цепочка','chain');
+  const src=records(g);
+  add(card,'p',rowNumbers(src,18)+' · Карточек — '+g.rows.length,'rows');
+  if(g.chain)add(card,'p','Единого совпадения у всех карточек нет. Проверьте каждую связь по отдельности.','hint');
+  const lines=add(card,'div','','proof');
+  for(const e of g.evidence.slice(0,30)){
+   const part=add(lines,'div');
+   add(part,'b',typeName(e.type)+' '+e.mask);
+   add(part,'span',rowNumbers(e.nos));
+  }
+  if(src.length>12||g.evidence.length>30)add(card,'p','Полный список строк и совпадений доступен в отчёте CSV.','hint');
+  for(const r of g.rows.filter(r=>r.nos.length>1).slice(0,5))add(card,'p',rowNumbers(r.nos)+' — один ID.','hint');
+ }
+ set('range',list.length?(from+1)+'–'+Math.min(from+size,list.length)+' из '+list.length:'0');
+ id('older').disabled=page===0;id('newer').disabled=from+size>=list.length;id('pager').hidden=list.length<=size;
+}
+function quality(){
+ const a=answer;
+ const notes=[];
+ if(table.ignored)notes.push('Пустых записей пропущено — '+table.ignored+'.');
+ if(a.emptyRows.length)notes.push('Без пригодных телефонов или почты — '+a.emptyRows.length+'. '+rowNumbers(a.emptyRows)+'.');
+ if(a.bad)notes.push('Нераспознанных значений — '+a.bad+'. '+rowNumbers(a.badRows)+'.');
+ if(a.sameIds.length)notes.push('Повторных строк с тем же ID — '+a.sameIds.length+'. '+rowNumbers(a.sameIds)+'. Они учтены в составе тех же карточек.');
+ if(a.badIds.length)notes.push('Без корректного ID — '+a.badIds.length+'. '+rowNumbers(a.badIds)+'. Каждая считается отдельной карточкой.');
+ return notes;
+}
+function findMatches(){
+ if(!table)return;
+ message('map-error','');answer=null;
+ try{
+  const mapping=all('#map select').map(x=>x.value);
+  const a=analyze(table,mapping,id('ru').checked);answer=a;
+  a.columns=mapping.map((v,i)=>[v,i+1]).filter(x=>x[0]!=='off');
+  const src=(example?'Учебный пример. ':'')+'Строк данных — '+table.rows.length+'. Карточек — '+a.records.length+'. '+(a.hasId?'Строки одного ID учтены вместе.':'Каждая строка считается отдельной карточкой.');
+  set('source',src);set('ng',a.groups.length);set('nc',a.matched);set('nu',a.usable);
+  const outcome=a.usable===0?'Нет пригодных значений для сравнения. Проверьте выбор столбцов и формат данных.':a.usable===1?'Для сравнения нужны хотя бы две карточки с пригодными значениями.':!a.groups.length?'В выбранных полях точных совпадений не найдено. Проверьте, все ли нужные столбцы включены.':'Это кандидаты для ручной проверки. Сверьте ФИО, компанию, обращения и сделки каждого клиента перед любыми изменениями.';
+  set('outcome',outcome);
+  const q=id('quality');q.replaceChildren();
+  add(q,'p','Заголовок считается строкой 1. Перенос внутри кавычек не увеличивает номер строки.'+(table.declared?' Служебная строка sep= не учитывается.':''),'hint');
+  const notes=quality();if(notes.length){const el=add(q,'div','','warning');for(const note of notes)add(el,'p',note)}
+  id('export').disabled=!a.groups.length;id('matches').hidden=!a.groups.length;
+  page=0;id('filter').value='all';renderPage();show(2);
+ } catch(e){answer=null;message('map-error',e.message);id('map-error').scrollIntoView({block:'center'})}
+}
+function exportGroups(){
+ if(!answer?.groups.length)return;
+ const lines=['Группа;Связь;Совпадение;Строка исходного CSV;Первая строка карточки;Цепочка'];
+ const firstRow=new Map();
+ for(const r of answer.records)for(const no of r.nos)firstRow.set(no,r.nos[0]);
+ for(const g of answer.groups){
+  const chain=g.chain?'Да':'Нет';
+  for(const e of g.evidence)for(const no of e.nos){
+   lines.push([g.n,e.index,typeName(e.type),no,firstRow.get(no),chain].join(';'));
+  }
+  let seq=g.evidence.length;
+  for(const r of g.rows)if(r.nos.length>1){
+   seq++;
+   for(const no of r.nos)lines.push([g.n,seq,'Один ID',no,r.nos[0],chain].join(';'));
+  }
+ }
+ download('Duplicates'+(example?'-example':'')+'.csv',lines);
+}
+function exportSummary(){
+ if(!answer)return;
+ const a=answer;
+ const lines=['AutoBIT24   /   Проверка совпадений в CSV',new Date().toLocaleDateString('ru-RU'),id('source').textContent,
+  'Сравнение российских номеров — '+(a.ru?'да':'нет')+'.','Выбранные столбцы по порядковому номеру — '+a.columns.map(([t,i])=>i+' ('+(t==='id'?'ID':typeName(t))+')').join(', ')+'.',
+  'Проверено карточек — '+a.usable+'. Групп — '+a.groups.length+'. Карточек в группах — '+a.matched+'.',
+  id('outcome').textContent,id('quality').firstChild.textContent];
+ if(table.ignored)lines.push('Пустых записей пропущено — '+table.ignored+'.');
+ if(a.bad)lines.push('Нераспознанных значений — '+a.bad+'.');
+ for(const [k,name]of [['emptyRows','Без пригодных значений'],['badRows','Есть нераспознанные значения'],['sameIds','Повторные строки одного ID'],['badIds','Нет корректного ID']]){
+  if(a[k].length)lines.push('',name+' ('+a[k].length+')',a[k].join(', '));
+ }
+ for(const g of a.groups){
+  lines.push('','Группа '+g.n+(g.chain?' · цепочка':''),'Строки '+records(g).join(', '));
+  for(const e of g.evidence)lines.push(typeName(e.type)+' · связь '+e.index+' · строки '+e.nos.join(', '));
+  for(const r of g.rows)if(r.nos.length>1)lines.push('Один ID · строки '+r.nos.join(', '));
+ }
+ download('Duplicates'+(example?'-example':'')+'.txt',lines);
+}
+function useDemo(){
+ forget();example=true;id('enc').value='auto';id('sep').value='auto';id('ru').checked=true;
+ raw=new TextEncoder().encode(data.example.map(row=>row.map(v=>v.replace(/^\+7 /,'7 ')).join(';')).join('\r\n')).buffer;
+ if(parse())findMatches();
+}
+function demo(){
+ if(raw&&!example)confirmAction('Открыть учебный пример?','Текущая выгрузка и результат будут убраны из вкладки. Исходный файл останется на устройстве.','Открыть пример',useDemo);
+ else useDemo()
+}
+function again(){
+ if(raw)confirmAction('Очистить данные?','Из вкладки будут убраны содержимое файла и результаты. Скачанные отчёты останутся на устройстве.','Очистить',reset);
+ else reset()
+}
+on('demo',demo);on('try',demo);
+on('sample',()=>download('Sample.csv',data.example.map(row=>row.map(v=>v.replace(/^\+7 /,'7 ')).join(';'))));
+on('choose',()=>id('file').click());on('file',e=>load(Array.from(e.target.files)),'change');
+on('again',()=>{if(raw)parse()});
+on('return',()=>show(0));
+on('find',findMatches);on('remap',()=>show(1));on('export',exportGroups);on('summary',exportSummary);
+on('filter',()=>{page=0;renderPage()},'change');
+for(const [idName,delta]of [['older',-1],['newer',1]])on(idName,()=>{page+=delta;renderPage();move(id('filter'))});
+for(const k of ['drop-file','restart','another'])on(k,again);
+on('drop',e=>{e.preventDefault();id('drop').classList.add('over')},'dragover');
+on('drop',()=>id('drop').classList.remove('over'),'dragleave');
+on('drop',e=>{e.preventDefault();id('drop').classList.remove('over');load(Array.from(e.dataTransfer.files))},'drop');
+for(const event of ['dragover','drop'])window.addEventListener(event,e=>e.preventDefault());
+window.addEventListener('pagehide',()=>{forget();sectionIds.forEach((key,i)=>id(key).hidden=i!==0);if(id('dialog').open)id('dialog').close()});
+})();</script></body></html>
