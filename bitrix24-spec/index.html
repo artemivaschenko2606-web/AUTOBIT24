@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zZNoz5Dc0BRLdcR1PNV81/cNHXqgHd5tJJwTxAkuvpM='; style-src 'sha256-4Wkdl6eMtu0Y+fhMwq85Yg5rjOBdNfBU4g39TE+hxn4='; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конструктор ТЗ на внедрение Битрикс24 · AutoBIT24</title>
+<meta name="description" content="Опишите одну продажу от заявки до результата. Получите черновик технического задания, сценарии приёмки и список вопросов к команде.">
+<style>:root{--ink:#202226;--muted:#60656d;--rule:#e3e5e9;--base:#f5f6f8;--red:#c13221;--tint:#fcf0ed;--green:#176d52;--amber:#915510;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--base);-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,p,h1,h2,h3,ul,fieldset,legend{margin:0;padding:0}
+button,select,textarea,input{font:inherit;color:inherit}
+button,select,summary,input[type=radio],label:has(input){cursor:pointer;touch-action:manipulation}
+button{border:none;background:none;padding:0;text-align:inherit}
+button:disabled{opacity:.52;cursor:default}
+button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible,.pills input:focus-visible+span{outline:3px solid #3475cd;outline-offset:3px}
+h1,h2,h3{line-height:1.19}
+h2{font-size:clamp(23px,2.1vw,28px);letter-spacing:-.7px;scroll-margin-top:68px}
+h3{font-size:20px;letter-spacing:-.4px}
+p,li,b,.row-link{overflow-wrap:anywhere}
+[tabindex="-1"]:focus{outline:none}
+.wrap{width:min(1152px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--rule)}
+.bar,.brand,.tools,.btn,.plain,.hero,.meter>div,.switch,.after,footer,.export,.money,.after a,footer a{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{min-height:74px}
+.brand{font-size:23px;font-weight:800;letter-spacing:-1px;gap:8px}
+.brand b,.hero h1 span,.topline,.count{color:var(--red)}
+.icon{width:19px;height:19px;flex-shrink:0;vertical-align:middle}
+.btn,.plain,.after a,footer a{justify-content:center;gap:8px;font-size:14px;line-height:1.3;font-weight:580;text-decoration:none}
+.btn,.plain{min-height:42px}
+.btn{padding:10px 17px;border-radius:10px;border:1px solid #d6d9df;background:white;box-shadow:0 2px 3px #16232308}
+.tools{gap:26px}
+.plain,footer,.after{color:var(--muted)}
+.btn:hover:enabled{background:#f8f9fa;border-color:#aaaeb5}
+.primary{background:var(--red);border-color:transparent;color:#fff}
+.primary:hover:enabled{background:#a42718;border-color:#a42718}
+.plain:enabled:hover,.after a:hover,footer a:hover,.row-link:hover,summary:hover{color:var(--red)}
+.hero{padding:26px 0 29px;min-height:223px;gap:18px}
+.hero h1{font-size:clamp(34px,3.54vw,49px);letter-spacing:-.041em;line-height:1.08;font-weight:750}
+.hero h1 span{display:block}
+.hero p{font-size:17px;color:#525760;max-width:673px;line-height:1.48;margin-top:13px}
+.art{width:30%;max-width:335px;flex:none;margin-right:3%}
+.layout{display:grid;grid-template-columns:26.4% minmax(0,1fr);align-items:start;gap:26px}
+aside{position:sticky;top:17px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:19px;box-shadow:0 2px 3px #1b253004,0 6px 16px #22293603}
+.side{padding:20px 12px 12px}
+.meter{padding:0 10px 18px;font-size:14px;font-variant-numeric:tabular-nums}
+.meter span{color:var(--muted);font-weight:550}
+progress{display:block;appearance:none;width:100%;height:6px;border:0;border-radius:6px;background:#eceef1;margin-top:11px;overflow:hidden}
+progress::-webkit-progress-bar{background:#eceef1}
+progress::-webkit-progress-value{background:var(--red);border-radius:8px}
+progress::-moz-progress-bar{background:var(--red)}
+nav{border-top:1px solid var(--rule);padding-top:12px}
+nav button{display:grid;width:100%;grid-template-columns:25px 1fr auto;gap:10px;align-items:center;border-radius:10px;padding:12px 10px;font-size:14px;font-weight:540;line-height:1.35;color:#3e444d}
+nav button+button{margin-top:3px}
+nav button:hover{background:#f7f8fa}
+.num{height:25px;border:1px solid #dedfe3;border-radius:8px;display:grid;place-items:center;font-size:12px;color:var(--muted);font-weight:650}
+.count{font-size:12px;color:var(--muted);font-weight:450;font-variant-numeric:tabular-nums}
+.filled .num{background:#e5f5ee;color:var(--green);border-color:transparent}
+nav button[aria-current]{background:var(--tint);color:#ab2819;font-weight:640}
+nav button[aria-current] .num{background:var(--red);color:white;border-color:transparent}
+nav button[aria-current] .count{color:#ab2819}
+#jump{display:none}
+.privacy{display:flex;align-items:flex-start;gap:9px;padding:18px 13px 3px;color:var(--muted);font-size:13px;line-height:1.52}
+#reset{margin:0 13px;font-size:13px;font-weight:500}
+.body{padding:29px 35px 24px}
+.topline{font-size:12px;line-height:1.5;text-transform:uppercase;letter-spacing:.085em;font-weight:680;margin-bottom:7px}
+.lead,#status{color:var(--muted);font-size:15px;margin-top:9px;max-width:680px}
+.group article,.cost{margin-top:21px;padding-top:21px;border-top:1px solid var(--rule)}
+.q,.cost b{display:block;line-height:1.4;font-weight:635;letter-spacing:-.22px;font-size:17px}
+fieldset{border:0;min-width:0}
+.hint,details p,.notice,.note{display:block;color:var(--muted);font-size:14px;line-height:1.5;margin-top:5px}
+textarea,.money,select{background:#fcfcfd;border:1px solid #ccd0d5;border-radius:10px;width:100%}
+textarea{display:block;padding:11px 14px;resize:vertical;min-height:75px;margin-top:12px;line-height:1.45;scroll-margin-top:148px}
+textarea:focus,.money:focus-within{outline:3px solid #f9ded9;border-color:var(--red);background:#fff}
+details{margin-top:7px}
+details p{background:var(--base);padding:11px 15px;border-radius:10px}
+summary{font-size:13px;color:var(--muted);font-weight:520;width:max-content}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.pills label{position:relative;display:flex}
+.pills input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;scroll-margin-top:160px}
+.pills span{font-size:14px;font-weight:520;display:flex;align-items:center;gap:8px;justify-content:center;padding:9px 16px;border:1px solid #d8dbe0;border-radius:10px;min-height:42px;line-height:1.27;color:#464b54}
+.pills span:before{content:"";width:12px;height:12px;border:1px solid #b4b8bf;border-radius:50%;flex:none}
+.pills label:hover span{border-color:#9a9fa6;background:#fafafa}
+.pills input:checked+span{--color:var(--red);--bg:var(--tint);background:var(--bg);color:var(--color);border-color:var(--color)}
+.pills input:checked+span:before{background:var(--color);border-color:var(--color);box-shadow:inset 0 0 0 2px var(--bg)}
+.pills input[value=ok]:checked+span{--color:var(--green);--bg:#edf8f2}
+.pills input[value=ask]:checked+span{--color:var(--amber);--bg:#fff6e8}
+.pills input[value=skip]:checked+span{--color:#494e57;--bg:#f4f5f6}
+.switch{border-top:1px solid var(--rule);margin-top:26px;padding-top:21px}
+#next{min-width:124px}
+.after,footer{font-size:13px;padding:20px 4px;flex-wrap:wrap}
+.after a,footer a{color:#414752}
+footer{border-top:1px solid #dddfe3;margin-top:25px!important;padding-bottom:32px}
+#demo-msg{font-size:14px;background:#fff2dc;border-radius:12px;padding:12px 18px;margin-bottom:18px;color:#764918}
+#fresh{text-decoration:underline;text-underline-offset:3px}
+.cost{display:grid;grid-template-columns:1fr 32%;gap:16px;align-items:center}
+.money{padding:10px 14px;gap:7px;color:var(--muted)}
+.money input{min-width:0;width:100%;font-variant-numeric:tabular-nums;border:0;outline:none;background:transparent;color:var(--ink);scroll-margin-top:100px}
+.cost small{display:block;color:var(--red)}
+.money:has(input[aria-invalid=true]){border-color:var(--red)}
+.summary,.budget-result{padding:19px;background:var(--base);border-radius:14px;margin-top:20px;font-variant-numeric:tabular-nums}
+.summary p,.budget-result>p{font-size:14px;color:#474b54;margin-top:6px}
+#delta,.difference{font-weight:630}
+.export{justify-content:flex-start;flex-wrap:wrap;margin-top:20px}
+.export .plain{margin-left:auto}
+.notice{font-size:13px;margin-top:11px}
+#output section{margin-top:22px;border-top:1px solid var(--rule);padding-top:20px}
+#output .budget-result{border-top:none}
+#output h3{margin-bottom:13px}
+.entry+.entry,.row-link+.row-link{margin-top:14px}
+.entry b{font-size:15px;font-weight:620;line-height:1.35}
+.entry p{white-space:pre-wrap;margin-top:4px;color:#424850;font-size:15px}
+.row-link{display:block;color:#444953;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.no h3{color:var(--red)}
+.ask h3,.pending h3{color:var(--amber)}
+#output ul{padding-left:22px}
+#output li{margin-top:10px;font-size:15px}
+#output .note{margin-top:18px}
+dialog{max-width:min(440px,93%);border:0;box-shadow:0 14px 60px #13233432;border-radius:19px;padding:25px;color:var(--ink)}
+dialog h2{font-size:22px}
+dialog p{margin-top:14px;color:var(--muted)}
+dialog::backdrop{background:#14161766}
+html:not(.js) :is(.tools,aside,.switch,.pills,textarea){display:none}
+html:not(.js) .layout{display:block}
+html:not(.js) .group+.group{margin-top:38px}
+@media(max-width:1060px){.layout{grid-template-columns:255px minmax(0,1fr);gap:18px}.body{padding:25px}.art{margin-right:0}.pills span{padding:9px 12px}.hero p{font-size:16px}.side{padding-inline:9px}nav button{padding:11px 8px;gap:8px}}
+@media(max-height:600px){aside{position:static}}
+@media(max-width:870px){
+.layout{display:block}.wrap{max-width:720px}.hero{padding:26px 0;min-height:0}.art{width:25%}.hero h1{font-size:clamp(29px,4.35vw,37px)}
+aside{position:static;margin-bottom:14px}.side{padding:14px 17px;display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,44%);align-items:center;gap:20px}
+nav{display:none}#jump{display:block;font-size:16px;padding:10px 6px;color:var(--ink)}.meter{padding:0}
+.menu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}.side{grid-column:1/-1}.privacy{padding:0 3px;align-self:center}#reset{margin:0;align-self:center}
+}
+@media(max-width:625px){
+.wrap{width:calc(100% - 32px)}.bar{min-height:62px}.brand{font-size:19px;gap:5px}.brand svg{width:26px}.tools{gap:13px}.tools .icon,.art{display:none}
+.tools .btn,.tools .plain{font-size:13px}.tools .btn{min-height:38px;padding:9px 11px}.hero{padding:23px 0 18px}.hero h1{font-size:clamp(25px,6.6vw,34px);line-height:1.13}.hero p{font-size:15px;margin-top:10px}
+.card{border-radius:15px}.side{display:block;padding:14px 15px}.meter{font-size:13px}progress{margin-top:7px}#jump{margin-top:12px}
+.menu{gap:10px}.privacy{font-size:12px;gap:6px}.privacy .icon{width:15px}#reset{width:75px;flex-direction:column;gap:4px;font-size:12px;text-align:center}
+.body{padding:19px 17px}.group article,.cost{padding-top:17px;margin-top:17px}.q,.cost b{font-size:16px}.topline{font-size:11px}.hint,.lead,#status{font-size:14px}
+.pills{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pills span{width:100%;font-size:13px;min-height:44px;padding:8px 5px;gap:6px}.spec .pills label:last-child{grid-column:1/-1}
+.after,footer{gap:8px}.after span{display:none}.cost{display:block}.money{margin-top:10px}.export{display:grid;grid-template-columns:1fr 1fr;gap:8px}.export .btn,.switch .btn{padding-inline:9px;font-size:13px;gap:6px}.export .plain{margin:0;grid-column:1/-1;min-height:30px}
+#output h3{font-size:18px}.switch{gap:9px}.switch .plain{font-size:13px}.btn .icon{width:16px}.summary,.budget-result{padding:14px}
+}
+@media(max-width:370px){.wrap{width:calc(100% - 24px)}.brand{font-size:17px}.brand svg{width:21px}.tools{gap:9px}.tools .btn,.tools .plain{font-size:12px}.tools .btn{padding-inline:8px}.body{padding:18px 13px}.export .icon,.switch .icon{display:none}.hero h1{font-size:24px}.q{font-size:15px}.pills span{font-size:12px}}
+@media print{
+ @page{size:A4;margin:16mm}
+ html,body{background:#fff;color:#161616;font-size:11pt}
+ .wrap{width:100%}.layout{display:block}header,.hero,aside,#editor,.switch,.export,.notice,.after,footer,#demo-msg,dialog,#output .btn{display:none!important}
+ .card{border:0;padding:0;box-shadow:none}.topline{font-size:10pt}h2{font-size:19pt}h3,#output h3{font-size:14pt;margin:0 0 5pt;break-after:avoid}
+ #output section{padding-top:9pt;margin-top:10pt}#output .budget-result{padding:0}#output .entry,.row-link,li,.note,.budget-result{break-inside:avoid}
+ .entry+.entry,.row-link+.row-link{margin-top:7pt}.entry b,.entry p,#output li,#output .row-link,#output p,#status{font-size:10.5pt;line-height:1.36}
+ .row-link{text-decoration:none}.entry p{margin-top:1pt}#status{margin-top:5pt}
+}
+@media print{.acceptance h3+p{break-after:avoid}.acceptance h3{break-after:avoid}.entry b{break-after:avoid}.entry p{widows:3;orphans:3}}</style></head>
+<body class="spec"><header><div class="wrap bar">
+<div class="brand"><svg width="35" height="32" fill="#c13221" viewBox="0 0 36 32" aria-hidden="true"><path d="M1 29 13 3h8L9 29H1Zm12 0L24 5l11 24h-8l-3.1-7.5L20.5 29Z"/></svg><span>AutoBIT<b>24</b></span></div>
+<div class="tools"><button class="plain" id="demo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z M9 8h6M9 12h6M9 16h3"/></svg><span>Пример</span></button><button class="btn" id="results"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z M14 3v5h4M9 12h6M9 16h4"/></svg>Моё ТЗ</button></div>
+</div></header>
+<main class="wrap">
+<div class="hero"><div><h1>Конструктор ТЗ <span>на внедрение Битрикс24</span></h1><p>Опишите одну продажу от заявки до результата. Получите черновик технического задания, сценарии приёмки и список вопросов к команде.</p></div><svg class="art" viewBox="0 0 336 182" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#c6cbd1"/></pattern></defs>
+<path d="M5 24h321v134H5z" fill="url(#dots)"/>
+<path d="M16 110h20q12 0 12-12V65q0-12 12-12h41m127 77h48q12 0 12-12V81q0-12 12-12h20" stroke="#969da6" stroke-dasharray="4 5" stroke-width="2"/>
+<g transform="translate(88 25) rotate(-12 60 65)"><rect width="109" height="134" rx="10" y="5" fill="#d9dde1"/><rect width="109" height="134" rx="10" fill="#fff" stroke="#aab0b8" stroke-width="1.6"/><path d="M16 22h48M16 37h67M16 54h38M16 69h51M16 87h30" stroke="#c3c9cf" stroke-width="5"/></g>
+<g transform="translate(134 17) rotate(7 58 72)">
+<rect x="4" y="6" width="118" height="145" rx="12" fill="#d3d6db"/>
+<rect width="118" height="145" rx="12" fill="white" stroke="#292f36" stroke-width="2.5"/>
+<rect x="36" y="-5" width="46" height="15" rx="5" fill="#333940"/>
+<path d="M17 29h47" stroke="#252b32" stroke-width="7"/><path d="M17 43h80" stroke="#d7dbe0" stroke-width="4"/>
+<path d="M42 67h49m-49 25h56m-56 25h39" stroke="#747b85" stroke-width="4"/>
+<path d="m17 66 5 5 10-12m-15 32 5 5 10-12" stroke="#c13221" stroke-width="3.5"/>
+<rect x="17" y="111" width="13" height="13" rx="3" stroke="#b1b8c0" stroke-width="2"/></g>
+<g transform="translate(236 48) rotate(33 10 54)"><path d="M0 10Q0 3 6 3H15Q21 3 21 10V98L10 119 0 98Z" fill="#c13221" stroke="#972413" stroke-width="2"/><path d="M0 98 10 119 21 98Z" fill="#ffdbc3"/><path d="M5 109 10 119 16 109Z" fill="#31343b"/><path d="M1 22h19" stroke="#f8c3b9" stroke-width="5"/><path d="M7 29v63" stroke="#e56650" stroke-width="4"/></g>
+<g transform="translate(31 77)"><rect width="54" height="45" x="2" y="4" rx="10" fill="#d3d6da"/><rect width="54" height="45" rx="10" fill="#c13221"/><path d="M15 22l8 8L39 14" stroke="white" stroke-width="4"/></g></svg></div>
+<noscript><p>Для интерактивного режима и экспорта включите JavaScript. Вопросы можно изучить ниже.</p></noscript>
+<div id="demo-msg" hidden>Открыт учебный пример. Все значения вымышлены. <button id="fresh">Начать заново</button></div>
+<div class="layout" id="workspace">
+<aside><div class="menu"><div class="card side">
+<div class="meter"><div><b>Заполнено</b><span id="counter"></span></div><progress id="progress" aria-label="Заполнено вопросов" max="1" value="0"></progress></div>
+<nav aria-label="Разделы"><button data-go="0"><span class="num">1</span><span>Цель и границы</span><span class="count"></span></button><button data-go="1"><span class="num">2</span><span>Путь заявки</span><span class="count"></span></button><button data-go="2"><span class="num">3</span><span>Роли и правила</span><span class="count"></span></button><button data-go="3"><span class="num">4</span><span>Обмен и перенос</span><span class="count"></span></button><button data-go="4"><span class="num">5</span><span>Запуск и приёмка</span><span class="count"></span></button></nav><select id="jump" aria-label="Перейти к разделу"><option value="0">1. Цель и границы</option><option value="1">2. Путь заявки</option><option value="2">3. Роли и правила</option><option value="3">4. Обмен и перенос</option><option value="4">5. Запуск и приёмка</option><option value="report" disabled>Моё ТЗ</option></select>
+</div>
+<div class="privacy"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><p>Ответы остаются в этой вкладке. Скачайте результат до перезагрузки страницы. Напишите роли вместо имён. Не указывайте данные клиентов и доступы.</p></div>
+<button id="reset" class="plain"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Сбросить ответы</button></div></aside>
+<div>
+<div class="card body" id="editor"><section class="group" id="sec-0"><div class="topline">Раздел 1 из 5</div><h2 tabindex="-1">Цель и границы</h2><p class="lead">Начните с одного отдела. Какие изменения руководитель сможет проверить через месяц после запуска?</p><article id="start"><fieldset aria-describedby="h-start"><legend class="q">С чего начинаете?</legend><span class="hint" id="h-start">От этого зависит проверка перед запуском.</span><div class="pills"><label><input type="radio" name="start" value="Первый запуск" autocomplete="off"><span>Первый запуск</span></label><label><input type="radio" name="start" value="Доработка CRM" autocomplete="off"><span>Доработка CRM</span></label><label><input type="radio" name="start" value="Переход из другой CRM" autocomplete="off"><span>Переход из другой CRM</span></label></div></fieldset></article><article id="pain"><label for="f-pain" class="q">Что сейчас идёт не так?</label><span class="hint" id="h-pain">Где возникает проблема, как часто и что теряет команда?</span><textarea id="f-pain" rows="2" maxlength="850" autocomplete="off" spellcheck="false" aria-describedby="h-pain"></textarea><details><summary>Пример ответа</summary><p>Заявки из двух форм попадают в общую почту. В прошлую неделю 6 из 50 обращений остались без ответа.</p></details></article><article id="goal"><label for="f-goal" class="q">Как поймёте, что стало лучше?</label><span class="hint" id="h-goal">Укажите показатель, источник и срок проверки.</span><textarea id="f-goal" rows="2" maxlength="850" autocomplete="off" spellcheck="false" aria-describedby="h-goal"></textarea><details><summary>Пример ответа</summary><p>Через месяц проверить 50 новых заявок за неделю. У каждой есть ответственный и время первой попытки связи в CRM.</p></details></article><article id="scope"><label for="f-scope" class="q">Что входит в первый запуск?</label><span class="hint" id="h-scope">Назовите команды, число пользователей и объём работ.</span><textarea id="f-scope" rows="2" maxlength="850" autocomplete="off" spellcheck="false" aria-describedby="h-scope"></textarea><details><summary>Пример ответа</summary><p>Отдел продаж, 6 менеджеров и руководитель. Одна воронка, две формы сайта, один отчёт.</p></details></article><article id="later"><label for="f-later" class="q">Что оставите за рамками проекта?</label><span class="hint" id="h-later">Перечислите отложенные задачи и зависимости. Если их нет, так и укажите.</span><textarea id="f-later" rows="2" maxlength="850" autocomplete="off" spellcheck="false" aria-describedby="h-later"></textarea><details><summary>Пример ответа</summary><p>Обмен с бухгалтерией и складом обсудим после пилота. Телефонию в эту очередь не включаем.</p></details></article></section>
+<section class="group" id="sec-1"><div class="topline">Раздел 2 из 5</div><h2 tabindex="-1">Путь заявки</h2><p class="lead">Разберите обычное обращение и повторный запрос того же клиента. Опишите, где начинается и заканчивается работа.</p><article id="source"><label for="f-source" class="q">Откуда приходят обращения?</label><span class="hint" id="h-source">Сколько источников и что должно появиться в CRM?</span><textarea id="f-source" rows="2" maxlength="850" autocomplete="off" spellcheck="false" aria-describedby="h-source"></textarea><details><summary>Пример ответа</summary><p>Две формы сайта. Для нового обращения создаём сделку и связываем её с контактом. Сохраняем название формы и источник.</p></details></article><article id="stages"><label for="f-stages" class="q">Через какие этапы проходит сделка?</label><span class="hint" id="h-stages">Для каждого перехода укажите наблюдаемое условие.</span><textarea id="f-stages" rows="2" maxlength="850" autocomplete="off" spellcheck="false" aria-describedby="h-stages"></textarea><details><summary>Пример ответа</summary><p>Новая → Связались после разговора → Предложение после отправки расчёта → Успех по подтверждённой оплате. При отказе обязательна причина.</p></details></article><article id="fields"><label for="f-fields" class="q">Какие данные понадобятся?</label><span class="hint" id="h-fields">Укажите поля и в какой момент каждое становится обязательным.</span><textarea id="f-fields" rows="2" maxlength="850" autocomplete="off" spellcheck="false" aria-describedby="h-fields"></textarea><details><summary>Пример ответа</summary><p>На входе нужны способ связи и источник. До отправки предложения менеджер указывает потребность, сумму и следующую дату связи.</p></details></article><article id="repeat"><label for="f-repeat" class="q">Как отличить дубль от нового заказа?</label><span class="hint" id="h-repeat">Опишите, как поступить с повторной отправкой и с другой потребностью того же клиента.</span><textarea id="f-repeat" rows="2" maxlength="850" autocomplete="off" spellcheck="false" aria-describedby="h-repeat"></textarea><details><summary>Пример ответа</summary><p>Повтор с тем же номером отправки не создаёт вторую сделку. Новый заказ связываем с существующим контактом. Спорные совпадения проверяет руководитель.</p></details></article></section>
+<section class="group" id="sec-2"><div class="topline">Раздел 3 из 5</div><h2 tabindex="-1">Роли и правила</h2><p class="lead">Опишите решения команды в рабочее время и исключения. Для каждой автоматизации нужен момент остановки.</p><article id="routing"><label for="f-routing" class="q">Кто принимает заявку?</label><span class="hint" id="h-routing">Укажите порядок назначения, резерв и действия вне графика.</span><textarea id="f-routing" rows="2" maxlength="850" autocomplete="off" spellcheck="false" aria-describedby="h-routing"></textarea><details><summary>Пример ответа</summary><p>В рабочее время заявки распределяются по очереди между дежурными. Если никого нет, отвечает руководитель. Ночные заявки попадают в утреннюю очередь.</p></details></article><article id="rights"><label for="f-rights" class="q">Кто что видит и меняет?</label><span class="hint" id="h-rights">Разделите просмотр, редактирование, удаление и экспорт. Называйте роли без имён.</span><textarea id="f-rights" rows="2" maxlength="850" autocomplete="off" spellcheck="false" aria-describedby="h-rights"></textarea><details><summary>Пример ответа</summary><p>Менеджер читает и меняет свои сделки, без удаления и экспорта. Руководитель видит отдел и может менять ответственного. Настройки доступны администратору.</p></details></article><article id="robot"><label for="f-robot" class="q">Какое действие нужно автоматизировать?</label><span class="hint" id="h-robot">Укажите событие, условие, действие, срок и отмену. Если автоматизация не нужна, напишите об этом.</span><textarea id="f-robot" rows="2" maxlength="850" autocomplete="off" spellcheck="false" aria-describedby="h-robot"></textarea><details><summary>Пример ответа</summary><p>При новой сделке создать одно дело на первый контакт. Через 30 рабочих минут без попытки связи уведомить руководителя один раз. После звонка или закрытия сделки отменить напоминание.</p></details></article><article id="reporting"><label for="f-reporting" class="q">Что должен показывать отчёт?</label><span class="hint" id="h-reporting">Определите единицу подсчёта, период и исключения.</span><textarea id="f-reporting" rows="2" maxlength="850" autocomplete="off" spellcheck="false" aria-describedby="h-reporting"></textarea><details><summary>Пример ответа</summary><p>По каждой форме показать число уникальных заявок, поступивших за неделю, и сколько из них без попытки связи к моменту проверки. Исключить учебные записи и технические повторы.</p></details></article></section>
+<section class="group" id="sec-3"><div class="topline">Раздел 4 из 5</div><h2 tabindex="-1">Обмен и перенос</h2><p class="lead">Отделите постоянную передачу данных от однократной загрузки истории. Для каждого подключения опишите свой порядок сверки.</p><article id="exchange"><fieldset aria-describedby="h-exchange"><legend class="q">Нужен обмен с другими системами?</legend><span class="hint" id="h-exchange">Учитывайте сайт, телефонию, почту и учётные системы.</span><div class="pills"><label><input type="radio" name="exchange" value="Да" autocomplete="off"><span>Да</span></label><label><input type="radio" name="exchange" value="Нет" autocomplete="off"><span>Нет</span></label><label><input type="radio" name="exchange" value="Нужно решить" autocomplete="off"><span>Нужно решить</span></label></div></fieldset></article><article id="flow" data-when="exchange"><label for="f-flow" class="q">Какие данные и куда передавать?</label><span class="hint" id="h-flow">Назовите источник, получателя, объекты, направление и частоту.</span><textarea id="f-flow" rows="2" maxlength="850" autocomplete="off" spellcheck="false" aria-describedby="h-flow"></textarea><details><summary>Пример ответа</summary><p>Сайт передаёт в CRM номер отправки, канал связи, форму и источник сразу после отправки. Данные в обратную сторону не передаются.</p></details></article><article id="failure" data-when="exchange"><label for="f-failure" class="q">Как проверить обмен после сбоя?</label><span class="hint" id="h-failure">Укажите ключ сопоставления, повтор, журнал и ответственного за разбор.</span><textarea id="f-failure" rows="2" maxlength="850" autocomplete="off" spellcheck="false" aria-describedby="h-failure"></textarea><details><summary>Пример ответа</summary><p>Ключ — номер отправки. При временной ошибке сайт повторяет передачу с тем же номером. Администратор сверяет журнал отправок со сделками и разбирает расхождения.</p></details></article><article id="migrate"><fieldset aria-describedby="h-migrate"><legend class="q">Нужно перенести старые данные?</legend><span class="hint" id="h-migrate">Включая выгрузки из таблиц, почты и прежней CRM.</span><div class="pills"><label><input type="radio" name="migrate" value="Да" autocomplete="off"><span>Да</span></label><label><input type="radio" name="migrate" value="Нет" autocomplete="off"><span>Нет</span></label><label><input type="radio" name="migrate" value="Нужно решить" autocomplete="off"><span>Нужно решить</span></label></div></fieldset></article><article id="migration" data-when="migrate"><label for="f-migration" class="q">Что и в каком объёме переносить?</label><span class="hint" id="h-migration">Опишите источник, период, связи, правила дублей, контрольную выборку и способ отмены.</span><textarea id="f-migration" rows="2" maxlength="850" autocomplete="off" spellcheck="false" aria-describedby="h-migration"></textarea><details><summary>Пример ответа</summary><p>Из таблицы перенести 120 открытых заказов с контактами. Сначала сверить 10 учебных строк по номеру заказа и связям. Перед загрузкой сохранить исходник, пометить партию и проверить отмену на копии.</p></details></article></section>
+<section class="group" id="sec-4"><div class="topline">Раздел 5 из 5</div><h2 tabindex="-1">Запуск и приёмка</h2><p class="lead">Запишите, кто проведёт пробный запуск, что будет доказательством результата и как согласовать изменения.</p><article id="launch"><label for="f-launch" class="q">Кто готовит запуск и когда?</label><span class="hint" id="h-launch">Укажите зависимые работы, ориентир по срокам, участников пилота и резервный порядок.</span><textarea id="f-launch" rows="2" maxlength="850" autocomplete="off" spellcheck="false" aria-describedby="h-launch"></textarea><details><summary>Пример ответа</summary><p>Руководитель согласует роли и график в первую неделю. После проверки форм два менеджера работают в пилоте пять дней. При сбое фиксируют обращения в резервном журнале.</p></details></article><article id="teach"><label for="f-teach" class="q">Как передать систему команде?</label><span class="hint" id="h-teach">Укажите формат, участников, материалы, поддержку и проверку навыков.</span><textarea id="f-teach" rows="2" maxlength="850" autocomplete="off" spellcheck="false" aria-describedby="h-teach"></textarea><details><summary>Пример ответа</summary><p>Провести практику для менеджеров и руководителя. Передать короткую инструкцию. Каждый менеджер проводит учебную сделку. Первую неделю вопросы собирает администратор.</p></details></article><article id="test"><label for="f-test" class="q">Какой сценарий обязательно показать?</label><span class="hint" id="h-test">Опишите исходную ситуацию, действие и ожидаемый результат на учебных данных.</span><textarea id="f-test" rows="2" maxlength="850" autocomplete="off" spellcheck="false" aria-describedby="h-test"></textarea><details><summary>Пример ответа</summary><p>В нерабочее время дважды передать одну учебную заявку. Утром у дежурного одна сделка и одно дело. После фиксации звонка напоминание о просрочке не приходит.</p></details></article><article id="owner"><label for="f-owner" class="q">Кто принимает работу и решает спорные вопросы?</label><span class="hint" id="h-owner">Назовите роль, порядок фиксации замечаний и согласования новых задач.</span><textarea id="f-owner" rows="2" maxlength="850" autocomplete="off" spellcheck="false" aria-describedby="h-owner"></textarea><details><summary>Пример ответа</summary><p>Руководитель продаж отмечает результат каждого сценария в протоколе. Ошибки проверяем повторно после исправления. Дополнительные работы начинаем после согласования объёма, цены и срока.</p></details></article></section>
+
+<div class="switch"><button id="back" class="plain"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Назад</button><button id="next" class="btn primary"><span>Далее</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+</div>
+<section class="card body" id="report" hidden><div class="topline">AutoBIT24 · Битрикс24</div><h2 tabindex="-1">Проект технического задания</h2><p id="status" role="status"></p><div class="export"><button class="btn primary" id="save"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать TXT</button><button class="btn" id="print"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>Печать / PDF</button><button class="plain" id="edit">К ответам</button></div>
+<p class="notice">В файл и печатную версию попадут все видимые ответы. Перед отправкой проверьте содержимое.</p><div id="output"></div>
+<div class="switch"><button id="resume" class="plain"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>К ответам</button><button class="btn primary" id="download"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать TXT</button></div></section>
+<div class="after"><a target="_blank" rel="noopener noreferrer" href="https://autobit24.ru/blog/kak-sostavit-tz-na-vnedrenie-bitrix24-poshagovaya-instrukciya/">Как составить ТЗ <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Руководство AutoBIT24</span></div></div></div>
+</main>
+<footer class="wrap"><span>AutoBIT24</span><a target="_blank" rel="noopener noreferrer" href="https://artemivaschenko2606-web.github.io/AUTOBIT24/bitrix24-audit/">Аудит Битрикс24 за 15 минут <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+<dialog id="dialog" aria-labelledby="modal-title"><h2 id="modal-title"></h2><p id="modal-hint"></p><div class="switch"><button class="btn" id="cancel" autofocus>Отмена</button><button class="btn primary" id="ok">Продолжить</button></div></dialog>
+<script>(() => {
+'use strict';
+const data={
+  "v": 1,
+  "slug": "bitrix24-spec",
+  "kind": "spec",
+  "title": "Конструктор ТЗ на внедрение Битрикс24",
+  "head": "Конструктор ТЗ",
+  "accent": "на внедрение Битрикс24",
+  "lead": "Опишите одну продажу от заявки до результата. Получите черновик технического задания, сценарии приёмки и список вопросов к команде.",
+  "output": "Моё ТЗ",
+  "document": "Проект технического задания",
+  "guide": "https://autobit24.ru/blog/kak-sostavit-tz-na-vnedrenie-bitrix24-poshagovaya-instrukciya/",
+  "link": "Как составить ТЗ",
+  "groups": [
+    {
+      "title": "Цель и границы",
+      "intro": "Начните с одного отдела. Какие изменения руководитель сможет проверить через месяц после запуска?",
+      "items": [
+        {
+          "id": "start",
+          "name": "С чего начинаете?",
+          "hint": "От этого зависит проверка перед запуском.",
+          "example": "Первый запуск",
+          "options": [
+            "Первый запуск",
+            "Доработка CRM",
+            "Переход из другой CRM"
+          ],
+          "label": "Исходное состояние"
+        },
+        {
+          "id": "pain",
+          "name": "Что сейчас идёт не так?",
+          "hint": "Где возникает проблема, как часто и что теряет команда?",
+          "example": "Заявки из двух форм попадают в общую почту. В прошлую неделю 6 из 50 обращений остались без ответа.",
+          "label": "Проблема"
+        },
+        {
+          "id": "goal",
+          "name": "Как поймёте, что стало лучше?",
+          "hint": "Укажите показатель, источник и срок проверки.",
+          "example": "Через месяц проверить 50 новых заявок за неделю. У каждой есть ответственный и время первой попытки связи в CRM.",
+          "label": "Показатель результата и период проверки"
+        },
+        {
+          "id": "scope",
+          "name": "Что входит в первый запуск?",
+          "hint": "Назовите команды, число пользователей и объём работ.",
+          "example": "Отдел продаж, 6 менеджеров и руководитель. Одна воронка, две формы сайта, один отчёт.",
+          "label": "В первую очередь входит"
+        },
+        {
+          "id": "later",
+          "name": "Что оставите за рамками проекта?",
+          "hint": "Перечислите отложенные задачи и зависимости. Если их нет, так и укажите.",
+          "example": "Обмен с бухгалтерией и складом обсудим после пилота. Телефонию в эту очередь не включаем.",
+          "label": "За рамками первой очереди"
+        }
+      ]
+    },
+    {
+      "title": "Путь заявки",
+      "intro": "Разберите обычное обращение и повторный запрос того же клиента. Опишите, где начинается и заканчивается работа.",
+      "items": [
+        {
+          "id": "source",
+          "name": "Откуда приходят обращения?",
+          "hint": "Сколько источников и что должно появиться в CRM?",
+          "example": "Две формы сайта. Для нового обращения создаём сделку и связываем её с контактом. Сохраняем название формы и источник.",
+          "label": "Источники и создание записей"
+        },
+        {
+          "id": "stages",
+          "name": "Через какие этапы проходит сделка?",
+          "hint": "Для каждого перехода укажите наблюдаемое условие.",
+          "example": "Новая → Связались после разговора → Предложение после отправки расчёта → Успех по подтверждённой оплате. При отказе обязательна причина.",
+          "label": "Этапы и условия переходов"
+        },
+        {
+          "id": "fields",
+          "name": "Какие данные понадобятся?",
+          "hint": "Укажите поля и в какой момент каждое становится обязательным.",
+          "example": "На входе нужны способ связи и источник. До отправки предложения менеджер указывает потребность, сумму и следующую дату связи.",
+          "label": "Поля и обязательность"
+        },
+        {
+          "id": "repeat",
+          "name": "Как отличить дубль от нового заказа?",
+          "hint": "Опишите, как поступить с повторной отправкой и с другой потребностью того же клиента.",
+          "example": "Повтор с тем же номером отправки не создаёт вторую сделку. Новый заказ связываем с существующим контактом. Спорные совпадения проверяет руководитель.",
+          "label": "Повторы и новые заказы"
+        }
+      ]
+    },
+    {
+      "title": "Роли и правила",
+      "intro": "Опишите решения команды в рабочее время и исключения. Для каждой автоматизации нужен момент остановки.",
+      "items": [
+        {
+          "id": "routing",
+          "name": "Кто принимает заявку?",
+          "hint": "Укажите порядок назначения, резерв и действия вне графика.",
+          "example": "В рабочее время заявки распределяются по очереди между дежурными. Если никого нет, отвечает руководитель. Ночные заявки попадают в утреннюю очередь.",
+          "label": "Назначение и замещение"
+        },
+        {
+          "id": "rights",
+          "name": "Кто что видит и меняет?",
+          "hint": "Разделите просмотр, редактирование, удаление и экспорт. Называйте роли без имён.",
+          "example": "Менеджер читает и меняет свои сделки, без удаления и экспорта. Руководитель видит отдел и может менять ответственного. Настройки доступны администратору.",
+          "label": "Права по ролям"
+        },
+        {
+          "id": "robot",
+          "name": "Какое действие нужно автоматизировать?",
+          "hint": "Укажите событие, условие, действие, срок и отмену. Если автоматизация не нужна, напишите об этом.",
+          "example": "При новой сделке создать одно дело на первый контакт. Через 30 рабочих минут без попытки связи уведомить руководителя один раз. После звонка или закрытия сделки отменить напоминание.",
+          "label": "События, действия и отмена"
+        },
+        {
+          "id": "reporting",
+          "name": "Что должен показывать отчёт?",
+          "hint": "Определите единицу подсчёта, период и исключения.",
+          "example": "По каждой форме показать число уникальных заявок, поступивших за неделю, и сколько из них без попытки связи к моменту проверки. Исключить учебные записи и технические повторы.",
+          "label": "Правила расчёта отчёта"
+        }
+      ]
+    },
+    {
+      "title": "Обмен и перенос",
+      "intro": "Отделите постоянную передачу данных от однократной загрузки истории. Для каждого подключения опишите свой порядок сверки.",
+      "items": [
+        {
+          "id": "exchange",
+          "name": "Нужен обмен с другими системами?",
+          "hint": "Учитывайте сайт, телефонию, почту и учётные системы.",
+          "example": "Да",
+          "options": [
+            "Да",
+            "Нет",
+            "Нужно решить"
+          ],
+          "label": "Обмен с внешними системами"
+        },
+        {
+          "id": "flow",
+          "name": "Какие данные и куда передавать?",
+          "hint": "Назовите источник, получателя, объекты, направление и частоту.",
+          "example": "Сайт передаёт в CRM номер отправки, канал связи, форму и источник сразу после отправки. Данные в обратную сторону не передаются.",
+          "when": "exchange",
+          "label": "Состав и направление обмена"
+        },
+        {
+          "id": "failure",
+          "name": "Как проверить обмен после сбоя?",
+          "hint": "Укажите ключ сопоставления, повтор, журнал и ответственного за разбор.",
+          "example": "Ключ — номер отправки. При временной ошибке сайт повторяет передачу с тем же номером. Администратор сверяет журнал отправок со сделками и разбирает расхождения.",
+          "when": "exchange",
+          "label": "Сверка и восстановление"
+        },
+        {
+          "id": "migrate",
+          "name": "Нужно перенести старые данные?",
+          "hint": "Включая выгрузки из таблиц, почты и прежней CRM.",
+          "example": "Да",
+          "options": [
+            "Да",
+            "Нет",
+            "Нужно решить"
+          ],
+          "label": "Перенос истории"
+        },
+        {
+          "id": "migration",
+          "name": "Что и в каком объёме переносить?",
+          "hint": "Опишите источник, период, связи, правила дублей, контрольную выборку и способ отмены.",
+          "example": "Из таблицы перенести 120 открытых заказов с контактами. Сначала сверить 10 учебных строк по номеру заказа и связям. Перед загрузкой сохранить исходник, пометить партию и проверить отмену на копии.",
+          "when": "migrate",
+          "label": "Объём и проверка переноса"
+        }
+      ]
+    },
+    {
+      "title": "Запуск и приёмка",
+      "intro": "Запишите, кто проведёт пробный запуск, что будет доказательством результата и как согласовать изменения.",
+      "items": [
+        {
+          "id": "launch",
+          "name": "Кто готовит запуск и когда?",
+          "hint": "Укажите зависимые работы, ориентир по срокам, участников пилота и резервный порядок.",
+          "example": "Руководитель согласует роли и график в первую неделю. После проверки форм два менеджера работают в пилоте пять дней. При сбое фиксируют обращения в резервном журнале.",
+          "label": "Пилот, сроки и резервный порядок"
+        },
+        {
+          "id": "teach",
+          "name": "Как передать систему команде?",
+          "hint": "Укажите формат, участников, материалы, поддержку и проверку навыков.",
+          "example": "Провести практику для менеджеров и руководителя. Передать короткую инструкцию. Каждый менеджер проводит учебную сделку. Первую неделю вопросы собирает администратор.",
+          "label": "Обучение и передача"
+        },
+        {
+          "id": "test",
+          "name": "Какой сценарий обязательно показать?",
+          "hint": "Опишите исходную ситуацию, действие и ожидаемый результат на учебных данных.",
+          "example": "В нерабочее время дважды передать одну учебную заявку. Утром у дежурного одна сделка и одно дело. После фиксации звонка напоминание о просрочке не приходит.",
+          "label": "Контрольный сценарий заказчика"
+        },
+        {
+          "id": "owner",
+          "name": "Кто принимает работу и решает спорные вопросы?",
+          "hint": "Назовите роль, порядок фиксации замечаний и согласования новых задач.",
+          "example": "Руководитель продаж отмечает результат каждого сценария в протоколе. Ошибки проверяем повторно после исправления. Дополнительные работы начинаем после согласования объёма, цены и срока.",
+          "label": "Ответственные за приёмку и порядок изменений"
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    [
+      "Входящая заявка",
+      "Создайте учебное обращение из каждого выбранного источника. Сверьте карточку, ответственного и следующее действие с описанными правилами."
+    ],
+    [
+      "Повторное обращение",
+      "Повторите одну отправку, затем оформите новый запрос того же учебного клиента. Сверьте число записей и связи с контактом."
+    ],
+    [
+      "Переходы и доступ",
+      "Пройдите до успеха и до отказа. Проверьте обязательные поля, затем сравните результат под двумя ролями, в том числе для запрещённого действия."
+    ],
+    [
+      "Замещение и сроки",
+      "Проверьте обращение при отсутствии основного исполнителя. Если есть напоминание, проверьте отдельно просрочку и закрытие до срока."
+    ],
+    [
+      "Контроль отчёта",
+      "Вручную посчитайте результат на небольшом наборе учебных записей, включая отмену и повтор. Сравните с отчётом за тот же период."
+    ],
+    [
+      "Обмен после сбоя",
+      "На имитации воспроизведите повтор передачи после временного сбоя. Сверьте журнал, число объектов и их связи.",
+      "exchange"
+    ],
+    [
+      "Пробный перенос",
+      "На копии сравните количество записей, заполнение полей, связи и спорные совпадения. Проверьте согласованный способ отмены.",
+      "migrate"
+    ],
+    [
+      "Сохранность прежнего процесса",
+      "Повторите согласованные примеры до и после изменения на копии. Сверьте прежние данные и действия, которые должны сохраниться.",
+      "existing"
+    ]
+  ]
+};
+const id=n=>document.getElementById(n), all=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const spec=data.kind==='spec',groups=all('.group'),nav=all('nav button');
+const rows=data.groups.flatMap((g,i)=>g.items.map(v=>({...v,group:i})));
+const inputs=all('#editor input,#editor textarea');
+const choice=q=>id(q.id).querySelector('input:checked')?.value||'';
+const value=q=>id('f-'+q.id)?.value.trim()??choice(q);
+const visible=q=>!q.when||choice({id:q.when})==='Да';
+const done=q=>!!value(q)&&value(q)!=='Нужно решить';
+let active=0,example=false,action='',wasReport=false;
+const set=(key,s)=>id(key).textContent=s;
+function add(node,tag,text,cls=''){
+ const e=document.createElement(tag);e.className=cls;e.textContent=text;node.append(e);return e;
+}
+const fmt=v=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',minimumFractionDigits:v%100?2:0,maximumFractionDigits:2}).format(v/100);
+function parse(raw){
+ const s=raw.trim().replace(/[\u00a0\u202f]/g,' ');
+ if(!s)return null;
+ if(!/^(?:\d{1,9}|\d{1,3}(?: \d{3}){1,2})(?:[,.]\d{1,2})?$/.test(s))return NaN;
+ const [rub,cop='']=s.replace(/ /g,'').split(/[,.]/);
+ return Number(rub)*100+Number(cop.padEnd(2,'0'));
+}
+function cost(){
+ if(spec)return null;
+ const fields=data.budget.map(([k,label])=>{
+  const v=parse(id(k).value),bad=Number.isNaN(v);
+  id(k).setAttribute('aria-invalid',String(bad));
+  set(k+'-error',bad?'От 0 до 999 999 999,99 ₽. До двух цифр после запятой.':'');
+  return {k,label,v,bad};
+ });
+ const req=fields.slice(0,4),entered=fields.some(f=>f.v!==null);
+ const invalid=fields.filter(f=>f.bad),missing=req.filter(f=>f.v===null);
+ const valid=req.every(f=>Number.isSafeInteger(f.v));
+ const [w,o,m,y,q]=fields.map(f=>f.v);
+ const total=valid?w+o+12*m+y:null;
+ const difference=valid&&Number.isSafeInteger(q)?total-q:null;
+ const head=valid?'Первый год · '+fmt(total):'Расходы за первый год';
+ const formula=valid?fmt(w)+' + '+fmt(o)+' + 12 × '+fmt(m)+' + '+fmt(y):'Для расчёта нужны четыре суммы. Пропущенные значения не считаются нулями.';
+ const comparison=difference===null?'':difference===0?'Расчёт совпадает с итогом сметы.':'Расчёт '+(difference>0?'выше':'ниже')+' итога сметы на '+fmt(Math.abs(difference))+'. Сверьте период и состав платежей.';
+ set('total',head);set('formula',formula);set('delta',comparison);
+ return {fields,entered,invalid,missing,valid,total,head,formula,comparison};
+}
+function state(){
+ const shown=rows.filter(visible),pending=shown.filter(q=>!done(q));
+ const filled=shown.length-pending.length;
+ const money=cost();
+ return {shown,pending,filled,money,has:shown.some(q=>!!value(q))||money?.entered===true,
+  blankCost:money?.entered&&!money.valid,blocked:!!money?.invalid.length};
+}
+function update(){
+ rows.forEach(q=>id(q.id).hidden=!visible(q));
+ const s=state();set('counter',s.filled+' из '+s.shown.length);
+ id('progress').max=s.shown.length;id('progress').value=s.filled;
+ nav.forEach((b,i)=>{
+  const items=s.shown.filter(q=>q.group===i);
+  const completed=items.filter(done).length;
+  const full=items.length?completed===items.length:s.money.valid&&!s.blocked;
+  b.classList.toggle('filled',full);
+  const text=items.length?completed+'/'+items.length:s.blocked?'!':s.money.valid?'✓':s.money.entered?'…':'₽';
+  b.lastElementChild.textContent=text;
+  id('jump').options[i].textContent=(i+1)+'. '+b.children[1].textContent+' · '+text;
+ });
+ id('demo-msg').hidden=!example;
+ id('back').disabled=active===0;
+ id('next').firstElementChild.textContent=active===groups.length-1?data.output:'Далее';
+ id('reset').disabled=!inputs.some(i=>i.type==='radio'?i.checked:!!i.value);
+ return s;
+}
+function move(el){
+ el.focus({preventScroll:true});el.scrollIntoView({block:'start',behavior:'instant'});
+}
+function show(i,scroll=true,target=null){
+ if(!groups[i])return;
+ active=i;id('editor').hidden=false;id('report').hidden=true;
+ groups.forEach((g,n)=>g.hidden=n!==i);
+ nav.forEach((b,n)=>n===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+ id('jump').value=String(i);id('results').disabled=false;
+ update();
+ if(scroll)move(target||groups[i].querySelector('h2'));
+}
+function outcome(){
+ const s=update(),out=id('output');out.replaceChildren();
+ const section=(title,theme='')=>{const el=add(out,'section','',theme);add(el,'h3',title);return el};
+ const line=(el,key,t)=>{const entry=add(el,'div','','entry');add(entry,'b',key);add(entry,'p',t)};
+ const rowLink=(el,q,txt)=>{const b=add(el,'button',txt,'row-link');b.addEventListener('click',()=>show(q.group,true,id('f-'+q.id)||id(q.id).querySelector('input:checked')||id(q.id).querySelector('input')))};
+ const bullets=(el,arr)=>{const list=add(el,'ul','');arr.forEach(t=>add(list,'li',t))};
+ const values=(v)=>s.shown.filter(q=>value(q)===v);
+ const none=!s.has,onlySkip=!spec&&values('skip').length===s.shown.length;
+ let status='';
+ if(none)status='Пока нет ответов. Вернитесь к вопросам или откройте учебный пример.';
+ else if(spec)status='Заполнено '+s.filled+' из '+s.shown.length+'. '+(s.pending.length?'Осталось согласовать — '+s.pending.length+'.':'Проверьте формулировки с командой перед согласованием.');
+ else {
+  const relevant=s.shown.length-values('skip').length;
+  status=onlySkip?'Все пункты вне задачи. Проверенных требований нет.':'Проверено '+(s.filled-values('skip').length)+' из '+relevant+'.';
+  status+=' Есть — '+values('ok').length+'. Уточнить — '+values('ask').length+'. Нет — '+values('no').length+'. Вне задачи — '+values('skip').length+'.';
+  if(s.pending.length)status+=' Без отметки — '+s.pending.length+'.';
+  if(s.blocked)status+=' Исправьте суммы перед экспортом.';
+ }
+ set('status',(example?'Учебный пример · ':'')+status);
+ id('report').querySelector('h2').textContent=data.document;
+ const disabled=none||s.blocked;
+ for(const n of ['save','print','download'])id(n).disabled=disabled;
+ id('resume').textContent=s.blocked?'Исправить суммы':s.pending.length?'К пропуску':'К ответам';
+ if(none)return s;
+ if(!spec){
+  const money=s.money;
+  if(money.entered){
+   const el=section(money.head,'budget-result');
+   add(el,'p',money.formula);if(money.comparison)add(el,'p',money.comparison,'difference');
+   for(const f of money.fields)if(f.k!=='quoted'||f.v!==null)line(el,f.label,f.bad?'Исправьте значение':f.v===null?'Сумма неизвестна':fmt(f.v));
+   if(s.blocked){const b=add(el,'button','Исправить суммы','btn');b.addEventListener('click',resume)}
+  }else add(out,'p','Расходы первого года не рассчитывались.','note');
+  for(const [key,title,desc] of [['no','Чего нет в смете','Запросите дополнение к предложению.'],['ask','Что уточнить','Попросите показать ответ в смете или приложении.']]){
+   const list=values(key);if(!list.length)continue;
+   const el=section(title+' · '+list.length,key);add(el,'p',desc);bullets(el,list.map(q=>q.ask));
+  }
+  if(!values('no').length&&!values('ask').length&&!s.pending.length&&!onlySkip)add(out,'p','По вашим отметкам все применимые пункты описаны. Сверьте формулировки с требованиями и приложениями.','note');
+ }
+ if(s.pending.length){
+  const el=section(spec?'Осталось согласовать':'Без отметки','pending');
+  for(const q of s.pending)rowLink(el,q,q.name);
+ }
+ for(const [n,g]of data.groups.entries()){
+  const items=s.shown.filter(q=>q.group===n);
+  const el=section((n+1)+'. '+g.title);
+  for(const q of items)line(el,spec?q.label:q.name,spec?value(q)||'Согласовать':data.states[value(q)]||'Без отметки');
+ }
+ if(spec){
+  const el=section('Сценарии для приёмки','acceptance');
+  add(el,'p','Предварительный список. Согласуйте ожидаемые результаты и проверьте на учебных данных без отправок клиентам.');
+  const start=value(rows[0]);
+  for(const [title,txt,when]of data.scenarios){
+   if(when&&(when==='existing'?!start||start==='Первый запуск':choice({id:when})!=='Да'))continue;
+   line(el,title,txt);
+  }
+  add(el,'p','Для каждой проверки укажите роль исполнителя, фактический результат, замечание и дату повторной проверки.','note');
+ }
+ add(out,'p',spec?'Черновик для согласования с исполнителем. Проверьте возможности выбранных сервисов, сроки, стоимость и состав работ.':'Отчёт основан на ваших отметках. Стоимость услуг на рынке и полнота договора не проверяются.','note');
+ return s;
+}
+function report(){
+ outcome();id('editor').hidden=true;id('report').hidden=false;id('jump').value='report';
+ nav.forEach(b=>b.removeAttribute('aria-current'));id('results').disabled=true;
+ move(id('report').querySelector('h2'));
+}
+function resume(){
+ const s=state();
+ if(s.blocked)return show(groups.length-1,true,id(s.money.invalid[0].k));
+ const q=s.pending[0];
+ if(q)return show(q.group,true,id('f-'+q.id)||id(q.id).querySelector('input:checked')||id(q.id).querySelector('input'));
+ show(active);
+}
+function download(){
+ const s=outcome();if(!s.has||s.blocked)return;
+ const date=new Date().toLocaleDateString('ru-RU');
+ const lines=['AutoBIT24   /   '+(spec?'Проект технического задания на внедрение Битрикс24':data.title),date,'',id('status').textContent,''];
+ for(const el of id('output').children){
+  if(el.tagName==='P')lines.push(el.textContent,'');
+  else for(const row of el.children){
+   if(row.tagName==='H3')lines.push('',row.textContent.toUpperCase());
+   if(row.tagName==='BUTTON')lines.push('• '+row.textContent);
+   if(row.tagName==='UL')for(const li of row.children)lines.push('• '+li.textContent);
+   if(row.tagName==='P')lines.push(row.textContent);
+   if(row.tagName==='DIV')lines.push('',row.firstChild.textContent,row.lastChild.textContent);
+  }
+ }
+ lines.push('','AutoBIT24   /   '+data.guide);
+ const url=URL.createObjectURL(new Blob(['\uFEFF',lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.download='AutoBIT24-'+(spec?'TZ':'Smeta')+'-'+(example?'example-':'')+date+'.txt';a.href=url;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+function replace(withExample){
+ example=withExample;
+ for(const x of inputs){if(x.type==='radio')x.checked=false;else x.value=''}
+ if(example){
+  for(const q of rows){
+   const f=id('f-'+q.id);
+   if(f)f.value=q.example;
+   else all('input',id(q.id)).find(x=>x.value===q.example).checked=true;
+  }
+  if(data.budget)for(const [k,,,v]of data.budget)id(k).value=v;
+ }
+ all('details').forEach(e=>e.open=false);
+ show(0,false);if(example)report();else {id('demo').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function confirmChange(which){
+ if(which==='demo'&&id('reset').disabled){replace(true);return}
+ action=which;
+ set('modal-title',which==='demo'?'Открыть учебный пример?':'Сбросить ответы?');
+ set('modal-hint','Текущие ответы будут удалены. Сначала скачайте результат, если хотите его сохранить.');
+ set('ok',which==='demo'?'Заменить ответы':'Сбросить');
+ id('dialog').showModal();
+}
+id('ok').addEventListener('click',()=>{id('dialog').close();replace(action==='demo')});
+id('cancel').addEventListener('click',()=>id('dialog').close());
+for(const k of ['fresh','reset','demo'])id(k).addEventListener('click',()=>confirmChange(k));
+id('editor').addEventListener('input',update);id('editor').addEventListener('change',update);
+nav.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+id('jump').addEventListener('change',e=>show(Number(e.target.value)));
+id('back').addEventListener('click',()=>show(active-1));
+id('next').addEventListener('click',()=>active===groups.length-1?report():show(active+1));
+id('results').addEventListener('click',report);
+id('edit').addEventListener('click',()=>show(active));
+id('resume').addEventListener('click',resume);
+id('save').addEventListener('click',download);id('download').addEventListener('click',download);
+id('print').addEventListener('click',()=>window.print());
+window.addEventListener('beforeprint',()=>{wasReport=!id('report').hidden;outcome();id('report').hidden=false});
+window.addEventListener('afterprint',()=>{id('report').hidden=!wasReport});
+window.addEventListener('pageshow',()=>{update();if(!id('report').hidden)outcome()});
+document.documentElement.classList.add('js');show(0,false);
+})();</script></body></html>
