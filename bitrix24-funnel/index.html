@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SElzjWxjv17fi7bzBtae3SZB+b/GuUb+Lvh/qLGzKdc='; style-src 'sha256-EoIpLOHe1U+3Gnbnb1wYiKPRIgVKsEzyxW2k5NCHkzg='; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конструктор воронки продаж Битрикс24 · AutoBIT24</title>
+<meta name="description" content="Опишите путь сделки от заявки до результата. Соберите схему с полями, сроками и роботами для каждого этапа и скачайте задание на настройку.">
+<style>:root{--ink:#202226;--muted:#60656d;--rule:#e3e5e9;--base:#f5f6f8;--red:#c13221;--tint:#fcf0ed;--green:#176d52;--amber:#915510;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--base);-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,p,h1,h2,h3,ul,fieldset,legend{margin:0;padding:0}
+button,select,textarea,input{font:inherit;color:inherit}
+button,select,summary,input[type=radio],label:has(input){cursor:pointer;touch-action:manipulation}
+button{border:none;background:none;padding:0;text-align:inherit}
+button:disabled{opacity:.52;cursor:default}
+button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible,.pills input:focus-visible+span{outline:3px solid #3475cd;outline-offset:3px}
+h1,h2,h3{line-height:1.19}
+h2{font-size:clamp(23px,2.1vw,28px);letter-spacing:-.7px;scroll-margin-top:68px}
+h3{font-size:20px;letter-spacing:-.4px}
+p,li,b,.row-link{overflow-wrap:anywhere}
+[tabindex="-1"]:focus{outline:none}
+.wrap{width:min(1152px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--rule)}
+.bar,.brand,.tools,.btn,.plain,.hero,.meter>div,.switch,.after,footer,.export,.money,.after a,footer a{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{min-height:74px}
+.brand{font-size:23px;font-weight:800;letter-spacing:-1px;gap:8px}
+.brand b,.hero h1 span,.topline,.count{color:var(--red)}
+.icon{width:19px;height:19px;flex-shrink:0;vertical-align:middle}
+.btn,.plain,.after a,footer a{justify-content:center;gap:8px;font-size:14px;line-height:1.3;font-weight:580;text-decoration:none}
+.btn,.plain{min-height:42px}
+.btn{padding:10px 17px;border-radius:10px;border:1px solid #d6d9df;background:white;box-shadow:0 2px 3px #16232308}
+.tools{gap:26px}
+.plain,footer,.after{color:var(--muted)}
+.btn:hover:enabled{background:#f8f9fa;border-color:#aaaeb5}
+.primary{background:var(--red);border-color:transparent;color:#fff}
+.primary:hover:enabled{background:#a42718;border-color:#a42718}
+.plain:enabled:hover,.after a:hover,footer a:hover,.row-link:hover,summary:hover{color:var(--red)}
+.hero{padding:26px 0 29px;min-height:223px;gap:18px}
+.hero h1{font-size:clamp(34px,3.54vw,49px);letter-spacing:-.041em;line-height:1.08;font-weight:750}
+.hero h1 span{display:block}
+.hero p{font-size:17px;color:#525760;max-width:673px;line-height:1.48;margin-top:13px}
+.art{width:30%;max-width:335px;flex:none;margin-right:3%}
+.layout{display:grid;grid-template-columns:26.4% minmax(0,1fr);align-items:start;gap:26px}
+aside{position:sticky;top:17px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:19px;box-shadow:0 2px 3px #1b253004,0 6px 16px #22293603}
+.side{padding:20px 12px 12px}
+.meter{padding:0 10px 18px;font-size:14px;font-variant-numeric:tabular-nums}
+.meter span{color:var(--muted);font-weight:550}
+progress{display:block;appearance:none;width:100%;height:6px;border:0;border-radius:6px;background:#eceef1;margin-top:11px;overflow:hidden}
+progress::-webkit-progress-bar{background:#eceef1}
+progress::-webkit-progress-value{background:var(--red);border-radius:8px}
+progress::-moz-progress-bar{background:var(--red)}
+nav{border-top:1px solid var(--rule);padding-top:12px}
+nav button{display:grid;width:100%;grid-template-columns:25px 1fr auto;gap:10px;align-items:center;border-radius:10px;padding:12px 10px;font-size:14px;font-weight:540;line-height:1.35;color:#3e444d}
+nav button+button{margin-top:3px}
+nav button:hover{background:#f7f8fa}
+.num{height:25px;border:1px solid #dedfe3;border-radius:8px;display:grid;place-items:center;font-size:12px;color:var(--muted);font-weight:650}
+.count{font-size:12px;color:var(--muted);font-weight:450;font-variant-numeric:tabular-nums}
+.filled .num{background:#e5f5ee;color:var(--green);border-color:transparent}
+nav button[aria-current]{background:var(--tint);color:#ab2819;font-weight:640}
+nav button[aria-current] .num{background:var(--red);color:white;border-color:transparent}
+nav button[aria-current] .count{color:#ab2819}
+#jump{display:none}
+.privacy{display:flex;align-items:flex-start;gap:9px;padding:18px 13px 3px;color:var(--muted);font-size:13px;line-height:1.52}
+#reset{margin:0 13px;font-size:13px;font-weight:500}
+.body{padding:29px 35px 24px}
+.topline{font-size:12px;line-height:1.5;text-transform:uppercase;letter-spacing:.085em;font-weight:680;margin-bottom:7px}
+.lead,#status{color:var(--muted);font-size:15px;margin-top:9px;max-width:680px}
+.group article,.cost{margin-top:21px;padding-top:21px;border-top:1px solid var(--rule)}
+.q,.cost b{display:block;line-height:1.4;font-weight:635;letter-spacing:-.22px;font-size:17px}
+fieldset{border:0;min-width:0}
+.hint,details p,.notice,.note{display:block;color:var(--muted);font-size:14px;line-height:1.5;margin-top:5px}
+textarea,.money,select{background:#fcfcfd;border:1px solid #ccd0d5;border-radius:10px;width:100%}
+textarea{display:block;padding:11px 14px;resize:vertical;min-height:75px;margin-top:12px;line-height:1.45;scroll-margin-top:148px}
+textarea:focus,.money:focus-within{outline:3px solid #f9ded9;border-color:var(--red);background:#fff}
+details{margin-top:7px}
+details p{background:var(--base);padding:11px 15px;border-radius:10px}
+summary{font-size:13px;color:var(--muted);font-weight:520;width:max-content}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.pills label{position:relative;display:flex}
+.pills input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;scroll-margin-top:160px}
+.pills span{font-size:14px;font-weight:520;display:flex;align-items:center;gap:8px;justify-content:center;padding:9px 16px;border:1px solid #d8dbe0;border-radius:10px;min-height:42px;line-height:1.27;color:#464b54}
+.pills span:before{content:"";width:12px;height:12px;border:1px solid #b4b8bf;border-radius:50%;flex:none}
+.pills label:hover span{border-color:#9a9fa6;background:#fafafa}
+.pills input:checked+span{--color:var(--red);--bg:var(--tint);background:var(--bg);color:var(--color);border-color:var(--color)}
+.pills input:checked+span:before{background:var(--color);border-color:var(--color);box-shadow:inset 0 0 0 2px var(--bg)}
+.pills input[value=ok]:checked+span{--color:var(--green);--bg:#edf8f2}
+.pills input[value=ask]:checked+span{--color:var(--amber);--bg:#fff6e8}
+.pills input[value=skip]:checked+span{--color:#494e57;--bg:#f4f5f6}
+.switch{border-top:1px solid var(--rule);margin-top:26px;padding-top:21px}
+#next{min-width:124px}
+.after,footer{font-size:13px;padding:20px 4px;flex-wrap:wrap}
+.after a,footer a{color:#414752}
+footer{border-top:1px solid #dddfe3;margin-top:25px!important;padding-bottom:32px}
+#demo-msg{font-size:14px;background:#fff2dc;border-radius:12px;padding:12px 18px;margin-bottom:18px;color:#764918}
+#fresh{text-decoration:underline;text-underline-offset:3px}
+.cost{display:grid;grid-template-columns:1fr 32%;gap:16px;align-items:center}
+.money{padding:10px 14px;gap:7px;color:var(--muted)}
+.money input{min-width:0;width:100%;font-variant-numeric:tabular-nums;border:0;outline:none;background:transparent;color:var(--ink);scroll-margin-top:100px}
+.cost small{display:block;color:var(--red)}
+.money:has(input[aria-invalid=true]){border-color:var(--red)}
+.summary,.budget-result{padding:19px;background:var(--base);border-radius:14px;margin-top:20px;font-variant-numeric:tabular-nums}
+.summary p,.budget-result>p{font-size:14px;color:#474b54;margin-top:6px}
+#delta,.difference{font-weight:630}
+.export{justify-content:flex-start;flex-wrap:wrap;margin-top:20px}
+.export .plain{margin-left:auto}
+.notice{font-size:13px;margin-top:11px}
+#output section{margin-top:22px;border-top:1px solid var(--rule);padding-top:20px}
+#output .budget-result{border-top:none}
+#output h3{margin-bottom:13px}
+.entry+.entry,.row-link+.row-link{margin-top:14px}
+.entry b{font-size:15px;font-weight:620;line-height:1.35}
+.entry p{white-space:pre-wrap;margin-top:4px;color:#424850;font-size:15px}
+.row-link{display:block;color:#444953;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.no h3{color:var(--red)}
+.ask h3,.pending h3{color:var(--amber)}
+#output ul{padding-left:22px}
+#output li{margin-top:10px;font-size:15px}
+#output .note{margin-top:18px}
+dialog{max-width:min(440px,93%);border:0;box-shadow:0 14px 60px #13233432;border-radius:19px;padding:25px;color:var(--ink)}
+dialog h2{font-size:22px}
+dialog p{margin-top:14px;color:var(--muted)}
+dialog::backdrop{background:#14161766}
+html:not(.js) :is(.tools,aside,.switch,.pills,textarea){display:none}
+html:not(.js) .layout{display:block}
+html:not(.js) .group+.group{margin-top:38px}
+@media(max-width:1060px){.layout{grid-template-columns:255px minmax(0,1fr);gap:18px}.body{padding:25px}.art{margin-right:0}.pills span{padding:9px 12px}.hero p{font-size:16px}.side{padding-inline:9px}nav button{padding:11px 8px;gap:8px}}
+@media(max-height:600px){aside{position:static}}
+@media(max-width:870px){
+.layout{display:block}.wrap{max-width:720px}.hero{padding:26px 0;min-height:0}.art{width:25%}.hero h1{font-size:clamp(29px,4.35vw,37px)}
+aside{position:static;margin-bottom:14px}.side{padding:14px 17px;display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,44%);align-items:center;gap:20px}
+nav{display:none}#jump{display:block;font-size:16px;padding:10px 6px;color:var(--ink)}.meter{padding:0}
+.menu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}.side{grid-column:1/-1}.privacy{padding:0 3px;align-self:center}#reset{margin:0;align-self:center}
+}
+@media(max-width:625px){
+.wrap{width:calc(100% - 32px)}.bar{min-height:62px}.brand{font-size:19px;gap:5px}.brand svg{width:26px}.tools{gap:13px}.tools .icon,.art{display:none}
+.tools .btn,.tools .plain{font-size:13px}.tools .btn{min-height:38px;padding:9px 11px}.hero{padding:23px 0 18px}.hero h1{font-size:clamp(25px,6.6vw,34px);line-height:1.13}.hero p{font-size:15px;margin-top:10px}
+.card{border-radius:15px}.side{display:block;padding:14px 15px}.meter{font-size:13px}progress{margin-top:7px}#jump{margin-top:12px}
+.menu{gap:10px}.privacy{font-size:12px;gap:6px}.privacy .icon{width:15px}#reset{width:75px;flex-direction:column;gap:4px;font-size:12px;text-align:center}
+.body{padding:19px 17px}.group article,.cost{padding-top:17px;margin-top:17px}.q,.cost b{font-size:16px}.topline{font-size:11px}.hint,.lead,#status{font-size:14px}
+.pills{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pills span{width:100%;font-size:13px;min-height:44px;padding:8px 5px;gap:6px}.spec .pills label:last-child{grid-column:1/-1}
+.after,footer{gap:8px}.after span{display:none}.cost{display:block}.money{margin-top:10px}.export{display:grid;grid-template-columns:1fr 1fr;gap:8px}.export .btn,.switch .btn{padding-inline:9px;font-size:13px;gap:6px}.export .plain{margin:0;grid-column:1/-1;min-height:30px}
+#output h3{font-size:18px}.switch{gap:9px}.switch .plain{font-size:13px}.btn .icon{width:16px}.summary,.budget-result{padding:14px}
+}
+@media(max-width:370px){.wrap{width:calc(100% - 24px)}.brand{font-size:17px}.brand svg{width:21px}.tools{gap:9px}.tools .btn,.tools .plain{font-size:12px}.tools .btn{padding-inline:8px}.body{padding:18px 13px}.export .icon,.switch .icon{display:none}.hero h1{font-size:24px}.q{font-size:15px}.pills span{font-size:12px}}
+@media print{
+ @page{size:A4;margin:16mm}
+ html,body{background:#fff;color:#161616;font-size:11pt}
+ .wrap{width:100%}.layout{display:block}header,.hero,aside,#editor,.switch,.export,.notice,.after,footer,#demo-msg,dialog,#output .btn{display:none!important}
+ .card{border:0;padding:0;box-shadow:none}.topline{font-size:10pt}h2{font-size:19pt}h3,#output h3{font-size:14pt;margin:0 0 5pt;break-after:avoid}
+ #output section{padding-top:9pt;margin-top:10pt}#output .budget-result{padding:0}#output .entry,.row-link,li,.note,.budget-result{break-inside:avoid}
+ .entry+.entry,.row-link+.row-link{margin-top:7pt}.entry b,.entry p,#output li,#output .row-link,#output p,#status{font-size:10.5pt;line-height:1.36}
+ .row-link{text-decoration:none}.entry p{margin-top:1pt}#status{margin-top:5pt}
+}
+@media print{.acceptance h3+p{break-after:avoid}.acceptance h3{break-after:avoid}.entry b{break-after:avoid}.entry p{widows:3;orphans:3}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.actions,.line,#preview,.route,.ends{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.actions{padding:7px 12px}.actions .plain{font-size:13px;margin:0!important}.actions #project{color:var(--ink)}.actions #reset{margin-left:auto!important}
+.edition .actions #reset{margin:0!important}
+.tiles,.pair,.final-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tiles,.line,.strip,.field,.warn,.stage:first-child,#prices{margin-top:20px}
+.tiles{gap:12px}.tile{background:#fff;text-align:left;border-radius:13px;border:1px solid #d5d9de;padding:15px 19px;position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:4px}
+.tile b{font-size:17px;padding-right:24px;line-height:1.3}.tile span{font-size:14px;color:#444953}.tile small,.stage-name small{font-size:12px;color:var(--muted)}
+.tile small{margin-top:6px}.tile:after{position:absolute;content:"";right:16px;top:17px;border-radius:50%;border:1px solid #b1b8c2;width:15px;height:15px}
+.tile:hover{border-color:#9199a3}.tile[aria-pressed=true]{border-color:var(--red);background:#fff6f4}.tile[aria-pressed=true] b{color:#aa2917}.tile[aria-pressed=true]:after{background:var(--red);border-color:var(--red);box-shadow:inset 0 0 0 3px #fff}
+.line{gap:12px 24px}.underline{color:#ab2819;text-decoration:underline;text-underline-offset:4px;font-size:14px;font-weight:560;min-height:32px}
+.line .hint{margin:0}
+.field{display:block;color:#444953;font-size:14px;font-weight:570;cursor:default}
+.field input,.field textarea{font-size:16px;font-weight:400;border-radius:9px;padding:10px 12px;color:var(--ink);background:#fcfcfd;width:100%;margin-top:6px;border:1px solid #ccd0d5;display:block;cursor:text;scroll-margin-top:106px}
+.field input:focus,.field textarea:focus{outline:3px solid #f9ded9;border-color:var(--red);background:#fff}
+.field input[aria-invalid=true]{border-color:var(--red)}
+.field small,.sum small{display:block;color:var(--red);font-size:12px}
+.strip{padding:14px 18px;font-size:14px;border-radius:13px;background:var(--base)}
+.strip p{margin-top:6px}
+#preview,.route{margin-top:10px;gap:7px}
+.pill,.ends span{max-width:100%;font-size:13px;padding:7px 11px;background:white;border-radius:9px;border:1px solid #d9dde1;overflow-wrap:anywhere;line-height:1.35}
+.pill:hover:is(button){color:var(--red);border-color:var(--red)}
+.pill:not(:last-of-type):after{content:" →";color:#727780}
+.ends{width:100%;margin-top:5px}.ends span{font-weight:550;border:none}.won{color:var(--green);background:#e5f5ee!important}.lost{color:#ab2819;background:var(--tint)!important}
+.stage{border:1px solid var(--rule);border-radius:13px;padding:10px 13px}.stage+.stage{margin-top:10px}
+.stage.active{padding-bottom:17px;border-color:#dfa79d}.stage-head,.stage-toggle{display:flex;align-items:center;gap:7px}
+.stage-toggle{flex:1;min-width:0;gap:10px;scroll-margin-top:48px}
+.stage-toggle .num{min-width:28px;min-height:28px;flex:none}.stage.active .num{border-color:var(--red);background:var(--red);color:white}
+.stage-name{text-align:left;line-height:1.27}.stage-name b,.stage-name small{display:block}.stage-name small{margin-top:3px}
+.adjust{font-size:20px;color:#4b5057;width:36px;height:36px;background:var(--base);line-height:1;text-align:center;border-radius:9px;flex:none}
+.adjust:enabled:hover{background:var(--tint);color:var(--red)}
+.stage .pair{margin-top:14px;gap:12px}.stage .field{margin:0}.wide{grid-column:1/-1}
+.price-row,.totals{display:grid;align-items:start;gap:15px;grid-template-columns:minmax(0,1.7fr) repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);padding-block:15px}
+.price-row .money{padding:10px}.price-row b{font-size:15px}.price-row.legend{color:var(--muted);padding-block:9px;border:0}
+.price-row .hint{font-size:13px;margin-top:3px}.colhead{display:none}.totals{font-size:15px;margin-top:12px;gap:6px 12px;grid-template-columns:130px 1fr 1fr;padding-block:12px 0}
+.totals p{font-size:14px}.totals p:last-child{grid-column:2/-1;margin:0}.difference{color:var(--green)}
+#subtotal{margin-bottom:20px}#output .budget-result{margin:0}
+#output h3,.menu,.stage-name,.sum,.money,.group,.card,.work,.pair,.pair label,.decision,.entry{overflow-wrap:anywhere;min-width:0}
+#output .decision{background:#f1f7f5;border:0;padding:19px;border-radius:14px}#output .decision h3{color:#135b46;margin-bottom:8px}
+.warn{font-size:14px;background:#fff2dc;border-radius:12px;padding:12px 18px;color:#764918}
+.unknown,.pills input[value=unknown]:checked+span{--color:var(--amber);--bg:#fff6e8}
+@media(min-width:871px) and (max-width:1110px){.actions{padding-inline:6px}.actions .plain{gap:4px;font-size:12px}.price-row{grid-template-columns:1.28fr 1fr 1fr}.actions .icon{width:15px}}
+@media(max-width:870px){.actions{padding:0 3px;gap:6px;max-width:178px}.funnel .actions{flex-direction:column;align-items:flex-start;justify-content:center}.actions .plain{min-height:33px}.actions #reset{margin:0!important}}
+@media(max-width:650px){
+ .price-row,.totals{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.price-row>div,.totals b,.totals p:last-child{grid-column:1/-1}.price-row.legend{display:none}
+ .colhead{display:block;font-size:13px;color:var(--muted)}.price-row .money{margin-top:4px;padding:9px;gap:2px}.sum .money span{font-size:13px}
+ .menu{display:flex;flex-direction:column}.actions,.funnel .actions{flex-direction:row;align-items:center;justify-content:space-between;max-width:none;gap:10px}.actions #reset{flex-direction:row}.actions .plain{min-height:32px}
+ .edition .menu{display:grid}.edition .actions{flex-direction:column;justify-content:center}.edition #reset{flex-direction:column}
+ .stage .pair,.final-pair{display:block}.stage .field+.field{margin-top:14px}.stage-head{gap:4px}.adjust{height:36px;width:32px}.stage{padding:10px}.stage-toggle{gap:6px}
+ .stage-name b{font-size:14px}.stage-toggle .num{min-width:23px;min-height:24px}.stage-name small{font-size:11px}
+ .tile{padding:13px;gap:3px}.tile b{font-size:15px}.tile span{font-size:13px}.tile:after{width:13px;height:13px;right:10px;top:14px}
+ .tiles,.line{gap:9px}.line{justify-content:space-between}.line .underline{font-size:13px}
+ .pills{grid-template-columns:1fr}.pills span{text-align:left;justify-content:flex-start;padding:10px 13px;font-size:14px}
+ .export .btn:last-child:nth-child(3){grid-column:1/-1}
+ .tiles,.line,.strip,.field,.warn,.stage:first-child,#prices{margin-top:15px}
+ .scheme .pill,.ends span{font-size:12px}summary{max-width:100%}
+}
+@media(max-width:510px){.tiles{grid-template-columns:1fr}.tile{grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:3px 4px;padding:12px 13px}.tile b{grid-column:1/-1}.tile small{margin:0;font-size:11px}.tile span{font-size:12px}.pair:not(.stage .pair){grid-template-columns:1fr}.pair:not(.stage .pair) .field+.field{margin-top:0}.stage-head{flex-wrap:wrap;justify-content:flex-end}.stage-toggle{flex-basis:100%}.adjust{width:42px}.hero h1{letter-spacing:-.03em}.btn,.plain{overflow-wrap:normal}}
+@media print{.route{display:none}#output .decision{padding:0}.entry,.totals,.decision{break-inside:avoid}#output .scheme p{margin-top:0}.budget-result{break-inside:auto}.totals{grid-template-columns:26% 1fr 1fr}#output .scheme .hint{font-size:10pt}.budget-result .difference{font-weight:600}}
+@media print{.report-stage{break-inside:avoid}.report-stage .entry{display:grid;grid-template-columns:30% 1fr;gap:12pt}.report-stage .entry p{margin:0}.report-stage .entry+.entry{margin-top:5pt}.report-stage .entry b{color:#454b52}#output .report-stage h3{margin-bottom:9pt}}</style></head>
+<body class="funnel"><header><div class="wrap bar">
+<div class="brand"><svg width="35" height="32" fill="#c13221" viewBox="0 0 36 32" aria-hidden="true"><path d="M1 29 13 3h8L9 29H1Zm12 0L24 5l11 24h-8l-3.1-7.5L20.5 29Z"/></svg><span>AutoBIT<b>24</b></span></div>
+<div class="tools"><button class="plain" id="demo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z M9 8h6M9 12h6M9 16h3"/></svg><span>Пример</span></button><button class="btn" id="results"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z M14 3v5h4M9 12h6M9 16h4"/></svg>Моя схема</button></div></div></header>
+<main class="wrap"><div class="hero"><div><h1>Конструктор воронки <span>продаж Битрикс24</span></h1><p>Опишите путь сделки от заявки до результата. Соберите схему с полями, сроками и роботами для каждого этапа и скачайте задание на настройку.</p></div><svg class="art" viewBox="0 0 320 166" aria-hidden="true" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#eaecf0" d="M37 34 192 3q17-3 28 6l75 74q13 13-7 22L147 160q-17 8-28-3L26 56q-13-17 11-22Z"/>
+ <path stroke="#858b95" d="M57 82H220Q240 82 240 65V50Q240 38 257 38H269M204 82h16q20 0 20 17v18q0 12 17 12h12"/>
+ <g stroke="#c3c8d1" fill="#fff">
+  <rect x="7" y="33" width="56" height="97" rx="10"/><rect x="87" y="42" width="56" height="80" rx="10"/>
+ </g>
+ <rect x="167" y="51" width="56" height="62" rx="10" fill="#c13221"/>
+ <path stroke="#c13221" stroke-width="5" d="M20 49H33M100 58H113"/>
+ <path stroke="#cdd1d7" stroke-width="6" d="M21 68H49M21 83H42M21 98H49M21 113H37M101 78H127M101 94H120M101 108H129"/>
+ <path stroke="#fff" stroke-width="5" d="M180 66H193M180 83H208M180 98H202"/>
+ <circle cx="285" cy="38" r="23" fill="#fff" stroke="#176d52"/><path d="m275 38 7 7 13-15" stroke="#176d52" stroke-width="4"/>
+ <circle cx="285" cy="129" r="23" fill="#fff" stroke="#acb3bc"/><path d="m279 123 12 12m0-12-12 12" stroke="#797f88" stroke-width="4"/>
+ <path d="M6 17h8m-4-4v8m211 109h9m-4-4v8" stroke="#c13221"/>
+</svg></div>
+<noscript><p>Для интерактивного режима и экспорта включите JavaScript в браузере.</p></noscript>
+<div class="layout"><aside class="menu"><div class="side card">
+ <div class="meter"><div><span>Стадии заполнены</span><b id="counter"></b></div><progress id="progress" aria-label="Заполнение" value="0" max="9"></progress></div>
+ <nav aria-label="Шаги"><button data-idx="0"><span class="num">1</span><span>Основа воронки</span><span class="count"></span></button><button data-idx="1"><span class="num">2</span><span>Рабочие стадии</span><span class="count"></span></button><button data-idx="2"><span class="num">3</span><span>Результаты сделки</span><span class="count"></span></button></nav><select autocomplete="off" aria-label="Перейти к разделу" id="jump"><option value="0">1. Основа воронки</option><option value="1">2. Рабочие стадии</option><option value="2">3. Результаты сделки</option><option value="3">4. Моя схема</option></select></div>
+ <div class="privacy"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><p>Данные остаются в этой вкладке. Не вводите личные данные. Скачайте результат до перезагрузки. Проект в JSON можно открыть для редактирования.</p></div>
+ <div class="actions"><button class="plain" id="project"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Сохранить проект</button><button class="plain" id="reset"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Сбросить</button></div></aside>
+ <div class="work"><div id="demo-msg" hidden><span id="example-title">Учебный пример</span> · <button id="fresh">Начать свой проект</button></div>
+ <div class="card body" id="editor"><section class="group" id="part-0"><div class="topline">Шаг 1 из 3</div><h2 tabindex="-1">С чего начнём?</h2><p class="lead">Выберите ближайший сценарий. Названия и порядок стадий можно изменить.</p>
+ <div class="tiles"><button class="tile" data-theme="service" aria-pressed="false"><b>Услуги</b><span>От заявки до оплаты</span><small>4 стадии</small></button><button class="tile" data-theme="shop" aria-pressed="false"><b>Интернет-магазин</b><span>От заказа до получения</span><small>4 стадии</small></button><button class="tile" data-theme="build" aria-pressed="false"><b>Строительство</b><span>От замера до аванса</span><small>5 стадий</small></button><button class="tile" data-theme="long" aria-pressed="false"><b>Продажи компаниям</b><span>Длинный цикл с пилотом</span><small>5 стадий</small></button></div>
+ <div class="line"><button class="underline" id="blank">Начать с нуля</button><button class="underline" id="load">Открыть свой проект</button><input id="file" type="file" accept=".json,application/json" hidden autocomplete="off"></div>
+ <div role="alert" id="file-error" class="warn" hidden></div>
+ <label class="field">Название воронки<input type="text" id="deal" placeholder="Например, продажа мебели на заказ" maxlength="96" autocomplete="off" spellcheck="false"></label>
+ <div class="strip"><b>Путь сделки</b><div id="preview"></div></div></section><section class="group" id="part-1" hidden><div class="topline">Шаг 2 из 3</div><h2 tabindex="-1">Рабочие стадии</h2><p class="lead">Откройте стадию, чтобы изменить её. Укажите, что запускает переход, и назначьте действие на случай задержки. Все сроки и роботы — проект для согласования.</p>
+ <div id="stages"></div><div class="line"><button id="plus" class="btn">＋ Добавить стадию</button><span class="hint" id="limit"></span></div>
+ <div class="sr" id="announce" role="status"></div></section><section class="group" id="part-2" hidden><div class="topline">Шаг 3 из 3</div><h2 tabindex="-1">Чем заканчивается сделка?</h2><p class="lead">Опишите два разных исхода. Закрывайте сделку как успешную, когда выполнен критерий последней рабочей стадии.</p>
+ <div class="final-pair"><label class="field">Успешный исход<input type="text" id="win" placeholder="Например, заказ оплачен" maxlength="96" autocomplete="off" spellcheck="false"></label><label class="field">Неуспешный исход<input type="text" id="lost" placeholder="Например, отказ от покупки" maxlength="96" autocomplete="off" spellcheck="false"></label></div>
+ <label class="field">Причины отказа<textarea id="reasons" rows="5" spellcheck="false" maxlength="850" autocomplete="off" placeholder="Например, не подошли сроки"></textarea></label>
+ <p class="hint">По одной причине на строку. В схеме и отчёте одинаковые причины учитываются один раз.</p>
+ <div class="strip"><b>Перед закрытием</b><p id="closing"></p></div></section><div class="switch"><button id="back" class="plain"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Назад</button><button id="next" class="btn primary"><span>Далее</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
+ <section class="card body" id="report" hidden><div class="topline">AutoBIT24 · Битрикс24</div><h2 tabindex="-1">Ваша воронка</h2><p id="status"></p><div class="export"><button class="btn primary" id="save"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать TXT</button><button class="btn" id="csv"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Таблица CSV</button><button class="btn" id="print"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>Печать / PDF</button></div>
+ <p id="save-hint" class="notice"></p>
+ <div id="output"></div><div class="switch"><button id="edit" class="plain"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>К ответам</button><button id="again" class="btn primary"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать TXT</button></div></section>
+ <div class="after"><a target="_blank" rel="noopener noreferrer" href="https://autobit24.ru/blog/kak-nastroit-voronku-prodazh-v-bitrix24/">Как настроить воронку<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://helpdesk.bitrix24.ru/open/20732764/">Воронки и стадии в CRM<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+ </div></div>
+</main>
+<footer class="wrap"><span>AutoBIT24</span><a target="_blank" rel="noopener noreferrer" href="https://artemivaschenko2606-web.github.io/AUTOBIT24/bitrix24-spec/">Конструктор ТЗ на внедрение <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+<dialog id="dialog" aria-labelledby="modal-title"><h2 id="modal-title"></h2><p id="modal-hint"></p><div class="switch"><button class="btn" id="cancel" autofocus>Отмена</button><button class="btn primary" id="ok">Продолжить</button></div></dialog>
+<script>(() => {
+'use strict';
+const data={
+  "v": 1,
+  "kind": "funnel",
+  "slug": "bitrix24-funnel",
+  "title": "Конструктор воронки продаж Битрикс24",
+  "head": "Конструктор воронки",
+  "accent": "продаж Битрикс24",
+  "lead": "Опишите путь сделки от заявки до результата. Соберите схему с полями, сроками и роботами для каждого этапа и скачайте задание на настройку.",
+  "guide": "https://autobit24.ru/blog/kak-nastroit-voronku-prodazh-v-bitrix24/",
+  "link": "Как настроить воронку",
+  "doc": "https://helpdesk.bitrix24.ru/open/20732764/",
+  "docTitle": "Воронки и стадии в CRM",
+  "steps": [
+    "Основа воронки",
+    "Рабочие стадии",
+    "Результаты сделки"
+  ],
+  "result": "Моя схема",
+  "columns": [
+    [
+      "name",
+      "Название стадии",
+      "Клиент получил предложение"
+    ],
+    [
+      "owner",
+      "Ответственный",
+      "Менеджер по продажам"
+    ],
+    [
+      "time",
+      "Срок контроля",
+      "1 рабочий день с момента отправки"
+    ],
+    [
+      "fields",
+      "Что обязательно заполнить",
+      "Сумма, версия КП, дата следующего контакта"
+    ],
+    [
+      "exit",
+      "Когда переводить дальше",
+      "Клиент подтвердил условия письмом"
+    ],
+    [
+      "auto",
+      "Что сделать при входе",
+      "Создать дело на звонок. Указать срок и исполнителя"
+    ],
+    [
+      "late",
+      "Что делать при просрочке",
+      "Проверить, остаётся ли сделка на стадии. Уведомить руководителя и назначить новый срок"
+    ]
+  ],
+  "max": 20,
+  "templates": [
+    {
+      "key": "service",
+      "label": "Услуги",
+      "desc": "От заявки до оплаты",
+      "deal": "Продажа услуги",
+      "stages": [
+        {
+          "name": "Новая заявка",
+          "owner": "Дежурный менеджер",
+          "time": "15 рабочих минут",
+          "fields": "Источник, канал связи",
+          "exit": "Менеджер связался с клиентом и уточнил цель обращения.",
+          "auto": "Назначить ответственного и запланировать первый контакт.",
+          "late": "Передать старшему смены заявки без ответа."
+        },
+        {
+          "name": "Задача уточнена",
+          "owner": "Менеджер по продажам",
+          "time": "1 рабочий день",
+          "fields": "Задача, ожидаемый результат, срок",
+          "exit": "Клиент подтвердил объём работ и попросил расчёт.",
+          "auto": "Поставить задачу подготовить расчёт.",
+          "late": "Обсудить с руководителем, что мешает расчёту."
+        },
+        {
+          "name": "КП отправлено",
+          "owner": "Менеджер по продажам",
+          "time": "2 рабочих дня",
+          "fields": "Сумма, версия КП, дата обсуждения",
+          "exit": "Клиент согласовал объём, стоимость и срок.",
+          "auto": "Поставить дело на обсуждение КП.",
+          "late": "Связаться с клиентом и договориться о следующем шаге."
+        },
+        {
+          "name": "Счёт выставлен",
+          "owner": "Менеджер по продажам",
+          "time": "До срока оплаты по счёту",
+          "fields": "Номер счёта, срок и сумма оплаты",
+          "exit": "Финансовый отдел подтвердил поступление всей суммы.",
+          "auto": "Создать дело на проверку оплаты.",
+          "late": "Уточнить статус платежа у финансового отдела и связаться с клиентом."
+        }
+      ],
+      "win": "Оплачено",
+      "lost": "Передумали",
+      "reasons": "Отложили проект\nНе подошли сроки\nВыбрали другого исполнителя\nНе согласовали бюджет"
+    },
+    {
+      "key": "shop",
+      "label": "Интернет-магазин",
+      "desc": "От заказа до получения",
+      "deal": "Продажа с доставкой",
+      "stages": [
+        {
+          "name": "Заказ получен",
+          "owner": "Оператор магазина",
+          "time": "20 рабочих минут",
+          "fields": "Номер заказа, состав, сумма",
+          "exit": "Покупатель подтвердил состав и способ получения.",
+          "auto": "Проверить наличие товаров и поставить дело на подтверждение.",
+          "late": "Передать заказ старшему оператору."
+        },
+        {
+          "name": "Ожидаем оплату",
+          "owner": "Оператор магазина",
+          "time": "24 часа",
+          "fields": "Сумма, срок резерва",
+          "exit": "Платёж подтверждён, все позиции зарезервированы.",
+          "auto": "Запланировать сверку платежа.",
+          "late": "Проверить оплату до снятия резерва и согласовать продление."
+        },
+        {
+          "name": "На сборке",
+          "owner": "Кладовщик",
+          "time": "До отгрузки по плану",
+          "fields": "Состав, склад, дата отгрузки",
+          "exit": "Сверены товары, заказ упакован и передан курьеру.",
+          "auto": "Выдать задание на комплектацию.",
+          "late": "Сообщить оператору о задержке или недостаче."
+        },
+        {
+          "name": "В доставке",
+          "owner": "Координатор доставки",
+          "time": "До конца интервала доставки",
+          "fields": "Идентификатор отправления, интервал доставки",
+          "exit": "Есть подтверждение получения всего заказа.",
+          "auto": "Назначить проверку статуса доставки.",
+          "late": "Связаться с курьером и согласовать с покупателем новый интервал."
+        }
+      ],
+      "win": "Заказ получен покупателем",
+      "lost": "Заказ отменён",
+      "reasons": "Нет товара\nОтказ до оплаты\nВозврат отправителю\nНе подошёл срок доставки"
+    },
+    {
+      "key": "build",
+      "label": "Строительство",
+      "desc": "От замера до аванса",
+      "deal": "Договор на строительные работы",
+      "stages": [
+        {
+          "name": "Обращение",
+          "owner": "Менеджер проекта",
+          "time": "30 рабочих минут",
+          "fields": "Тип объекта, вид работ, район",
+          "exit": "Согласованы выезд и доступ на объект.",
+          "auto": "Создать дело для согласования замера.",
+          "late": "Подключить руководителя приёмки заявок."
+        },
+        {
+          "name": "Замер назначен",
+          "owner": "Замерщик",
+          "time": "В день выезда",
+          "fields": "Дата, время, исполнитель",
+          "exit": "Акт замера передан сметчику.",
+          "auto": "Поставить задачу на выезд с напоминанием.",
+          "late": "Зафиксировать причину и согласовать повторный выезд."
+        },
+        {
+          "name": "Подготовка сметы",
+          "owner": "Сметчик",
+          "time": "3 рабочих дня",
+          "fields": "Объёмы, материалы, версия расчёта",
+          "exit": "Клиент получил актуальную смету.",
+          "auto": "Поставить задачу сверить объёмы с актом.",
+          "late": "Согласовать новый срок и предупредить менеджера."
+        },
+        {
+          "name": "Смета у клиента",
+          "owner": "Менеджер проекта",
+          "time": "3 рабочих дня",
+          "fields": "Версия сметы, сумма, дата решения",
+          "exit": "Состав работ и цена подтверждены клиентом.",
+          "auto": "Запланировать обсуждение сметы.",
+          "late": "Уточнить возражения и дату повторной встречи."
+        },
+        {
+          "name": "Подписание и аванс",
+          "owner": "Руководитель проекта",
+          "time": "До даты аванса в договоре",
+          "fields": "Версия договора, сумма аванса, график",
+          "exit": "Договор подписан обеими сторонами, аванс подтверждён.",
+          "auto": "Поставить задачу проверить подписи и платёж.",
+          "late": "Уточнить статус договора до назначения бригады."
+        }
+      ],
+      "win": "Договор и аванс получены",
+      "lost": "Договор не заключён",
+      "reasons": "Не согласовали смету\nНе подошли сроки\nОтменили стройку\nВыбрали другого подрядчика"
+    },
+    {
+      "key": "long",
+      "label": "Продажи компаниям",
+      "desc": "Длинный цикл с пилотом",
+      "deal": "Поставка оборудования",
+      "stages": [
+        {
+          "name": "Запрос получен",
+          "owner": "Менеджер по продажам",
+          "time": "4 рабочих часа",
+          "fields": "Организация, задача, срок",
+          "exit": "Определены участники и дата встречи.",
+          "auto": "Назначить дело на подготовку встречи.",
+          "late": "Обсудить с руководителем запасной способ связи."
+        },
+        {
+          "name": "Требования собраны",
+          "owner": "Инженер",
+          "time": "5 рабочих дней",
+          "fields": "Спецификация, ограничения, критерии пилота",
+          "exit": "Согласована программа испытаний.",
+          "auto": "Назначить проверку технической возможности.",
+          "late": "Запросить недостающие данные и обновить план."
+        },
+        {
+          "name": "Пилот идёт",
+          "owner": "Технический специалист",
+          "time": "До даты завершения пилота",
+          "fields": "Программа, ответственные, дата проверки",
+          "exit": "Подписан протокол успешных испытаний.",
+          "auto": "Создать задачи на запуск и разбор результатов.",
+          "late": "Провести встречу по открытым замечаниям."
+        },
+        {
+          "name": "Коммерческие условия",
+          "owner": "Менеджер по продажам",
+          "time": "5 рабочих дней",
+          "fields": "Цена, сроки поставки, условия оплаты",
+          "exit": "Закупки подтвердили коммерческие условия.",
+          "auto": "Назначить дело на защиту предложения.",
+          "late": "Уточнить этап согласования у заказчика."
+        },
+        {
+          "name": "Договор на подписи",
+          "owner": "Менеджер по продажам",
+          "time": "До согласованной даты подписания",
+          "fields": "Редакция договора, сумма, график поставки",
+          "exit": "Получен договор с подписями обеих сторон.",
+          "auto": "Поставить задачу проверить финальную версию.",
+          "late": "Согласовать с юристом список разногласий."
+        }
+      ],
+      "win": "Договор подписан",
+      "lost": "Проект закрыт без продажи",
+      "reasons": "Не пройден пилот\nПроиграли конкурс\nНет финансирования\nЗакупка отменена"
+    }
+  ],
+  "rules": [
+    "Одна воронка описывает один процесс. Если после продажи работу принимает другая команда, согласуйте передачу результата отдельно.",
+    "Задайте проверяемый факт для перехода. Если клиент пока не ответил, назначьте следующее дело и срок.",
+    "До запуска сверьте доступность роботов, обязательных полей и прав на своём тарифе. Действия в схеме нужно настроить и проверить в CRM вручную.",
+    "Пройдите три тестовые сделки. Проверьте успешную продажу, отказ с причиной и задержку на промежуточной стадии. При возврате на стадию исключите повторную отправку клиенту."
+  ]
+};
+const id=n=>document.getElementById(n), all=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const set=(key,s)=>id(key).textContent=s;
+const on=(el,fn,ev='click')=>id(el).addEventListener(ev,fn);
+function add(node,tag,text='',cls=''){
+ const e=document.createElement(tag);e.className=cls;e.textContent=text;node.append(e);return e;
+}
+function move(el){
+ el.focus({preventScroll:true});el.scrollIntoView({block:'start',behavior:'instant'});
+}
+function download(name,lines){
+ const csv=name.endsWith('.csv'),json=name.endsWith('.json');
+ const url=URL.createObjectURL(new Blob([json?'':'\uFEFF',lines.join('\r\n')+'\r\n'],{type:(csv?'text/csv':json?'application/json':'text/plain')+';charset=utf-8'}));
+ const a=document.createElement('a');a.download='AutoBIT24-'+name;a.href=url;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+let yes=null;
+function confirmAction(title,hint,label,fn){
+ set('modal-title',title);set('modal-hint',hint);set('ok',label);
+ yes=fn;id('dialog').showModal();
+}
+on('cancel',()=>id('dialog').close());
+on('ok',()=>{const fn=yes;yes=null;id('dialog').close();if(fn)fn()});
+on('dialog',()=>yes=null,'close');
+document.documentElement.classList.add('js');
+let demo=false,dirty=false,current=0,lastEdit=0;
+const nav=all('nav button'),end=nav.length;
+const output=id('output');
+function progress(n,total,counts){
+ set('counter',n+' из '+total);id('progress').max=total;id('progress').value=n;
+ nav.forEach((b,i)=>{const [a,m]=counts[i];b.querySelector('.count').textContent=a+'/'+m;b.classList.toggle('filled',a===m)});
+}
+function section(title,cls=''){
+ const e=add(output,'section','',cls);add(e,'h3',title);return e;
+}
+function entry(parent,key,val){
+ const e=add(parent,'div','','entry');add(e,'b',key);add(e,'p',val);
+}
+function list(parent,items){
+ const ul=add(parent,'ul');for(const line of items)add(ul,'li',line);
+}
+function reportText(){
+ const lines=[data.title+' · AutoBIT24',id('status').textContent];
+ for(const row of output.children){
+  lines.push('');
+  for(const el of all('h3,b,p,li,button',row))lines.push((el.tagName==='LI'?'• ':'')+el.textContent);
+ }
+ return lines;
+}
+let stages=[],active=0,theme='';
+const keys=['deal','win','lost','reasons'];
+const emptyStage=()=>Object.fromEntries(data.columns.map(([k])=>[k,'']));
+const limit=k=>k==='name'?96:320;
+const clean=s=>s.trim().replace(/\s+/g,' ').toLocaleLowerCase('ru');
+const missing=s=>data.columns.filter(([k])=>!s[k].trim()).map(([,label])=>label);
+const nameAt=i=>i===stages.length?(id('win').value.trim()||'Успех'):(stages[i].name.trim()||'Стадия '+(i+1));
+function reasons(){
+ const seen=new Set(),out=[];
+ for(const raw of id('reasons').value.split('\n')){
+  const key=clean(raw);if(key&&!seen.has(key)){out.push(raw.trim());seen.add(key)}
+ }
+ return out;
+}
+function loadValues(src){
+ theme=src.key||'';active=0;
+ stages=src.stages.map(s=>({...s}));keys.forEach(k=>id(k).value=src[k]);
+ id('file-error').hidden=true;id('file').value='';
+ draw();
+}
+function resetForm(ex){loadValues(data.templates[ex?3:0])}
+function choose(src){
+ function apply(){demo=false;dirty=false;id('demo-msg').hidden=true;loadValues(src);update();if(!theme)move(id('deal'))}
+ if(dirty)confirmAction('Заменить текущую воронку?','Сначала сохраните проект, если хотите вернуться к нему.','Заменить',apply);else apply();
+}
+all('.tile').forEach((el,i)=>el.onclick=()=>{if(theme!==el.dataset.theme)choose(data.templates[i])});
+on('blank',()=>choose({deal:'',win:'Успех',lost:'Отказ',reasons:'',stages:[emptyStage()]}));
+for(const k of keys)on(k,changed,'input');
+function route(el,interactive=false){
+ el.replaceChildren();
+ stages.forEach((s,i)=>{
+  const pill=add(el,interactive?'button':'span',(i+1)+'. '+nameAt(i),'pill');
+  if(interactive)pill.onclick=()=>openStage(i);
+ });
+ const ends=add(el,'div','','ends');
+ add(ends,'span','✓ '+nameAt(stages.length),'won');
+ add(ends,'span','× '+(id('lost').value.trim()||'Отказ'),'lost');
+}
+function openStage(i,field='name'){
+ active=i;draw();go(1,false);move(id('s-'+field));
+}
+function update(){
+ const complete=stages.filter(s=>!missing(s).length).length;
+ progress(complete,stages.length,[[Number(!!id('deal').value.trim()),1],[complete,stages.length],[keys.slice(1).filter(k=>id(k).value.trim()).length,3]]);
+ all('.tile').forEach(el=>el.setAttribute('aria-pressed',el.dataset.theme===theme));
+ all('.stage-name').forEach((el,i)=>{
+  el.querySelector('b').textContent=nameAt(i);
+  const count=missing(stages[i]).length;
+  el.querySelector('small').textContent=count?'Заполнено '+(data.columns.length-count)+' из '+data.columns.length:'Все поля заполнены';
+ });
+ id('plus').disabled=stages.length>=data.max;
+ set('limit',stages.length+' из '+data.max+' стадий');
+ set('closing',nameAt(stages.length-1)+' → '+nameAt(stages.length)+'. '+(stages.at(-1).exit.trim()||'Задайте условие перехода последней стадии.'));
+ route(id('preview'),true);
+}
+function draw(){
+ const root=id('stages');root.replaceChildren();
+ stages.forEach((s,i)=>{
+  const group=add(root,'div','','stage'+(i===active?' active':''));
+  const head=add(group,'div','','stage-head'),toggle=add(head,'button','','stage-toggle');
+  toggle.setAttribute('aria-expanded',i===active);
+  add(toggle,'span',String(i+1),'num');
+  const label=add(toggle,'span','','stage-name');add(label,'b',nameAt(i));add(label,'small');
+  toggle.onclick=()=>{active=i===active?-1:i;draw();move(all('.stage-toggle')[i])};
+  function ctl(text,title,disabled,fn){
+   const b=add(head,'button',text,'adjust');b.disabled=disabled;b.title=title;b.setAttribute('aria-label',title+' · стадия '+(i+1));b.onclick=fn;
+  }
+  function reorder(j){
+   [stages[i],stages[j]]=[stages[j],stages[i]];active=j;draw();changed();move(all('.stage-toggle')[j]);set('announce','Новая позиция — '+(j+1));
+  }
+  ctl('↑','Выше',!i,()=>reorder(i-1));ctl('↓','Ниже',i===stages.length-1,()=>reorder(i+1));
+  ctl('×','Удалить',stages.length===1,()=>{
+   function remove(){stages.splice(i,1);active=Math.min(i,stages.length-1);draw();changed();move(all('.stage-toggle')[active])}
+   if(Object.values(s).some(v=>v.trim()))confirmAction('Удалить стадию?','Будет удалена стадия «'+nameAt(i)+'» вместе со всеми настройками.','Удалить',remove);else remove();
+  });
+  if(i!==active)return;
+  const fields=add(group,'div','','pair');
+  for(const [k,title,ph] of data.columns){
+   const tag=['name','owner','time'].includes(k)?'input':'textarea';
+   const wrap=add(fields,'label',title,'field'+(['name','fields','exit'].includes(k)?' wide':''));
+   const box=add(wrap,tag);box.id='s-'+k;box.maxLength=limit(k);box.autocomplete='off';box.placeholder=ph;
+   if(tag==='textarea')box.rows=2;else box.type='text';
+   box.value=s[k];box.oninput=()=>{s[k]=box.value;changed()};
+  }
+ });
+ update();
+}
+on('plus',()=>{
+ if(stages.length>=data.max)return;
+ stages.push(emptyStage());openStage(stages.length-1);changed();set('announce','Добавлена стадия '+stages.length);
+});
+const marker='AutoBIT24-funnel-v1';
+on('project',()=>{
+ const obj={format:marker,stages};for(const k of keys)obj[k]=id(k).value;
+ download('Voronka.json',[JSON.stringify(obj,null,2)]);
+});
+on('load',()=>id('file').click());
+function checked(src){
+ if(src?.format!==marker||!Array.isArray(src.stages)||src.stages.length<1||src.stages.length>data.max)throw Error();
+ function field(s,len,one=false){
+  if(typeof s!=='string'||s.length>len||/[\0-\x08\x0b-\x1f]/.test(s)||(one&&s.includes('\n')))throw Error();
+  return s;
+ }
+ const safe={stages:src.stages.map(s=>Object.fromEntries(data.columns.map(([k])=>[k,field(s[k],limit(k),['name','owner','time'].includes(k))])))};
+ for(const k of keys)safe[k]=field(src[k],k==='reasons'?850:96,k!=='reasons');
+ return safe;
+}
+on('file',async()=>{
+ const file=id('file').files[0];id('file').value='';if(!file)return;
+ try{
+  if(file.size>1_048_576)throw Error();
+  const values=checked(JSON.parse(await file.text()));
+  function apply(){demo=false;loadValues(values);changed();go(0)}
+  if(dirty)confirmAction('Открыть сохранённый проект?','Введённые здесь данные будут заменены.','Открыть',apply);else apply();
+ }catch{
+  id('file-error').hidden=false;set('file-error','Не удалось открыть проект. Выберите JSON до 1 МБ, сохранённый в этом конструкторе. Текущая воронка сохранена в этой вкладке.');
+ }
+},'change');
+function gaps(){
+ const warnings=[],seen=new Set();
+ const unique=(val,label,fn)=>{
+  const key=clean(val);if(key&&seen.has(key))warnings.push([label+' — укажите уникальное название',fn]);seen.add(key);
+ };
+ if(!id('deal').value.trim())warnings.push(['Назовите воронку',()=>{go(0,false);move(id('deal'))}]);
+ stages.forEach((s,i)=>{
+  const absent=missing(s);
+  if(absent.length)warnings.push(['Стадия '+(i+1)+' — '+absent.join(', ').toLowerCase(),()=>openStage(i,data.columns.find(([,t])=>t===absent[0])[0])]);
+  unique(s.name,'Стадия '+(i+1),()=>openStage(i));
+ });
+ for(const [k,t] of [['win','Успешный исход'],['lost','Неуспешный исход'],['reasons','Причины отказа']]){
+  const fn=()=>{go(2,false);move(id(k))};
+  if(!id(k).value.trim())warnings.push([t+' — заполните поле',fn]);else if(k!=='reasons')unique(id(k).value,t,fn);
+ }
+ return warnings;
+}
+function render(){
+ const warn=gaps(),why=reasons(),title=id('deal').value.trim()||'Без названия';
+ output.replaceChildren();
+ set('status',(demo?id('example-title').textContent+'. ':'')+(warn.length?'Черновик. Осталось уточнить — '+warn.length+'.':'Поля заполнены. Проверьте переходы с командой перед настройкой в CRM.'));
+ set('save-hint','TXT — задание на настройку. CSV — таблица стадий. Для дальнейшего редактирования нажмите «Сохранить проект».');
+ const flow=section(title,'scheme');route(add(flow,'div','','route'));
+ add(flow,'p','При отказе с любой стадии укажите причину.','hint');
+ if(warn.length){
+  const alert=section('Что уточнить','pending');
+  for(const [hint,fn] of warn)add(alert,'button',hint,'row-link').onclick=fn;
+ }
+ for(const [i,s] of stages.entries()){
+  const sec=section((i+1)+'. '+nameAt(i),'report-stage');
+  for(const [k,label] of data.columns.slice(1))entry(sec,label,s[k].trim()||'Уточнить');
+  entry(sec,'Дальше',nameAt(i+1));
+ }
+ const result=section('Завершение сделки');
+ entry(result,'Успех',id('win').value.trim()||'Уточнить');entry(result,'Отказ',id('lost').value.trim()||'Уточнить');
+ entry(result,'Причины отказа',why.join('\n')||'Уточнить');
+ list(section('Проверка перед запуском'),data.rules);
+}
+function cell(val){
+ let v=String(val).replace(/[\t\r\n]+/g,' ').trim();
+ if(/^[=+\-@＝＋－＠]/.test(v.normalize('NFKC').replace(/[\s\p{Cf}]/gu,'')))v="'"+v;
+ return '"'+v.replace(/"/g,'""')+'"';
+}
+on('csv',()=>{
+ const rows=[['Воронка','Статус','№',...data.columns.map(([,label])=>label),'Переход','При отказе','Причины отказа']];
+ stages.forEach((s,i)=>rows.push([id('deal').value,id('status').textContent,i+1,...data.columns.map(([k])=>s[k]),i+1===stages.length?id('win').value:stages[i+1].name,id('lost').value,reasons().join(' / ')]));
+ download('Voronka.csv',rows.map(row=>row.map(cell).join(';')));
+});
+function go(i,focus=true){
+ current=i;if(i!==end)lastEdit=i;
+ nav.forEach((b,j)=>{
+  if(i===j)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+  id('part-'+j).hidden=j!==i;
+ });
+ id('demo-msg').hidden=!demo;id('jump').value=String(i);
+ id('editor').hidden=i===end;id('report').hidden=i!==end;id('back').disabled=!i;
+ id('next').querySelector('span').textContent=i===end-1?data.result:'Далее';
+ if(i===end)render();
+ if(focus)move((i===end?id('report'):id('part-'+i)).querySelector('h2'));
+}
+function begin(example=false,focus=true){
+ demo=example;dirty=false;set('example-title','Учебный пример');lastEdit=0;resetForm(example);update();go(example?end:0,focus);
+}
+function changed(){
+ dirty=true;
+ if(demo)set('example-title','На основе примера');
+ update();
+}
+nav.forEach((b,i)=>b.onclick=()=>go(i));
+on('jump',()=>go(Number(id('jump').value)),'change');
+on('back',()=>go(Math.max(0,current-1)));
+on('next',()=>go(current+1));
+on('results',()=>go(end));on('edit',()=>go(lastEdit));
+on('demo',()=>dirty?confirmAction('Открыть пример?','Текущие данные будут заменены учебными.','Открыть',()=>begin(true)):begin(true));
+on('fresh',()=>dirty?confirmAction('Начать заново?','Изменённый пример будет сброшен.','Сбросить',()=>begin()):begin());
+on('reset',()=>confirmAction('Начать заново?','Все изменения в этой вкладке будут сброшены.','Сбросить',()=>begin()));
+function save(){
+ render();if(!id('save').disabled)download(data.kind==='funnel'?'Voronka.txt':'Versiya.txt',reportText());
+}
+on('save',save);on('again',save);
+on('print',()=>window.print());
+window.addEventListener('beforeprint',()=>{render();id('report').hidden=false});
+window.addEventListener('afterprint',()=>{id('report').hidden=current!==end});
+begin(false,false);
+})();</script></body></html>
