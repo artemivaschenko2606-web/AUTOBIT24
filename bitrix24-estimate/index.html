@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-79ndjhdz7s44KsZGrnN+vBEydphjvLllrq09rFhlNks='; style-src 'sha256-4Wkdl6eMtu0Y+fhMwq85Yg5rjOBdNfBU4g39TE+hxn4='; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка сметы на внедрение Битрикс24 · AutoBIT24</title>
+<meta name="description" content="Сверьте предложение интегратора по 16 пунктам. Посчитайте расходы первого года и скачайте вопросы для обсуждения с подрядчиком.">
+<style>:root{--ink:#202226;--muted:#60656d;--rule:#e3e5e9;--base:#f5f6f8;--red:#c13221;--tint:#fcf0ed;--green:#176d52;--amber:#915510;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--base);-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,p,h1,h2,h3,ul,fieldset,legend{margin:0;padding:0}
+button,select,textarea,input{font:inherit;color:inherit}
+button,select,summary,input[type=radio],label:has(input){cursor:pointer;touch-action:manipulation}
+button{border:none;background:none;padding:0;text-align:inherit}
+button:disabled{opacity:.52;cursor:default}
+button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible,.pills input:focus-visible+span{outline:3px solid #3475cd;outline-offset:3px}
+h1,h2,h3{line-height:1.19}
+h2{font-size:clamp(23px,2.1vw,28px);letter-spacing:-.7px;scroll-margin-top:68px}
+h3{font-size:20px;letter-spacing:-.4px}
+p,li,b,.row-link{overflow-wrap:anywhere}
+[tabindex="-1"]:focus{outline:none}
+.wrap{width:min(1152px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--rule)}
+.bar,.brand,.tools,.btn,.plain,.hero,.meter>div,.switch,.after,footer,.export,.money,.after a,footer a{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{min-height:74px}
+.brand{font-size:23px;font-weight:800;letter-spacing:-1px;gap:8px}
+.brand b,.hero h1 span,.topline,.count{color:var(--red)}
+.icon{width:19px;height:19px;flex-shrink:0;vertical-align:middle}
+.btn,.plain,.after a,footer a{justify-content:center;gap:8px;font-size:14px;line-height:1.3;font-weight:580;text-decoration:none}
+.btn,.plain{min-height:42px}
+.btn{padding:10px 17px;border-radius:10px;border:1px solid #d6d9df;background:white;box-shadow:0 2px 3px #16232308}
+.tools{gap:26px}
+.plain,footer,.after{color:var(--muted)}
+.btn:hover:enabled{background:#f8f9fa;border-color:#aaaeb5}
+.primary{background:var(--red);border-color:transparent;color:#fff}
+.primary:hover:enabled{background:#a42718;border-color:#a42718}
+.plain:enabled:hover,.after a:hover,footer a:hover,.row-link:hover,summary:hover{color:var(--red)}
+.hero{padding:26px 0 29px;min-height:223px;gap:18px}
+.hero h1{font-size:clamp(34px,3.54vw,49px);letter-spacing:-.041em;line-height:1.08;font-weight:750}
+.hero h1 span{display:block}
+.hero p{font-size:17px;color:#525760;max-width:673px;line-height:1.48;margin-top:13px}
+.art{width:30%;max-width:335px;flex:none;margin-right:3%}
+.layout{display:grid;grid-template-columns:26.4% minmax(0,1fr);align-items:start;gap:26px}
+aside{position:sticky;top:17px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:19px;box-shadow:0 2px 3px #1b253004,0 6px 16px #22293603}
+.side{padding:20px 12px 12px}
+.meter{padding:0 10px 18px;font-size:14px;font-variant-numeric:tabular-nums}
+.meter span{color:var(--muted);font-weight:550}
+progress{display:block;appearance:none;width:100%;height:6px;border:0;border-radius:6px;background:#eceef1;margin-top:11px;overflow:hidden}
+progress::-webkit-progress-bar{background:#eceef1}
+progress::-webkit-progress-value{background:var(--red);border-radius:8px}
+progress::-moz-progress-bar{background:var(--red)}
+nav{border-top:1px solid var(--rule);padding-top:12px}
+nav button{display:grid;width:100%;grid-template-columns:25px 1fr auto;gap:10px;align-items:center;border-radius:10px;padding:12px 10px;font-size:14px;font-weight:540;line-height:1.35;color:#3e444d}
+nav button+button{margin-top:3px}
+nav button:hover{background:#f7f8fa}
+.num{height:25px;border:1px solid #dedfe3;border-radius:8px;display:grid;place-items:center;font-size:12px;color:var(--muted);font-weight:650}
+.count{font-size:12px;color:var(--muted);font-weight:450;font-variant-numeric:tabular-nums}
+.filled .num{background:#e5f5ee;color:var(--green);border-color:transparent}
+nav button[aria-current]{background:var(--tint);color:#ab2819;font-weight:640}
+nav button[aria-current] .num{background:var(--red);color:white;border-color:transparent}
+nav button[aria-current] .count{color:#ab2819}
+#jump{display:none}
+.privacy{display:flex;align-items:flex-start;gap:9px;padding:18px 13px 3px;color:var(--muted);font-size:13px;line-height:1.52}
+#reset{margin:0 13px;font-size:13px;font-weight:500}
+.body{padding:29px 35px 24px}
+.topline{font-size:12px;line-height:1.5;text-transform:uppercase;letter-spacing:.085em;font-weight:680;margin-bottom:7px}
+.lead,#status{color:var(--muted);font-size:15px;margin-top:9px;max-width:680px}
+.group article,.cost{margin-top:21px;padding-top:21px;border-top:1px solid var(--rule)}
+.q,.cost b{display:block;line-height:1.4;font-weight:635;letter-spacing:-.22px;font-size:17px}
+fieldset{border:0;min-width:0}
+.hint,details p,.notice,.note{display:block;color:var(--muted);font-size:14px;line-height:1.5;margin-top:5px}
+textarea,.money,select{background:#fcfcfd;border:1px solid #ccd0d5;border-radius:10px;width:100%}
+textarea{display:block;padding:11px 14px;resize:vertical;min-height:75px;margin-top:12px;line-height:1.45;scroll-margin-top:148px}
+textarea:focus,.money:focus-within{outline:3px solid #f9ded9;border-color:var(--red);background:#fff}
+details{margin-top:7px}
+details p{background:var(--base);padding:11px 15px;border-radius:10px}
+summary{font-size:13px;color:var(--muted);font-weight:520;width:max-content}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.pills label{position:relative;display:flex}
+.pills input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;scroll-margin-top:160px}
+.pills span{font-size:14px;font-weight:520;display:flex;align-items:center;gap:8px;justify-content:center;padding:9px 16px;border:1px solid #d8dbe0;border-radius:10px;min-height:42px;line-height:1.27;color:#464b54}
+.pills span:before{content:"";width:12px;height:12px;border:1px solid #b4b8bf;border-radius:50%;flex:none}
+.pills label:hover span{border-color:#9a9fa6;background:#fafafa}
+.pills input:checked+span{--color:var(--red);--bg:var(--tint);background:var(--bg);color:var(--color);border-color:var(--color)}
+.pills input:checked+span:before{background:var(--color);border-color:var(--color);box-shadow:inset 0 0 0 2px var(--bg)}
+.pills input[value=ok]:checked+span{--color:var(--green);--bg:#edf8f2}
+.pills input[value=ask]:checked+span{--color:var(--amber);--bg:#fff6e8}
+.pills input[value=skip]:checked+span{--color:#494e57;--bg:#f4f5f6}
+.switch{border-top:1px solid var(--rule);margin-top:26px;padding-top:21px}
+#next{min-width:124px}
+.after,footer{font-size:13px;padding:20px 4px;flex-wrap:wrap}
+.after a,footer a{color:#414752}
+footer{border-top:1px solid #dddfe3;margin-top:25px!important;padding-bottom:32px}
+#demo-msg{font-size:14px;background:#fff2dc;border-radius:12px;padding:12px 18px;margin-bottom:18px;color:#764918}
+#fresh{text-decoration:underline;text-underline-offset:3px}
+.cost{display:grid;grid-template-columns:1fr 32%;gap:16px;align-items:center}
+.money{padding:10px 14px;gap:7px;color:var(--muted)}
+.money input{min-width:0;width:100%;font-variant-numeric:tabular-nums;border:0;outline:none;background:transparent;color:var(--ink);scroll-margin-top:100px}
+.cost small{display:block;color:var(--red)}
+.money:has(input[aria-invalid=true]){border-color:var(--red)}
+.summary,.budget-result{padding:19px;background:var(--base);border-radius:14px;margin-top:20px;font-variant-numeric:tabular-nums}
+.summary p,.budget-result>p{font-size:14px;color:#474b54;margin-top:6px}
+#delta,.difference{font-weight:630}
+.export{justify-content:flex-start;flex-wrap:wrap;margin-top:20px}
+.export .plain{margin-left:auto}
+.notice{font-size:13px;margin-top:11px}
+#output section{margin-top:22px;border-top:1px solid var(--rule);padding-top:20px}
+#output .budget-result{border-top:none}
+#output h3{margin-bottom:13px}
+.entry+.entry,.row-link+.row-link{margin-top:14px}
+.entry b{font-size:15px;font-weight:620;line-height:1.35}
+.entry p{white-space:pre-wrap;margin-top:4px;color:#424850;font-size:15px}
+.row-link{display:block;color:#444953;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.no h3{color:var(--red)}
+.ask h3,.pending h3{color:var(--amber)}
+#output ul{padding-left:22px}
+#output li{margin-top:10px;font-size:15px}
+#output .note{margin-top:18px}
+dialog{max-width:min(440px,93%);border:0;box-shadow:0 14px 60px #13233432;border-radius:19px;padding:25px;color:var(--ink)}
+dialog h2{font-size:22px}
+dialog p{margin-top:14px;color:var(--muted)}
+dialog::backdrop{background:#14161766}
+html:not(.js) :is(.tools,aside,.switch,.pills,textarea){display:none}
+html:not(.js) .layout{display:block}
+html:not(.js) .group+.group{margin-top:38px}
+@media(max-width:1060px){.layout{grid-template-columns:255px minmax(0,1fr);gap:18px}.body{padding:25px}.art{margin-right:0}.pills span{padding:9px 12px}.hero p{font-size:16px}.side{padding-inline:9px}nav button{padding:11px 8px;gap:8px}}
+@media(max-height:600px){aside{position:static}}
+@media(max-width:870px){
+.layout{display:block}.wrap{max-width:720px}.hero{padding:26px 0;min-height:0}.art{width:25%}.hero h1{font-size:clamp(29px,4.35vw,37px)}
+aside{position:static;margin-bottom:14px}.side{padding:14px 17px;display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,44%);align-items:center;gap:20px}
+nav{display:none}#jump{display:block;font-size:16px;padding:10px 6px;color:var(--ink)}.meter{padding:0}
+.menu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}.side{grid-column:1/-1}.privacy{padding:0 3px;align-self:center}#reset{margin:0;align-self:center}
+}
+@media(max-width:625px){
+.wrap{width:calc(100% - 32px)}.bar{min-height:62px}.brand{font-size:19px;gap:5px}.brand svg{width:26px}.tools{gap:13px}.tools .icon,.art{display:none}
+.tools .btn,.tools .plain{font-size:13px}.tools .btn{min-height:38px;padding:9px 11px}.hero{padding:23px 0 18px}.hero h1{font-size:clamp(25px,6.6vw,34px);line-height:1.13}.hero p{font-size:15px;margin-top:10px}
+.card{border-radius:15px}.side{display:block;padding:14px 15px}.meter{font-size:13px}progress{margin-top:7px}#jump{margin-top:12px}
+.menu{gap:10px}.privacy{font-size:12px;gap:6px}.privacy .icon{width:15px}#reset{width:75px;flex-direction:column;gap:4px;font-size:12px;text-align:center}
+.body{padding:19px 17px}.group article,.cost{padding-top:17px;margin-top:17px}.q,.cost b{font-size:16px}.topline{font-size:11px}.hint,.lead,#status{font-size:14px}
+.pills{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pills span{width:100%;font-size:13px;min-height:44px;padding:8px 5px;gap:6px}.spec .pills label:last-child{grid-column:1/-1}
+.after,footer{gap:8px}.after span{display:none}.cost{display:block}.money{margin-top:10px}.export{display:grid;grid-template-columns:1fr 1fr;gap:8px}.export .btn,.switch .btn{padding-inline:9px;font-size:13px;gap:6px}.export .plain{margin:0;grid-column:1/-1;min-height:30px}
+#output h3{font-size:18px}.switch{gap:9px}.switch .plain{font-size:13px}.btn .icon{width:16px}.summary,.budget-result{padding:14px}
+}
+@media(max-width:370px){.wrap{width:calc(100% - 24px)}.brand{font-size:17px}.brand svg{width:21px}.tools{gap:9px}.tools .btn,.tools .plain{font-size:12px}.tools .btn{padding-inline:8px}.body{padding:18px 13px}.export .icon,.switch .icon{display:none}.hero h1{font-size:24px}.q{font-size:15px}.pills span{font-size:12px}}
+@media print{
+ @page{size:A4;margin:16mm}
+ html,body{background:#fff;color:#161616;font-size:11pt}
+ .wrap{width:100%}.layout{display:block}header,.hero,aside,#editor,.switch,.export,.notice,.after,footer,#demo-msg,dialog,#output .btn{display:none!important}
+ .card{border:0;padding:0;box-shadow:none}.topline{font-size:10pt}h2{font-size:19pt}h3,#output h3{font-size:14pt;margin:0 0 5pt;break-after:avoid}
+ #output section{padding-top:9pt;margin-top:10pt}#output .budget-result{padding:0}#output .entry,.row-link,li,.note,.budget-result{break-inside:avoid}
+ .entry+.entry,.row-link+.row-link{margin-top:7pt}.entry b,.entry p,#output li,#output .row-link,#output p,#status{font-size:10.5pt;line-height:1.36}
+ .row-link{text-decoration:none}.entry p{margin-top:1pt}#status{margin-top:5pt}
+}
+@media print{.acceptance h3+p{break-after:avoid}.acceptance h3{break-after:avoid}.entry b{break-after:avoid}.entry p{widows:3;orphans:3}}</style></head>
+<body class="estimate"><header><div class="wrap bar">
+<div class="brand"><svg width="35" height="32" fill="#c13221" viewBox="0 0 36 32" aria-hidden="true"><path d="M1 29 13 3h8L9 29H1Zm12 0L24 5l11 24h-8l-3.1-7.5L20.5 29Z"/></svg><span>AutoBIT<b>24</b></span></div>
+<div class="tools"><button class="plain" id="demo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z M9 8h6M9 12h6M9 16h3"/></svg><span>Пример</span></button><button class="btn" id="results"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z M14 3v5h4M9 12h6M9 16h4"/></svg>Мой отчёт</button></div>
+</div></header>
+<main class="wrap">
+<div class="hero"><div><h1>Проверка сметы <span>на внедрение Битрикс24</span></h1><p>Сверьте предложение интегратора по 16 пунктам. Посчитайте расходы первого года и скачайте вопросы для обсуждения с подрядчиком.</p></div><svg class="art" viewBox="0 0 336 182" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#c6cbd1"/></pattern></defs>
+<path d="M5 24h321v134H5z" fill="url(#dots)"/>
+<path d="M13 120h36q10 0 10-10V73q0-10 10-10h48m121 56h46q10 0 10-10V81q0-10 10-10h17" stroke="#9da5ad" stroke-dasharray="4 5" stroke-width="2"/>
+<g transform="translate(72 15) rotate(-10 65 71)"><rect x="4" y="6" width="128" height="146" rx="10" fill="#d3d6db"/><rect width="128" height="146" rx="10" fill="#fff" stroke="#292f36" stroke-width="2.4"/><path d="M17 23h40" stroke="#24282e" stroke-width="7"/><path d="M17 36h93" stroke="#d2d7de" stroke-width="4"/><path d="M17 56h38m-38 17h45M17 90h29m34-34h32M80 73h32M80 90h32" stroke="#848c95" stroke-width="4"/><path d="M17 106h93" stroke="#d5d9de" stroke-width="2"/><path d="M17 122h47" stroke="#c13221" stroke-width="6"/></g>
+<g transform="translate(162 39) rotate(9 51 60)"><rect x="5" y="6" width="99" height="125" rx="14" fill="#d1d6db"/><rect width="99" height="125" rx="14" fill="#292e36"/><rect x="10" y="10" width="79" height="30" rx="6" fill="#eff3f5"/><path d="M42 31l11-12m-20 1h2m24 10h2M72 20h8m-8 9h8" stroke="#4a535e" stroke-width="3.5"/>
+<path d="M18 57h4m18 0h4m18 0h4m15 0h1M18 81h4m18 0h4m18 0h4M18 105h4m18 0h4m18 0h4" stroke="#fff" stroke-width="12"/>
+<rect x="75" y="73" width="15" height="40" rx="5" fill="#df4834"/><path d="M79 91h7m-7 5h7" stroke="#fff" stroke-width="2"/></g>
+<circle cx="265" cy="48" r="29" fill="#fff"/><circle cx="265" cy="48" r="25" fill="#c13221"/><path d="M253 47l8 9 16-17" stroke="white" stroke-width="4"/></svg></div>
+<noscript><p>Для интерактивного режима и экспорта включите JavaScript. Вопросы можно изучить ниже.</p></noscript>
+<div id="demo-msg" hidden>Открыт учебный пример. Все значения вымышлены. <button id="fresh">Начать заново</button></div>
+<div class="layout" id="workspace">
+<aside><div class="menu"><div class="card side">
+<div class="meter"><div><b>Заполнено</b><span id="counter"></span></div><progress id="progress" aria-label="Заполнено вопросов" max="1" value="0"></progress></div>
+<nav aria-label="Разделы"><button data-go="0"><span class="num">1</span><span>Состав работ</span><span class="count"></span></button><button data-go="1"><span class="num">2</span><span>Часы и цена</span><span class="count"></span></button><button data-go="2"><span class="num">3</span><span>Данные и связи</span><span class="count"></span></button><button data-go="3"><span class="num">4</span><span>Приёмка и запуск</span><span class="count"></span></button><button data-go="4"><span class="num">5</span><span>Расходы за год</span><span class="count"></span></button></nav><select id="jump" aria-label="Перейти к разделу"><option value="0">1. Состав работ</option><option value="1">2. Часы и цена</option><option value="2">3. Данные и связи</option><option value="3">4. Приёмка и запуск</option><option value="4">5. Расходы за год</option><option value="report" disabled>Мой отчёт</option></select>
+</div>
+<div class="privacy"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><p>Ответы остаются в этой вкладке. Скачайте результат до перезагрузки страницы. Введите только суммы. Загружать смету или документы не нужно.</p></div>
+<button id="reset" class="plain"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Сбросить ответы</button></div></aside>
+<div>
+<div class="card body" id="editor"><section class="group" id="sec-0"><div class="topline">Раздел 1 из 5</div><h2 tabindex="-1">Состав работ</h2><p class="lead">Откройте смету и требования рядом. «Есть» означает, что вы нашли однозначный ответ в предложении или приложении к нему.</p><article id="item01"><fieldset aria-describedby="h-item01"><legend class="q">Для каждой задачи описан результат?</legend><span class="hint" id="h-item01">Вместо общего пункта «Настроить CRM» можно указать, что после отправки формы у дежурного появится сделка и дело на звонок.</span><div class="pills"><label><input type="radio" name="item01" value="ok" autocomplete="off"><span>Есть</span></label><label><input type="radio" name="item01" value="ask" autocomplete="off"><span>Уточнить</span></label><label><input type="radio" name="item01" value="no" autocomplete="off"><span>Нет</span></label><label><input type="radio" name="item01" value="skip" autocomplete="off"><span>Вне задачи</span></label></div></fieldset></article><article id="item02"><fieldset aria-describedby="h-item02"><legend class="q">Указано количество объектов?</legend><span class="hint" id="h-item02">Сверьте число воронок, форм, ролей, отчётов и каналов с вашим заданием.</span><div class="pills"><label><input type="radio" name="item02" value="ok" autocomplete="off"><span>Есть</span></label><label><input type="radio" name="item02" value="ask" autocomplete="off"><span>Уточнить</span></label><label><input type="radio" name="item02" value="no" autocomplete="off"><span>Нет</span></label><label><input type="radio" name="item02" value="skip" autocomplete="off"><span>Вне задачи</span></label></div></fieldset></article><article id="item03"><fieldset aria-describedby="h-item03"><legend class="q">Видны границы первой очереди?</legend><span class="hint" id="h-item03">Проверьте, где перечислены отложенные задачи, исключения и работы вашей команды.</span><div class="pills"><label><input type="radio" name="item03" value="ok" autocomplete="off"><span>Есть</span></label><label><input type="radio" name="item03" value="ask" autocomplete="off"><span>Уточнить</span></label><label><input type="radio" name="item03" value="no" autocomplete="off"><span>Нет</span></label><label><input type="radio" name="item03" value="skip" autocomplete="off"><span>Вне задачи</span></label></div></fieldset></article><article id="item04"><fieldset aria-describedby="h-item04"><legend class="q">Указаны условия, при которых верна оценка?</legend><span class="hint" id="h-item04">Проверьте ограничения готового приложения, доступность нужных функций и причину доработки.</span><div class="pills"><label><input type="radio" name="item04" value="ok" autocomplete="off"><span>Есть</span></label><label><input type="radio" name="item04" value="ask" autocomplete="off"><span>Уточнить</span></label><label><input type="radio" name="item04" value="no" autocomplete="off"><span>Нет</span></label><label><input type="radio" name="item04" value="skip" autocomplete="off"><span>Вне задачи</span></label></div></fieldset></article></section>
+<section class="group" id="sec-1"><div class="topline">Раздел 2 из 5</div><h2 tabindex="-1">Часы и цена</h2><p class="lead">Сравнивайте строки с одинаковым объёмом и единицами. Пропущенная цена или неясный расчёт — повод задать вопрос.</p><article id="item05"><fieldset aria-describedby="h-item05"><legend class="q">Понятно, как получен итог за работы?</legend><span class="hint" id="h-item05">При почасовой оплате перемножьте часы и ставки по строкам. Для фиксированной суммы проверьте состав и порядок оплаты этапов.</span><div class="pills"><label><input type="radio" name="item05" value="ok" autocomplete="off"><span>Есть</span></label><label><input type="radio" name="item05" value="ask" autocomplete="off"><span>Уточнить</span></label><label><input type="radio" name="item05" value="no" autocomplete="off"><span>Нет</span></label><label><input type="radio" name="item05" value="skip" autocomplete="off"><span>Вне задачи</span></label></div></fieldset></article><article id="item06"><fieldset aria-describedby="h-item06"><legend class="q">Общие работы учтены один раз?</legend><span class="hint" id="h-item06">У двух каналов связи может быть общая подготовка. Найдите границу между общей настройкой и работой на каждый канал.</span><div class="pills"><label><input type="radio" name="item06" value="ok" autocomplete="off"><span>Есть</span></label><label><input type="radio" name="item06" value="ask" autocomplete="off"><span>Уточнить</span></label><label><input type="radio" name="item06" value="no" autocomplete="off"><span>Нет</span></label><label><input type="radio" name="item06" value="skip" autocomplete="off"><span>Вне задачи</span></label></div></fieldset></article><article id="item07"><fieldset aria-describedby="h-item07"><legend class="q">Разделены трудозатраты и покупка часов?</legend><span class="hint" id="h-item07">Если предложен пакет, сравните его объём с оценкой работ. Уточните остаток, округление и порядок превышения.</span><div class="pills"><label><input type="radio" name="item07" value="ok" autocomplete="off"><span>Есть</span></label><label><input type="radio" name="item07" value="ask" autocomplete="off"><span>Уточнить</span></label><label><input type="radio" name="item07" value="no" autocomplete="off"><span>Нет</span></label><label><input type="radio" name="item07" value="skip" autocomplete="off"><span>Вне задачи</span></label></div></fieldset></article><article id="item08"><fieldset aria-describedby="h-item08"><legend class="q">Известны все регулярные платежи?</legend><span class="hint" id="h-item08">Сверьте лицензии, приложения, связь, хостинг и сопровождение. Годовую предоплату учитывайте один раз.</span><div class="pills"><label><input type="radio" name="item08" value="ok" autocomplete="off"><span>Есть</span></label><label><input type="radio" name="item08" value="ask" autocomplete="off"><span>Уточнить</span></label><label><input type="radio" name="item08" value="no" autocomplete="off"><span>Нет</span></label><label><input type="radio" name="item08" value="skip" autocomplete="off"><span>Вне задачи</span></label></div></fieldset></article></section>
+<section class="group" id="sec-2"><div class="topline">Раздел 3 из 5</div><h2 tabindex="-1">Данные и связи</h2><p class="lead">Выберите «Вне задачи», если соответствующей работы действительно нет в проекте. Если работа нужна, но пропущена в смете, выберите «Нет».</p><article id="item09"><fieldset aria-describedby="h-item09"><legend class="q">Понятен объём переноса?</legend><span class="hint" id="h-item09">Сверьте базы, типы записей, период, правила совпадений и пробную загрузку со связями.</span><div class="pills"><label><input type="radio" name="item09" value="ok" autocomplete="off"><span>Есть</span></label><label><input type="radio" name="item09" value="ask" autocomplete="off"><span>Уточнить</span></label><label><input type="radio" name="item09" value="no" autocomplete="off"><span>Нет</span></label><label><input type="radio" name="item09" value="skip" autocomplete="off"><span>Вне задачи</span></label></div></fieldset></article><article id="item10"><fieldset aria-describedby="h-item10"><legend class="q">Для обмена указан проверяемый сценарий?</legend><span class="hint" id="h-item10">«Подключить 1С» не описывает направление, состав объектов, частоту и источник верных данных.</span><div class="pills"><label><input type="radio" name="item10" value="ok" autocomplete="off"><span>Есть</span></label><label><input type="radio" name="item10" value="ask" autocomplete="off"><span>Уточнить</span></label><label><input type="radio" name="item10" value="no" autocomplete="off"><span>Нет</span></label><label><input type="radio" name="item10" value="skip" autocomplete="off"><span>Вне задачи</span></label></div></fieldset></article><article id="item11"><fieldset aria-describedby="h-item11"><legend class="q">Учтены повторные события и сбои?</legend><span class="hint" id="h-item11">Проверьте, что произойдёт при вторичной отправке формы или обрыве связи после записи.</span><div class="pills"><label><input type="radio" name="item11" value="ok" autocomplete="off"><span>Есть</span></label><label><input type="radio" name="item11" value="ask" autocomplete="off"><span>Уточнить</span></label><label><input type="radio" name="item11" value="no" autocomplete="off"><span>Нет</span></label><label><input type="radio" name="item11" value="skip" autocomplete="off"><span>Вне задачи</span></label></div></fieldset></article><article id="item12"><fieldset aria-describedby="h-item12"><legend class="q">Определены права для каждой роли?</legend><span class="hint" id="h-item12">Посмотрите, описаны ли ограничения на чужие сделки, выгрузку и изменение справочников.</span><div class="pills"><label><input type="radio" name="item12" value="ok" autocomplete="off"><span>Есть</span></label><label><input type="radio" name="item12" value="ask" autocomplete="off"><span>Уточнить</span></label><label><input type="radio" name="item12" value="no" autocomplete="off"><span>Нет</span></label><label><input type="radio" name="item12" value="skip" autocomplete="off"><span>Вне задачи</span></label></div></fieldset></article></section>
+<section class="group" id="sec-3"><div class="topline">Раздел 4 из 5</div><h2 tabindex="-1">Приёмка и запуск</h2><p class="lead">Сверьте, что произойдёт после настройки. Пройдите путь от демонстрации до первого рабочего дня.</p><article id="item13"><fieldset aria-describedby="h-item13"><legend class="q">Каждому этапу соответствует проверка?</legend><span class="hint" id="h-item13">Ищите пример с начальным состоянием, действием, ожидаемым результатом и ролью принимающего.</span><div class="pills"><label><input type="radio" name="item13" value="ok" autocomplete="off"><span>Есть</span></label><label><input type="radio" name="item13" value="ask" autocomplete="off"><span>Уточнить</span></label><label><input type="radio" name="item13" value="no" autocomplete="off"><span>Нет</span></label><label><input type="radio" name="item13" value="skip" autocomplete="off"><span>Вне задачи</span></label></div></fieldset></article><article id="item14"><fieldset aria-describedby="h-item14"><legend class="q">Разделены исправления и новые задачи?</legend><span class="hint" id="h-item14">Проверьте, как определяется отклонение от согласованного результата и кто утверждает доплату.</span><div class="pills"><label><input type="radio" name="item14" value="ok" autocomplete="off"><span>Есть</span></label><label><input type="radio" name="item14" value="ask" autocomplete="off"><span>Уточнить</span></label><label><input type="radio" name="item14" value="no" autocomplete="off"><span>Нет</span></label><label><input type="radio" name="item14" value="skip" autocomplete="off"><span>Вне задачи</span></label></div></fieldset></article><article id="item15"><fieldset aria-describedby="h-item15"><legend class="q">Есть календарный план и зависимости?</legend><span class="hint" id="h-item15">Сверьте сроки предоставления исходных данных, пилота, перехода и резервного порядка при сбое.</span><div class="pills"><label><input type="radio" name="item15" value="ok" autocomplete="off"><span>Есть</span></label><label><input type="radio" name="item15" value="ask" autocomplete="off"><span>Уточнить</span></label><label><input type="radio" name="item15" value="no" autocomplete="off"><span>Нет</span></label><label><input type="radio" name="item15" value="skip" autocomplete="off"><span>Вне задачи</span></label></div></fieldset></article><article id="item16"><fieldset aria-describedby="h-item16"><legend class="q">Определено, что получит команда после запуска?</legend><span class="hint" id="h-item16">Уточните практику для сотрудников, инструкции, порядок передачи управления и границы поддержки.</span><div class="pills"><label><input type="radio" name="item16" value="ok" autocomplete="off"><span>Есть</span></label><label><input type="radio" name="item16" value="ask" autocomplete="off"><span>Уточнить</span></label><label><input type="radio" name="item16" value="no" autocomplete="off"><span>Нет</span></label><label><input type="radio" name="item16" value="skip" autocomplete="off"><span>Вне задачи</span></label></div></fieldset></article></section>
+<section class="group" id="sec-4"><div class="topline">Раздел 5 из 5</div><h2 tabindex="-1">Расходы за год</h2><p class="lead">Необязательный расчёт в рублях. Учитывайте каждую сумму один раз. Впишите 0, если расхода точно нет. Оставьте поле пустым, если сумма неизвестна.</p><div class="cost"><label for="work"><b>Работы по внедрению</b><span class="hint">Разовая стоимость работ за согласованный объём.</span></label><div><div class="money"><input id="work" inputmode="decimal" autocomplete="off" maxlength="19" placeholder="—" aria-describedby="work-error"><span>₽</span></div><small id="work-error"></small></div></div><div class="cost"><label for="once"><b>Другие разовые расходы</b><span class="hint">Например, разовое подключение внешнего сервиса.</span></label><div><div class="money"><input id="once" inputmode="decimal" autocomplete="off" maxlength="19" placeholder="—" aria-describedby="once-error"><span>₽</span></div><small id="once-error"></small></div></div><div class="cost"><label for="monthly"><b>Все платежи за один месяц</b><span class="hint">Только одинаковые ежемесячные расходы на все 12 месяцев.</span></label><div><div class="money"><input id="monthly" inputmode="decimal" autocomplete="off" maxlength="19" placeholder="—" aria-describedby="monthly-error"><span>₽</span></div><small id="monthly-error"></small></div></div><div class="cost"><label for="yearly"><b>Другие платежи за первый год</b><span class="hint">Годовые лицензии, нерегулярные расходы и подписки на часть года.</span></label><div><div class="money"><input id="yearly" inputmode="decimal" autocomplete="off" maxlength="19" placeholder="—" aria-describedby="yearly-error"><span>₽</span></div><small id="yearly-error"></small></div></div><div class="cost"><label for="quoted"><b>Первый год по смете</b><span class="hint">Необязательно. Введите сопоставимый итог, если он есть в предложении.</span></label><div><div class="money"><input id="quoted" inputmode="decimal" autocomplete="off" maxlength="19" placeholder="—" aria-describedby="quoted-error"><span>₽</span></div><small id="quoted-error"></small></div></div><section class="summary" aria-live="polite"><b id="total">Расходы за первый год</b><p id="formula"></p><p id="delta"></p></section></section>
+
+<div class="switch"><button id="back" class="plain"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Назад</button><button id="next" class="btn primary"><span>Далее</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+</div>
+<section class="card body" id="report" hidden><div class="topline">AutoBIT24 · Битрикс24</div><h2 tabindex="-1">Проверка сметы</h2><p id="status" role="status"></p><div class="export"><button class="btn primary" id="save"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать TXT</button><button class="btn" id="print"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>Печать / PDF</button><button class="plain" id="edit">К ответам</button></div>
+<p class="notice">В отчёт попадут все отметки и заполненные суммы. Перед отправкой проверьте содержимое.</p><div id="output"></div>
+<div class="switch"><button id="resume" class="plain"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>К ответам</button><button class="btn primary" id="download"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать TXT</button></div></section>
+<div class="after"><a target="_blank" rel="noopener noreferrer" href="https://autobit24.ru/blog/stoimost-vnedreniya-bitrix24-kak-ocenit-proekt/">Как оценить смету <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Руководство AutoBIT24</span></div></div></div>
+</main>
+<footer class="wrap"><span>AutoBIT24</span><a target="_blank" rel="noopener noreferrer" href="https://artemivaschenko2606-web.github.io/AUTOBIT24/bitrix24-audit/">Аудит Битрикс24 за 15 минут <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+<dialog id="dialog" aria-labelledby="modal-title"><h2 id="modal-title"></h2><p id="modal-hint"></p><div class="switch"><button class="btn" id="cancel" autofocus>Отмена</button><button class="btn primary" id="ok">Продолжить</button></div></dialog>
+<script>(() => {
+'use strict';
+const data={
+  "v": 1,
+  "slug": "bitrix24-estimate",
+  "kind": "estimate",
+  "title": "Проверка сметы на внедрение Битрикс24",
+  "head": "Проверка сметы",
+  "accent": "на внедрение Битрикс24",
+  "lead": "Сверьте предложение интегратора по 16 пунктам. Посчитайте расходы первого года и скачайте вопросы для обсуждения с подрядчиком.",
+  "output": "Мой отчёт",
+  "document": "Проверка сметы",
+  "guide": "https://autobit24.ru/blog/stoimost-vnedreniya-bitrix24-kak-ocenit-proekt/",
+  "link": "Как оценить смету",
+  "groups": [
+    {
+      "title": "Состав работ",
+      "intro": "Откройте смету и требования рядом. «Есть» означает, что вы нашли однозначный ответ в предложении или приложении к нему.",
+      "items": [
+        {
+          "id": "item01",
+          "name": "Для каждой задачи описан результат?",
+          "hint": "Вместо общего пункта «Настроить CRM» можно указать, что после отправки формы у дежурного появится сделка и дело на звонок.",
+          "ask": "Покажите на одной заявке, что именно заработает после каждого этапа.",
+          "example": "ok"
+        },
+        {
+          "id": "item02",
+          "name": "Указано количество объектов?",
+          "hint": "Сверьте число воронок, форм, ролей, отчётов и каналов с вашим заданием.",
+          "ask": "Сколько форм, воронок и ролей покрывает цена? Как согласуем дополнительную единицу?",
+          "example": "ask"
+        },
+        {
+          "id": "item03",
+          "name": "Видны границы первой очереди?",
+          "hint": "Проверьте, где перечислены отложенные задачи, исключения и работы вашей команды.",
+          "ask": "Какие требования остались за рамками расчёта и что делаем своими силами?",
+          "example": "no"
+        },
+        {
+          "id": "item04",
+          "name": "Указаны условия, при которых верна оценка?",
+          "hint": "Проверьте ограничения готового приложения, доступность нужных функций и причину доработки.",
+          "ask": "Какая часть решения типовая, для чего нужна разработка и какие ограничения ещё проверяются?",
+          "example": "ok"
+        }
+      ]
+    },
+    {
+      "title": "Часы и цена",
+      "intro": "Сравнивайте строки с одинаковым объёмом и единицами. Пропущенная цена или неясный расчёт — повод задать вопрос.",
+      "items": [
+        {
+          "id": "item05",
+          "name": "Понятно, как получен итог за работы?",
+          "hint": "При почасовой оплате перемножьте часы и ставки по строкам. Для фиксированной суммы проверьте состав и порядок оплаты этапов.",
+          "ask": "Как из отдельных этапов складывается цена с учётом скидок и обязательных платежей?",
+          "example": "ok"
+        },
+        {
+          "id": "item06",
+          "name": "Общие работы учтены один раз?",
+          "hint": "У двух каналов связи может быть общая подготовка. Найдите границу между общей настройкой и работой на каждый канал.",
+          "ask": "Какие действия выполняются один раз и за что мы платим для каждого следующего канала?",
+          "example": "ask"
+        },
+        {
+          "id": "item07",
+          "name": "Разделены трудозатраты и покупка часов?",
+          "hint": "Если предложен пакет, сравните его объём с оценкой работ. Уточните остаток, округление и порядок превышения.",
+          "ask": "Сколько часов оценено, сколько оплачиваем и что происходит с остатком и перерасходом?",
+          "example": "skip"
+        },
+        {
+          "id": "item08",
+          "name": "Известны все регулярные платежи?",
+          "hint": "Сверьте лицензии, приложения, связь, хостинг и сопровождение. Годовую предоплату учитывайте один раз.",
+          "ask": "За что, кому и с какой даты платим регулярно? Что уже вошло в общую сумму?",
+          "example": "no"
+        }
+      ]
+    },
+    {
+      "title": "Данные и связи",
+      "intro": "Выберите «Вне задачи», если соответствующей работы действительно нет в проекте. Если работа нужна, но пропущена в смете, выберите «Нет».",
+      "items": [
+        {
+          "id": "item09",
+          "name": "Понятен объём переноса?",
+          "hint": "Сверьте базы, типы записей, период, правила совпадений и пробную загрузку со связями.",
+          "ask": "Что переносим, какие дубли оставляем на разбор и как сверим результат на выборке?",
+          "example": "ok"
+        },
+        {
+          "id": "item10",
+          "name": "Для обмена указан проверяемый сценарий?",
+          "hint": "«Подключить 1С» не описывает направление, состав объектов, частоту и источник верных данных.",
+          "ask": "Какие данные, куда и когда уходят? Где проверим правильность каждого значения?",
+          "example": "ok"
+        },
+        {
+          "id": "item11",
+          "name": "Учтены повторные события и сбои?",
+          "hint": "Проверьте, что произойдёт при вторичной отправке формы или обрыве связи после записи.",
+          "ask": "Как покажете повтор после сбоя без второй сделки и кто разберёт неудачную передачу?",
+          "example": "ask"
+        },
+        {
+          "id": "item12",
+          "name": "Определены права для каждой роли?",
+          "hint": "Посмотрите, описаны ли ограничения на чужие сделки, выгрузку и изменение справочников.",
+          "ask": "Какими учебными ролями проверим разрешённые и запрещённые действия?",
+          "example": "ok"
+        }
+      ]
+    },
+    {
+      "title": "Приёмка и запуск",
+      "intro": "Сверьте, что произойдёт после настройки. Пройдите путь от демонстрации до первого рабочего дня.",
+      "items": [
+        {
+          "id": "item13",
+          "name": "Каждому этапу соответствует проверка?",
+          "hint": "Ищите пример с начальным состоянием, действием, ожидаемым результатом и ролью принимающего.",
+          "ask": "По каким сценариям принимаем работу и как фиксируем повторную проверку замечаний?",
+          "example": "ok"
+        },
+        {
+          "id": "item14",
+          "name": "Разделены исправления и новые задачи?",
+          "hint": "Проверьте, как определяется отклонение от согласованного результата и кто утверждает доплату.",
+          "ask": "Как отличим исправление от нового требования? Кто согласует изменение цены и срока до начала работ?",
+          "example": "no"
+        },
+        {
+          "id": "item15",
+          "name": "Есть календарный план и зависимости?",
+          "hint": "Сверьте сроки предоставления исходных данных, пилота, перехода и резервного порядка при сбое.",
+          "ask": "Кто готовит данные и когда? Как перенесётся запуск при задержке и как продолжим работу при сбое?",
+          "example": "ok"
+        },
+        {
+          "id": "item16",
+          "name": "Определено, что получит команда после запуска?",
+          "hint": "Уточните практику для сотрудников, инструкции, порядок передачи управления и границы поддержки.",
+          "ask": "Кого и на каких примерах обучаем? Кто принимает обращения после запуска и что оплачивается отдельно?",
+          "example": "ok"
+        }
+      ]
+    }
+  ],
+  "states": {
+    "ok": "Есть",
+    "ask": "Уточнить",
+    "no": "Нет",
+    "skip": "Вне задачи"
+  },
+  "budget": [
+    [
+      "work",
+      "Работы по внедрению",
+      "Разовая стоимость работ за согласованный объём.",
+      "50000"
+    ],
+    [
+      "once",
+      "Другие разовые расходы",
+      "Например, разовое подключение внешнего сервиса.",
+      "5000"
+    ],
+    [
+      "monthly",
+      "Все платежи за один месяц",
+      "Только одинаковые ежемесячные расходы на все 12 месяцев.",
+      "1500"
+    ],
+    [
+      "yearly",
+      "Другие платежи за первый год",
+      "Годовые лицензии, нерегулярные расходы и подписки на часть года.",
+      "12000"
+    ],
+    [
+      "quoted",
+      "Первый год по смете",
+      "Необязательно. Введите сопоставимый итог, если он есть в предложении.",
+      "80000"
+    ]
+  ]
+};
+const id=n=>document.getElementById(n), all=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const spec=data.kind==='spec',groups=all('.group'),nav=all('nav button');
+const rows=data.groups.flatMap((g,i)=>g.items.map(v=>({...v,group:i})));
+const inputs=all('#editor input,#editor textarea');
+const choice=q=>id(q.id).querySelector('input:checked')?.value||'';
+const value=q=>id('f-'+q.id)?.value.trim()??choice(q);
+const visible=q=>!q.when||choice({id:q.when})==='Да';
+const done=q=>!!value(q)&&value(q)!=='Нужно решить';
+let active=0,example=false,action='',wasReport=false;
+const set=(key,s)=>id(key).textContent=s;
+function add(node,tag,text,cls=''){
+ const e=document.createElement(tag);e.className=cls;e.textContent=text;node.append(e);return e;
+}
+const fmt=v=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',minimumFractionDigits:v%100?2:0,maximumFractionDigits:2}).format(v/100);
+function parse(raw){
+ const s=raw.trim().replace(/[\u00a0\u202f]/g,' ');
+ if(!s)return null;
+ if(!/^(?:\d{1,9}|\d{1,3}(?: \d{3}){1,2})(?:[,.]\d{1,2})?$/.test(s))return NaN;
+ const [rub,cop='']=s.replace(/ /g,'').split(/[,.]/);
+ return Number(rub)*100+Number(cop.padEnd(2,'0'));
+}
+function cost(){
+ if(spec)return null;
+ const fields=data.budget.map(([k,label])=>{
+  const v=parse(id(k).value),bad=Number.isNaN(v);
+  id(k).setAttribute('aria-invalid',String(bad));
+  set(k+'-error',bad?'От 0 до 999 999 999,99 ₽. До двух цифр после запятой.':'');
+  return {k,label,v,bad};
+ });
+ const req=fields.slice(0,4),entered=fields.some(f=>f.v!==null);
+ const invalid=fields.filter(f=>f.bad),missing=req.filter(f=>f.v===null);
+ const valid=req.every(f=>Number.isSafeInteger(f.v));
+ const [w,o,m,y,q]=fields.map(f=>f.v);
+ const total=valid?w+o+12*m+y:null;
+ const difference=valid&&Number.isSafeInteger(q)?total-q:null;
+ const head=valid?'Первый год · '+fmt(total):'Расходы за первый год';
+ const formula=valid?fmt(w)+' + '+fmt(o)+' + 12 × '+fmt(m)+' + '+fmt(y):'Для расчёта нужны четыре суммы. Пропущенные значения не считаются нулями.';
+ const comparison=difference===null?'':difference===0?'Расчёт совпадает с итогом сметы.':'Расчёт '+(difference>0?'выше':'ниже')+' итога сметы на '+fmt(Math.abs(difference))+'. Сверьте период и состав платежей.';
+ set('total',head);set('formula',formula);set('delta',comparison);
+ return {fields,entered,invalid,missing,valid,total,head,formula,comparison};
+}
+function state(){
+ const shown=rows.filter(visible),pending=shown.filter(q=>!done(q));
+ const filled=shown.length-pending.length;
+ const money=cost();
+ return {shown,pending,filled,money,has:shown.some(q=>!!value(q))||money?.entered===true,
+  blankCost:money?.entered&&!money.valid,blocked:!!money?.invalid.length};
+}
+function update(){
+ rows.forEach(q=>id(q.id).hidden=!visible(q));
+ const s=state();set('counter',s.filled+' из '+s.shown.length);
+ id('progress').max=s.shown.length;id('progress').value=s.filled;
+ nav.forEach((b,i)=>{
+  const items=s.shown.filter(q=>q.group===i);
+  const completed=items.filter(done).length;
+  const full=items.length?completed===items.length:s.money.valid&&!s.blocked;
+  b.classList.toggle('filled',full);
+  const text=items.length?completed+'/'+items.length:s.blocked?'!':s.money.valid?'✓':s.money.entered?'…':'₽';
+  b.lastElementChild.textContent=text;
+  id('jump').options[i].textContent=(i+1)+'. '+b.children[1].textContent+' · '+text;
+ });
+ id('demo-msg').hidden=!example;
+ id('back').disabled=active===0;
+ id('next').firstElementChild.textContent=active===groups.length-1?data.output:'Далее';
+ id('reset').disabled=!inputs.some(i=>i.type==='radio'?i.checked:!!i.value);
+ return s;
+}
+function move(el){
+ el.focus({preventScroll:true});el.scrollIntoView({block:'start',behavior:'instant'});
+}
+function show(i,scroll=true,target=null){
+ if(!groups[i])return;
+ active=i;id('editor').hidden=false;id('report').hidden=true;
+ groups.forEach((g,n)=>g.hidden=n!==i);
+ nav.forEach((b,n)=>n===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+ id('jump').value=String(i);id('results').disabled=false;
+ update();
+ if(scroll)move(target||groups[i].querySelector('h2'));
+}
+function outcome(){
+ const s=update(),out=id('output');out.replaceChildren();
+ const section=(title,theme='')=>{const el=add(out,'section','',theme);add(el,'h3',title);return el};
+ const line=(el,key,t)=>{const entry=add(el,'div','','entry');add(entry,'b',key);add(entry,'p',t)};
+ const rowLink=(el,q,txt)=>{const b=add(el,'button',txt,'row-link');b.addEventListener('click',()=>show(q.group,true,id('f-'+q.id)||id(q.id).querySelector('input:checked')||id(q.id).querySelector('input')))};
+ const bullets=(el,arr)=>{const list=add(el,'ul','');arr.forEach(t=>add(list,'li',t))};
+ const values=(v)=>s.shown.filter(q=>value(q)===v);
+ const none=!s.has,onlySkip=!spec&&values('skip').length===s.shown.length;
+ let status='';
+ if(none)status='Пока нет ответов. Вернитесь к вопросам или откройте учебный пример.';
+ else if(spec)status='Заполнено '+s.filled+' из '+s.shown.length+'. '+(s.pending.length?'Осталось согласовать — '+s.pending.length+'.':'Проверьте формулировки с командой перед согласованием.');
+ else {
+  const relevant=s.shown.length-values('skip').length;
+  status=onlySkip?'Все пункты вне задачи. Проверенных требований нет.':'Проверено '+(s.filled-values('skip').length)+' из '+relevant+'.';
+  status+=' Есть — '+values('ok').length+'. Уточнить — '+values('ask').length+'. Нет — '+values('no').length+'. Вне задачи — '+values('skip').length+'.';
+  if(s.pending.length)status+=' Без отметки — '+s.pending.length+'.';
+  if(s.blocked)status+=' Исправьте суммы перед экспортом.';
+ }
+ set('status',(example?'Учебный пример · ':'')+status);
+ id('report').querySelector('h2').textContent=data.document;
+ const disabled=none||s.blocked;
+ for(const n of ['save','print','download'])id(n).disabled=disabled;
+ id('resume').textContent=s.blocked?'Исправить суммы':s.pending.length?'К пропуску':'К ответам';
+ if(none)return s;
+ if(!spec){
+  const money=s.money;
+  if(money.entered){
+   const el=section(money.head,'budget-result');
+   add(el,'p',money.formula);if(money.comparison)add(el,'p',money.comparison,'difference');
+   for(const f of money.fields)if(f.k!=='quoted'||f.v!==null)line(el,f.label,f.bad?'Исправьте значение':f.v===null?'Сумма неизвестна':fmt(f.v));
+   if(s.blocked){const b=add(el,'button','Исправить суммы','btn');b.addEventListener('click',resume)}
+  }else add(out,'p','Расходы первого года не рассчитывались.','note');
+  for(const [key,title,desc] of [['no','Чего нет в смете','Запросите дополнение к предложению.'],['ask','Что уточнить','Попросите показать ответ в смете или приложении.']]){
+   const list=values(key);if(!list.length)continue;
+   const el=section(title+' · '+list.length,key);add(el,'p',desc);bullets(el,list.map(q=>q.ask));
+  }
+  if(!values('no').length&&!values('ask').length&&!s.pending.length&&!onlySkip)add(out,'p','По вашим отметкам все применимые пункты описаны. Сверьте формулировки с требованиями и приложениями.','note');
+ }
+ if(s.pending.length){
+  const el=section(spec?'Осталось согласовать':'Без отметки','pending');
+  for(const q of s.pending)rowLink(el,q,q.name);
+ }
+ for(const [n,g]of data.groups.entries()){
+  const items=s.shown.filter(q=>q.group===n);
+  const el=section((n+1)+'. '+g.title);
+  for(const q of items)line(el,spec?q.label:q.name,spec?value(q)||'Согласовать':data.states[value(q)]||'Без отметки');
+ }
+ if(spec){
+  const el=section('Сценарии для приёмки','acceptance');
+  add(el,'p','Предварительный список. Согласуйте ожидаемые результаты и проверьте на учебных данных без отправок клиентам.');
+  const start=value(rows[0]);
+  for(const [title,txt,when]of data.scenarios){
+   if(when&&(when==='existing'?!start||start==='Первый запуск':choice({id:when})!=='Да'))continue;
+   line(el,title,txt);
+  }
+  add(el,'p','Для каждой проверки укажите роль исполнителя, фактический результат, замечание и дату повторной проверки.','note');
+ }
+ add(out,'p',spec?'Черновик для согласования с исполнителем. Проверьте возможности выбранных сервисов, сроки, стоимость и состав работ.':'Отчёт основан на ваших отметках. Стоимость услуг на рынке и полнота договора не проверяются.','note');
+ return s;
+}
+function report(){
+ outcome();id('editor').hidden=true;id('report').hidden=false;id('jump').value='report';
+ nav.forEach(b=>b.removeAttribute('aria-current'));id('results').disabled=true;
+ move(id('report').querySelector('h2'));
+}
+function resume(){
+ const s=state();
+ if(s.blocked)return show(groups.length-1,true,id(s.money.invalid[0].k));
+ const q=s.pending[0];
+ if(q)return show(q.group,true,id('f-'+q.id)||id(q.id).querySelector('input:checked')||id(q.id).querySelector('input'));
+ show(active);
+}
+function download(){
+ const s=outcome();if(!s.has||s.blocked)return;
+ const date=new Date().toLocaleDateString('ru-RU');
+ const lines=['AutoBIT24   /   '+(spec?'Проект технического задания на внедрение Битрикс24':data.title),date,'',id('status').textContent,''];
+ for(const el of id('output').children){
+  if(el.tagName==='P')lines.push(el.textContent,'');
+  else for(const row of el.children){
+   if(row.tagName==='H3')lines.push('',row.textContent.toUpperCase());
+   if(row.tagName==='BUTTON')lines.push('• '+row.textContent);
+   if(row.tagName==='UL')for(const li of row.children)lines.push('• '+li.textContent);
+   if(row.tagName==='P')lines.push(row.textContent);
+   if(row.tagName==='DIV')lines.push('',row.firstChild.textContent,row.lastChild.textContent);
+  }
+ }
+ lines.push('','AutoBIT24   /   '+data.guide);
+ const url=URL.createObjectURL(new Blob(['\uFEFF',lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.download='AutoBIT24-'+(spec?'TZ':'Smeta')+'-'+(example?'example-':'')+date+'.txt';a.href=url;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+function replace(withExample){
+ example=withExample;
+ for(const x of inputs){if(x.type==='radio')x.checked=false;else x.value=''}
+ if(example){
+  for(const q of rows){
+   const f=id('f-'+q.id);
+   if(f)f.value=q.example;
+   else all('input',id(q.id)).find(x=>x.value===q.example).checked=true;
+  }
+  if(data.budget)for(const [k,,,v]of data.budget)id(k).value=v;
+ }
+ all('details').forEach(e=>e.open=false);
+ show(0,false);if(example)report();else {id('demo').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function confirmChange(which){
+ if(which==='demo'&&id('reset').disabled){replace(true);return}
+ action=which;
+ set('modal-title',which==='demo'?'Открыть учебный пример?':'Сбросить ответы?');
+ set('modal-hint','Текущие ответы будут удалены. Сначала скачайте результат, если хотите его сохранить.');
+ set('ok',which==='demo'?'Заменить ответы':'Сбросить');
+ id('dialog').showModal();
+}
+id('ok').addEventListener('click',()=>{id('dialog').close();replace(action==='demo')});
+id('cancel').addEventListener('click',()=>id('dialog').close());
+for(const k of ['fresh','reset','demo'])id(k).addEventListener('click',()=>confirmChange(k));
+id('editor').addEventListener('input',update);id('editor').addEventListener('change',update);
+nav.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+id('jump').addEventListener('change',e=>show(Number(e.target.value)));
+id('back').addEventListener('click',()=>show(active-1));
+id('next').addEventListener('click',()=>active===groups.length-1?report():show(active+1));
+id('results').addEventListener('click',report);
+id('edit').addEventListener('click',()=>show(active));
+id('resume').addEventListener('click',resume);
+id('save').addEventListener('click',download);id('download').addEventListener('click',download);
+id('print').addEventListener('click',()=>window.print());
+window.addEventListener('beforeprint',()=>{wasReport=!id('report').hidden;outcome();id('report').hidden=false});
+window.addEventListener('afterprint',()=>{id('report').hidden=!wasReport});
+window.addEventListener('pageshow',()=>{update();if(!id('report').hidden)outcome()});
+document.documentElement.classList.add('js');show(0,false);
+})();</script></body></html>
