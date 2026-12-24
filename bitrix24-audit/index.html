@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DoP5nimCFhFC8XxXA0LPGOKrH1s3uWbWljiUkgRw0cQ='; style-src 'sha256-PtOGAOdBrmk5u01lc897C6xDwdVh+1dlfvS8goAq6XI='; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аудит Битрикс24 за 15 минут · AutoBIT24</title>
+<meta name="description" content="Самопроверка Битрикс24 для руководителя продаж. Ответьте на 40 вопросов, найдите слабые места в CRM и скачайте план действий. Без регистрации и подключения к CRM.">
+<style>:root {
+ --ink:#202226;--muted:#656971;--paper:#fff;--line:#e4e6e9;--base:#f5f6f8;
+ --red:#c13221;--deep:#a42718;--red-bg:#fdf0ed;--green:#146a4c;--orange:#945200;
+ --shadow:0 2px 3px #1b253004,0 5px 16px #22293603;
+ font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ color:var(--ink);background:var(--base);-webkit-font-smoothing:antialiased
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul,ol{margin:0}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:none;text-align:inherit;padding:0}
+button,a,label,summary{touch-action:manipulation}
+button,label,summary{cursor:pointer}
+a{color:inherit;text-underline-offset:3px}
+a:hover,.plain:hover,summary:hover{color:var(--red)}
+button:focus-visible,summary:focus-visible,select:focus-visible,a:focus-visible,.opt input:focus-visible+span{outline:3px solid #3475cd;outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+h1,h2,h3{line-height:1.24}
+h2{font-size:25px;letter-spacing:-.7px;font-weight:700}
+h3{font-size:17px;font-weight:600;letter-spacing:-.22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.icon{width:19px;height:19px;flex-shrink:0;vertical-align:middle}
+.wrap{width:min(1176px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.toolbar,.brand,.toolbar-right,.files,.progress-head,.section-top,.switcher,.report-head,.contact,.dialog-top,footer,.metric{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.toolbar{min-height:74px}
+.brand{font-size:23px;font-weight:800;letter-spacing:-1.1px;gap:8px}
+.brand b{color:var(--red)}
+.toolbar-right{gap:26px}
+.plain,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;line-height:1.25;font-weight:550;min-height:40px}
+.plain{color:#555a61}
+.btn{padding:10px 17px;border-radius:10px;background:white;border:1px solid #d6d9df;text-decoration:none;color:#292d34;white-space:nowrap;box-shadow:0 1px 2px #20242a06}
+.btn:hover{border-color:#adb1bb;background:#f8f9fa;color:var(--ink)}
+.primary,.primary:hover{color:white;border-color:transparent;background:var(--red)}
+.primary:hover{background:var(--deep)}
+.btn:disabled,.plain:disabled{opacity:.55;color:var(--muted);cursor:default;background:transparent}
+.intro{display:flex;align-items:center;justify-content:space-between;position:relative;min-height:198px;gap:14px;padding:20px 0}
+.intro h1{font-size:clamp(35px,3.65vw,49px);letter-spacing:-.039em;font-weight:730}
+.intro h1 span{white-space:nowrap;color:var(--red)}
+.intro p{margin:11px 0 0;max-width:680px;color:#565c65;font-size:17px;line-height:1.52;letter-spacing:-.1px}
+.art{width:clamp(215px,23vw,300px);margin-right:2.6%;flex-shrink:0;display:block}
+.workspace{display:grid;grid-template-columns:270px minmax(0,1fr);align-items:start;gap:24px}
+aside{position:sticky;top:15px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.side{padding:10px}
+.progress{padding:10px 10px 19px;border-bottom:1px solid var(--line)}
+.progress-head{font-size:15px;font-weight:650;letter-spacing:-.15px}
+#counter{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:500}
+progress{display:block;width:100%;height:7px;appearance:none;-webkit-appearance:none;border:0;background:#eff0f3;border-radius:9px;overflow:hidden;accent-color:var(--red);margin-top:12px}
+progress::-webkit-progress-bar{background:#eff0f3}
+progress::-webkit-progress-value{background:var(--red);border-radius:9px;}
+progress::-moz-progress-bar{background:var(--red);border-radius:9px}
+nav{display:grid;gap:3px;padding-top:10px}
+.section-link{display:flex;align-items:center;gap:11px;padding:0 11px;min-height:47px;font-size:14px;font-weight:500;letter-spacing:-.12px;color:#454950;border-radius:10px}
+.section-link .icon{color:#676e78}
+.section-link small{margin-left:auto;font-size:13px;font-weight:450;color:#767b84;font-variant-numeric:tabular-nums}
+.section-link.done small{color:var(--green)}
+.section-link:hover{background:#f6f7f9}
+.section-link[aria-current="step"]{color:var(--red);font-weight:620;background:var(--red-bg)}
+.section-link[aria-current="step"] .icon,.section-link[aria-current="step"] small{color:inherit}
+.local,.mobile-local{display:flex;align-items:flex-start;gap:9px;font-size:13px;line-height:1.5;color:var(--muted);margin:18px 10px}
+.local .icon,.mobile-local .icon{margin-top:1px;width:16px;height:16px}
+.sheet{scroll-margin:16px;min-width:0}
+#audit{padding:0 31px}
+.section-top{min-height:75px;border-bottom:1px solid var(--line)}
+.section-top>span{font-size:14px;color:var(--muted);white-space:nowrap}
+article{display:flex;align-items:flex-start;gap:15px;padding:20px 0 21px;border-bottom:1px solid var(--line);scroll-margin-top:16px}
+.num{color:#828791;font-size:14px;line-height:24px;font-variant-numeric:tabular-nums;font-weight:500}
+.qcontent{position:relative;flex:1;min-width:0}
+.qcontent h3{line-height:1.41;padding-right:36px;font-weight:550;font-size:17px}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+.tip summary{position:absolute;right:0;top:-4px;display:grid;place-items:center;min-height:34px;min-width:34px;color:#848a93}
+.tip summary span{display:none}
+.tip summary .icon{width:18px;height:18px}
+.tip[open] summary,.tip summary:hover{color:var(--red)}
+.verify,.fix{margin:8px 0;font-size:14px;color:var(--muted);max-width:72ch}
+.tip[open] .verify{background:#f7f8fa;border-radius:9px;padding:9px 13px;color:#515963}
+.options{display:flex;gap:8px;margin-top:12px}
+.opt{position:relative;display:flex}
+.opt input{margin:0;position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.opt span{background:white;border:1px solid #dcdfe4;border-radius:9px;min-height:38px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;line-height:1.15;font-weight:500;letter-spacing:-.08px;padding:6px clamp(12px,1.35vw,22px);color:#4c5059;white-space:nowrap}
+.opt .icon{width:15px;height:15px;color:#707680;stroke-width:2.1}
+.opt.yes{--tone:var(--green);--fill:#e9f7f0;--ring:#64a98e}
+.opt.part{--tone:#8b4e00;--fill:#fff6e3;--ring:#d3a553}
+.opt.no{--tone:var(--deep);--fill:#fff0ed;--ring:#e38b80}
+.opt.unknown{--tone:#365384;--fill:#edf3fd;--ring:#7c9bcb}
+.opt.na{--tone:#383e48;--fill:#edf0f3;--ring:#8b95a1}
+.opt input:checked+span{color:var(--tone);background:var(--fill);border-color:var(--ring);box-shadow:inset 0 0 0 .45px var(--ring)}
+.opt input:checked+span .icon{color:inherit}
+@media(hover:hover){.opt:hover span{border-color:var(--ring);color:var(--tone);background:var(--fill)}}
+.switcher{padding:20px 0;min-height:87px}
+#section-count{font-size:14px;color:var(--muted)}
+.switcher .btn{min-width:124px;min-height:44px}
+footer{justify-content:flex-start;gap:24px;color:var(--muted);font-size:13px;padding:22px 2px 34px}
+footer .icon{width:15px;height:15px}
+footer .plain{margin-left:auto;font-size:13px}
+footer a{text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+#report{padding:27px 30px}
+.eyebrow{font-size:13px;color:var(--red);font-weight:600;margin-bottom:4px}
+.files{gap:8px;justify-content:flex-start}
+.report-head{flex-wrap:wrap}
+#summary{padding:18px 0 0}
+.resume-note,.detail,.sub{font-size:14px;color:var(--muted)}
+.summary-main{padding:19px;background:#f6f7f9;border-radius:12px}
+.summary-main strong{font-size:21px;letter-spacing:-.5px}
+.summary-main .detail{margin-top:6px}
+.stats{display:grid;gap:8px;grid-template-columns:repeat(5,1fr);margin:16px 0 7px}
+.stats p{border-left:2px solid #d5d9de;padding-left:10px;font-size:13px;color:var(--muted)}
+.stats b{display:block;font-size:21px;color:#303338;line-height:1.3}
+.stats p:nth-child(1){border-color:#348263}
+.stats p:nth-child(2){border-color:#dba03d}
+.stats p:nth-child(3){border-color:#ca4031}
+.return{margin:20px 0 5px;display:flex;gap:8px;flex-wrap:wrap}
+#plan{scroll-margin:20px}
+#see-plan{background:#282c32;border-color:#282c32;color:#fff}
+#see-plan:hover{background:#3a424c}
+.metric .meter{flex:1;padding-inline:16px}
+.metric>span:first-child{width:30%}
+.metric b{min-width:127px}
+.metric progress{margin:0;accent-color:#798997}
+.metric progress::-webkit-progress-value{background:#798997}
+.metric progress::-moz-progress-bar{background:#798997}
+@media(max-width:650px){.metric .meter{display:none}.metric>span:first-child{width:auto}.metric b{min-width:auto}.return .btn{font-size:13px;padding:8px 11px}}
+#report h3{margin:25px 0 9px;font-size:19px}
+#breakdown{padding-top:2px}
+.metric{width:100%;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;gap:10px}
+.metric:hover span{color:var(--red)}
+.metric b{font-size:13px;font-weight:500;color:var(--muted);text-align:right}
+
+#plan ol,#plan ul{padding:0;list-style:none}
+#plan li{padding:15px 0 14px;border-bottom:1px solid var(--line);break-inside:avoid}
+#plan li p{margin-top:6px;font-size:15px}
+#plan li .detail,#plan li .sub{font-size:14px}
+.jump{font-weight:600;line-height:1.45;font-size:16px;text-decoration:underline;text-decoration-color:#cdd0d5;text-underline-offset:4px}
+.jump:hover{color:var(--red)}
+#plan h3.urgent{color:var(--deep)}
+#plan h3.ok{color:var(--green)}
+.contact{padding:20px 0 0;gap:16px;margin-top:8px}
+#report .contact h3{font-size:16px;margin:0 0 4px}
+.contact p{font-size:14px;color:var(--muted)}
+dialog{width:min(92%,540px);max-height:86vh;border:0;color:var(--ink);border-radius:18px;padding:26px 30px;box-shadow:0 10px 80px #20242b24}
+dialog::backdrop{background:#1b222d66}
+dialog h3{margin:18px 0 0}
+dialog p{margin:10px 0 18px;font-size:15px;color:#4f5662}
+button.close.plain{min-width:36px}
+#confirm .files{justify-content:flex-end}
+#mobile-help,.mobile-local,.picker,.response,.js .fix{display:none}
+html:not(.js) :is(.toolbar-right,.switcher,.options,aside,#reset,#mobile-help,.mobile-local){display:none}
+html:not(.js) .workspace{display:block}
+html:not(.js) .fix:before{content:"Что сделать. ";font-weight:bold}
+html:not(.js) .tip summary{position:static;display:inline-flex;gap:6px}
+html:not(.js) .tip summary span{display:inline}
+@media(max-height:600px){aside{position:static}}
+@media(max-width:1130px){
+ .workspace{grid-template-columns:240px minmax(0,1fr);gap:18px}
+ .art{margin-right:0}
+ .section-link{font-size:13.5px;gap:8px;padding:0 8px}
+ #audit,#report{padding-inline:23px}
+ .opt span{padding-inline:12px;font-size:13px;gap:5px}
+ .options{gap:6px}
+ .intro{min-height:174px}
+ .intro p{font-size:16px;max-width:600px}
+ .num{font-size:13px}
+ article{gap:11px}
+}
+@media(max-width:1000px){
+ .opt span{padding-inline:10px}.opt .icon{display:none}
+ .qcontent h3{font-size:16px}
+}
+@media(max-width:880px){
+ .wrap{width:min(92%,760px)}
+ .workspace{display:block}
+ aside{position:static;margin-bottom:14px}
+ .side{display:flex;align-items:center;gap:28px;padding:15px 20px}
+ .progress{flex:1;padding:0;border-bottom:0}
+ .progress-head{font-size:14px}
+ progress{margin-top:8px;height:6px}
+ .picker{display:block;position:relative;min-width:46%}
+ .picker select{background:#fff;border:1px solid #d7dbe0;font-size:15px;font-weight:550;appearance:none;padding:0 34px 0 13px;width:100%;height:42px;border-radius:9px}
+ .picker .icon{position:absolute;right:11px;top:calc(50% - 9px);pointer-events:none}
+ .art{width:170px}
+ .intro h1{font-size:32px}
+ .intro p{font-size:15px}
+ .intro{min-height:155px}
+ nav,.local{display:none}
+ .mobile-local{display:flex;margin-inline:2px}
+ .opt span{padding-inline:16px}
+ .opt .icon{display:block}
+ footer{padding-top:0}
+}
+@media(max-width:690px){
+ .toolbar{min-height:62px}
+ .brand{font-size:20px;gap:5px}
+ .brand svg{width:29px;height:26px}
+ #help,.art{display:none}
+ #results{min-height:36px;font-size:13px;padding:8px 12px}
+ #mobile-help{display:inline-flex;font-size:13px;gap:6px;min-height:34px;margin-top:5px}
+ #mobile-help .icon{width:16px;height:16px}
+ .intro{padding:22px 0 10px;min-height:0}
+ .intro p{margin-top:9px;font-size:14px;line-height:1.47;max-width:48ch}
+ .intro h1{font-size:clamp(27px,6.6vw,33px);line-height:1.15}
+ .intro h1 span{display:block}
+ .intro{display:block}.intro h1{max-width:70%}.art{display:block;position:absolute;right:-5px;top:24px;width:28%}
+ .tip summary{min-width:30px}
+ .intro p{max-width:52ch}
+ .side{display:block;padding:13px 15px}
+ .picker{margin-top:13px}
+ .picker select{font-size:16px;height:40px}
+ .card{border-radius:14px}
+ #audit,#report{padding-inline:16px}
+ #report{padding-block:19px}
+ .section-top{min-height:60px;gap:4px}
+ h2{font-size:21px}
+ .section-top>span{font-size:12px}
+ article{position:relative;display:block;padding:16px 0}
+ .num{position:absolute;left:0;top:15px;font-size:12px;line-height:23px}
+ .qcontent h3{padding:0 33px 0 23px;font-size:15.5px;line-height:1.38;font-weight:560}
+ .tip summary{top:-6px;right:0}
+ .options{display:grid;grid-template-columns:.73fr 1.46fr .8fr 1fr 1.45fr;gap:4px;margin-top:12px}
+ .opt span{flex:1;padding:5px 2px;white-space:normal;text-align:center;min-height:44px;font-size:13px;border-radius:8px;letter-spacing:-.2px}
+ .opt .icon{display:none}
+ .switcher{gap:8px;padding-block:14px;min-height:70px}
+ #section-count{font-size:12px;text-align:center}
+ .switcher .btn{min-width:96px;font-size:14px;padding-inline:12px}
+ footer{justify-content:space-between;flex-wrap:wrap;gap:7px 12px}
+ footer .plain{margin:0}
+ .contact{display:block}.contact .btn{margin-top:12px}
+ .metric{font-size:14px}
+ .stats{grid-template-columns:repeat(3,1fr);gap:14px 5px}
+ .files .btn{padding-inline:11px;font-size:13px}
+ .summary-main{padding:14px}.summary-main strong{font-size:19px}
+ dialog{padding:16px 20px}
+}
+@media(max-width:374px){
+ .wrap{width:94%}
+ #audit,#report{padding-inline:11px}
+ .options{gap:3px}
+ .opt span{font-size:12px;letter-spacing:-.22px}
+ .section-top h2{font-size:18px}
+ .intro h1{font-size:25px;max-width:77%}.art{top:26px;width:24%}
+ #section-count{font-size:11px}
+ .switcher{gap:3px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#plan .method{margin-top:19px}
+@page{size:A4;margin:16mm}
+@media print{
+ :root{background:white;color:black;font-size:10pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .wrap{width:100%;margin:0}
+ .toolbar{min-height:0;padding:0 0 3mm}
+ .toolbar-right,.intro,aside,footer,.files,.mobile-local,dialog,.tip,.num+.qcontent>.options,.return,.contact,.switcher,.section-top>span{display:none!important}
+ .workspace{display:block}
+ .sheet{border:0;box-shadow:none;padding:0!important}
+ .js #report[hidden],.js #audit[hidden],.js .block[hidden]{display:block!important}
+ .js .workspace{display:block}
+ .js #report{display:block!important}
+ .report-head{padding-top:5mm}
+ .summary-main{background:#f5f5f5}
+ #plan li{padding:3mm 0}
+ #plan h3,#breakdown h3,.section-top{break-after:avoid}
+ #report .metric{padding:1.75mm 0;font-size:10pt}
+ .metric b{font-size:10pt}
+ #plan li p,#plan li .detail,#plan li .sub,.detail{font-size:10pt}
+ .jump{font-size:11pt;text-decoration:none}
+ .block{break-inside:avoid}
+ .js .block:nth-child(4n+1){break-before:page}
+ .js #audit{break-before:page}
+ .section-top{min-height:0;padding:3mm 0 1.5mm}
+ .section-top h2{font-size:14pt}
+ article{padding:1.55mm 0;gap:3mm;break-inside:avoid}
+ .qcontent{display:grid;grid-template-columns:1fr 27mm;gap:2mm;align-items:start}
+ .qcontent h3{font-size:10pt;padding:0}
+ .num{font-size:9pt;line-height:1.45}
+ .js .response{display:block;text-align:right;font-size:9pt}
+ .fix{font-size:9pt}
+ html:not(.js) .qcontent{display:block}
+ html:not(.js) .block{break-inside:auto}
+ html:not(.js) .intro{display:block!important}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap toolbar">
+ <div class="brand"><svg width="35" height="32" fill="none" viewBox="0 0 36 32" aria-hidden="true"><path fill="#c13221" d="M1 29 13 3h8L9 29H1Zm12 0L24 5l11 24h-8l-3.1-7.5L20.5 29Z"/></svg><span>AutoBIT<b>24</b></span></div>
+ <div class="toolbar-right"><button class="plain" id="help"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5h-1M12 7.7h.04"/></svg>Как пройти аудит</button><button class="btn" id="results"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8m-8 4h6"/></svg>Мой отчёт</button></div>
+</div></header>
+<main class="wrap">
+ <div class="intro">
+  <div><h1>Аудит Битрикс24 <span>за 15 минут</span></h1>
+   <p>Ответьте на 40 вопросов о работе отдела продаж. Получите план улучшений с приоритетами и рекомендациями для вашей команды.</p>
+   <button id="mobile-help" class="plain"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5h-1M12 7.7h.04"/></svg>Как пройти аудит</button></div>
+  <svg class="art" aria-hidden="true" viewBox="0 0 318 168" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#c8cbd0"/></pattern>
+ </defs>
+ <path fill="url(#dots)" d="M12 32h285v108H12z"/>
+ <path d="M18 127C86 158 109 9 187 26s62 91 115 56" stroke="#adb2bb" stroke-dasharray="4 5"/>
+ <g transform="translate(82 25) rotate(-12 58 61)">
+  <rect x="7" y="6" width="111" height="122" rx="10" fill="#dedfe2"/>
+  <rect width="111" height="122" rx="10" fill="white" stroke="#303239" stroke-width="2.4"/>
+  <rect x="31" y="-6" width="48" height="15" rx="5" fill="#303239"/>
+  <path d="M21 27h50" stroke="#303239" stroke-width="5"/>
+  <path d="M21 38h36m-7 18h42M50 79h42M50 102h35" stroke="#c2c6cb" stroke-width="4"/>
+  <path d="m20 55 5 5 10-11m-15 29 5 5 10-11m-15 29 5 5 10-11" stroke="#c13221" stroke-width="4"/>
+ </g>
+ <g transform="rotate(42 201 86)">
+  <path d="M244 86h18" stroke="#282b32" stroke-width="10"/>
+  <rect x="255" y="77" width="56" height="18" rx="8" fill="#2a2c31"/>
+  <path d="M263 82h35" stroke="#73757a" stroke-width="2"/>
+  <circle cx="201" cy="86" r="46" fill="#b02d20"/>
+  <circle cx="199" cy="84" r="45" fill="#db4230"/>
+  <circle cx="199" cy="84" r="36" stroke="#882519" stroke-width="2" fill="#fff9f6"/>
+  <path d="M174 67q11-15 29-13" stroke="white" stroke-width="5"/>
+ </g>
+ <path d="M178 102V89m14 13V80m14 22V86m14 16V67" stroke="#d33d2b" stroke-width="7"/>
+ <path d="m175 77 17-11 13 6 16-16m-10 0h10v10" stroke="#303239" stroke-width="2.8"/>
+ <path d="M48 53V39m-7 7h14m207-6V26m-7 7h14M60 129v8m-4-4h8" stroke="#c13221" stroke-width="2.5"/>
+</svg>
+
+ </div>
+ <noscript><p>Откройте подсказки у вопросов, чтобы выполнить проверку самостоятельно. Для расчёта баллов и скачивания отчёта включите JavaScript.</p></noscript>
+ <div class="workspace">
+  <aside>
+   <div class="side card">
+    <div class="progress"><div class="progress-head">Ваш прогресс <span id="counter" aria-live="polite">0 из 40</span></div>
+     <progress max="40" value="0" aria-label="Ответы на вопросы"></progress>
+    </div>
+    <nav aria-label="Разделы аудита"><button class="section-link" aria-controls="section-0"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1m0-16a4 4 0 0 1 0 8m2 3a5 5 0 0 1 4 5"/></svg><span>Клиентская база</span><small>0/5</small></button><button class="section-link" aria-controls="section-1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></svg><span>Воронки продаж</span><small>0/5</small></button><button class="section-link" aria-controls="section-2"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><rect x="9" y="3" width="6" height="4" rx="1.5" fill="white"/><path d="m8 14 2.5 2.5L16 11"/></svg><span>Работа менеджеров</span><small>0/5</small></button><button class="section-link" aria-controls="section-3"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg><span>Автоматизация</span><small>0/5</small></button><button class="section-link" aria-controls="section-4"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 0-2a2 2 0 0 1 2-2h3l2 5-2.5 2.3a16 16 0 0 0 6.2 6.2L16 14l5 2v3a2 2 0 0 1-2 2C11 21 3 13 3 7Z"/></svg><span>Телефония</span><small>0/5</small></button><button class="section-link" aria-controls="section-5"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9a5 5 0 0 0-7 0l-3 3a5.5 5.5 0 0 0 8 8l2-2m-4-3a5 5 0 0 0 7 0l3-3a5.5 5.5 0 0 0-8-8l-2 2"/></svg><span>Интеграции</span><small>0/5</small></button><button class="section-link" aria-controls="section-6"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h17M6 16v-5m6 5V4m6 12V8"/></svg><span>Аналитика</span><small>0/5</small></button><button class="section-link" aria-controls="section-7"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 2 6 3 9 3v6q0 7-9 11-9-4-9-11V5c3 0 6-1 9-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Права доступа</span><small>0/5</small></button></nav>
+    <label class="picker"><span class="sr">Выбрать раздел</span><select id="picker"><option value="0">1. Клиентская база</option><option value="1">2. Воронки продаж</option><option value="2">3. Работа менеджеров</option><option value="3">4. Автоматизация</option><option value="4">5. Телефония</option><option value="5">6. Интеграции</option><option value="6">7. Аналитика</option><option value="7">8. Права доступа</option><option value="report" disabled>Мой отчёт</option></select><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></label>
+   </div>
+   <div class="local"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><p>Ответы остаются в этой вкладке. Сохраните отчёт до перезагрузки страницы.</p></div>
+  </aside>
+  <div class="card sheet" id="audit">
+    <section class="block" id="section-0" aria-labelledby="h-0"><div class="section-top">
+ <h2 tabindex="-1" id="h-0">Клиентская база</h2><span>Раздел 1 из 8</span></div>
+ <article id="q01" data-id="01" data-priority="1" data-owner="Руководитель продаж">
+ <span class="num" aria-hidden="true">01</span>
+ <div class="qcontent">
+ <h3 id="title01"><span class="sr">Вопрос 01. </span><span class="wording">Каждое новое обращение попадает в CRM?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 01" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Возьмите три последних обращения из разных каналов. Найдите каждое в CRM по времени и источнику.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title01"><label class="opt yes"><input type="radio" name="q01" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q01" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q01" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q01" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q01" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Сверьте журнал входящих с CRM. Для пропущенного канала назначьте человека, который заметит сбой и восстановит заявку.</p><p class="response"></p>
+ </div></article><article id="q02" data-id="02" data-priority="2" data-owner="Администратор CRM">
+ <span class="num" aria-hidden="true">02</span>
+ <div class="qcontent">
+ <h3 id="title02"><span class="sr">Вопрос 02. </span><span class="wording">При повторном обращении видна история клиента?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 02" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Откройте карточку постоянного клиента. Видны ли прошлые сделки и последнее общение?</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title02"><label class="opt yes"><input type="radio" name="q02" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q02" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q02" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q02" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q02" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Проверьте правила поиска по телефону и почте. Разберите совпадения вручную, сохранив связи со сделками.</p><p class="response"></p>
+ </div></article><article id="q03" data-id="03" data-priority="1" data-owner="Руководитель продаж">
+ <span class="num" aria-hidden="true">03</span>
+ <div class="qcontent">
+ <h3 id="title03"><span class="sr">Вопрос 03. </span><span class="wording">У каждой активной сделки есть рабочий способ связи?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 03" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">В трёх новых сделках найдите телефон, почту или диалог, по которому менеджер может ответить.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title03"><label class="opt yes"><input type="radio" name="q03" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q03" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q03" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q03" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q03" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Определите, какой контакт нужен в каждом канале. Добавьте проверку его наличия до передачи сделки менеджеру.</p><p class="response"></p>
+ </div></article><article id="q04" data-id="04" data-priority="2" data-owner="Руководитель продаж">
+ <span class="num" aria-hidden="true">04</span>
+ <div class="qcontent">
+ <h3 id="title04"><span class="sr">Вопрос 04. </span><span class="wording">Понятно, с кем обсуждать решение и кому отправлять документы?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 04" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">В сделке с несколькими участниками найдите контакт для согласования и получателя документов.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title04"><label class="opt yes"><input type="radio" name="q04" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q04" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q04" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q04" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q04" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Обозначьте роли участников в карточке. Покажите команде, как выбирать получателя перед отправкой документа.</p><p class="response"></p>
+ </div></article><article id="q05" data-id="05" data-priority="2" data-owner="Администратор CRM">
+ <span class="num" aria-hidden="true">05</span>
+ <div class="qcontent">
+ <h3 id="title05"><span class="sr">Вопрос 05. </span><span class="wording">Новую покупку можно отличить от дубля сделки?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 05" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Сравните две сделки одного клиента. У каждой есть отдельный заказ или самостоятельный запрос?</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title05"><label class="opt yes"><input type="radio" name="q05" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q05" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q05" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q05" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q05" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Опишите, когда создавать новую сделку, а когда продолжать открытую. Проверьте два сценария на учебных примерах.</p><p class="response"></p>
+ </div></article></section><section class="block" id="section-1" aria-labelledby="h-1"><div class="section-top">
+ <h2 tabindex="-1" id="h-1">Воронки продаж</h2><span>Раздел 2 из 8</span></div>
+ <article id="q06" data-id="06" data-priority="2" data-owner="Руководитель продаж">
+ <span class="num" aria-hidden="true">06</span>
+ <div class="qcontent">
+ <h3 id="title06"><span class="sr">Вопрос 06. </span><span class="wording">Для каждой стадии понятно, что уже сделал клиент или менеджер?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 06" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Попросите двух менеджеров назвать условие перехода на следующую стадию. Сравните их ответы.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title06"><label class="opt yes"><input type="radio" name="q06" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q06" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q06" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q06" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q06" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Запишите для каждой стадии одно наблюдаемое условие перехода и пример, когда переводить сделку ещё рано.</p><p class="response"></p>
+ </div></article><article id="q07" data-id="07" data-priority="1" data-owner="Администратор CRM">
+ <span class="num" aria-hidden="true">07</span>
+ <div class="qcontent">
+ <h3 id="title07"><span class="sr">Вопрос 07. </span><span class="wording">Сделки попадают в нужную воронку с первого раза?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 07" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Сравните три недавних запроса с правилами распределения по продуктам или отделам.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title07"><label class="opt yes"><input type="radio" name="q07" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q07" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q07" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q07" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q07" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Проверьте правило выбора воронки для каждого источника. Назначьте получателя для заявок без определённого направления.</p><p class="response"></p>
+ </div></article><article id="q08" data-id="08" data-priority="2" data-owner="Руководитель продаж">
+ <span class="num" aria-hidden="true">08</span>
+ <div class="qcontent">
+ <h3 id="title08"><span class="sr">Вопрос 08. </span><span class="wording">Видно, какие сделки слишком долго стоят на одной стадии?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 08" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Выберите стадию и назовите допустимый срок. Найдите сделки, которые его превысили.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title08"><label class="opt yes"><input type="radio" name="q08" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q08" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q08" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q08" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q08" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Согласуйте срок для каждой важной стадии. Добавьте в разбор продаж список сделок, которые задержались.</p><p class="response"></p>
+ </div></article><article id="q09" data-id="09" data-priority="2" data-owner="Руководитель продаж">
+ <span class="num" aria-hidden="true">09</span>
+ <div class="qcontent">
+ <h3 id="title09"><span class="sr">Вопрос 09. </span><span class="wording">Успешные сделки закрывают по единому правилу?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 09" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Сопоставьте две продажи с подтверждающим событием, например подписанным договором или оплатой.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title09"><label class="opt yes"><input type="radio" name="q09" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q09" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q09" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q09" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q09" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Выберите событие, которое означает продажу в этой воронке. Объясните команде, где искать его подтверждение.</p><p class="response"></p>
+ </div></article><article id="q10" data-id="10" data-priority="2" data-owner="Руководитель продаж">
+ <span class="num" aria-hidden="true">10</span>
+ <div class="qcontent">
+ <h3 id="title10"><span class="sr">Вопрос 10. </span><span class="wording">По закрытой без продажи сделке понятна причина отказа?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 10" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Откройте три отказа. Можно ли отличить неподходящий бюджет от выбора конкурента или потери связи?</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title10"><label class="opt yes"><input type="radio" name="q10" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q10" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q10" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q10" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q10" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Согласуйте короткий список причин отказа. Для варианта «Другое» просите пояснение и разбирайте частые случаи.</p><p class="response"></p>
+ </div></article></section><section class="block" id="section-2" aria-labelledby="h-2"><div class="section-top">
+ <h2 tabindex="-1" id="h-2">Работа менеджеров</h2><span>Раздел 3 из 8</span></div>
+ <article id="q11" data-id="11" data-priority="1" data-owner="Руководитель продаж">
+ <span class="num" aria-hidden="true">11</span>
+ <div class="qcontent">
+ <h3 id="title11"><span class="sr">Вопрос 11. </span><span class="wording">У каждой заявки есть ответственный и срок первого ответа?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 11" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">В трёх последних заявках определите исполнителя и крайнее время ответа с учётом рабочего графика.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title11"><label class="opt yes"><input type="radio" name="q11" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q11" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q11" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q11" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q11" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Настройте распределение обращений и резервного получателя. Проверьте заявку в конце смены.</p><p class="response"></p>
+ </div></article><article id="q12" data-id="12" data-priority="1" data-owner="Руководитель продаж">
+ <span class="num" aria-hidden="true">12</span>
+ <div class="qcontent">
+ <h3 id="title12"><span class="sr">Вопрос 12. </span><span class="wording">У каждой открытой сделки запланирован следующий шаг?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 12" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Выберите пять активных сделок и найдите ближайшее дело с датой и исполнителем в каждой.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title12"><label class="opt yes"><input type="radio" name="q12" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q12" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q12" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q12" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q12" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Утвердите правило завершать контакт назначением следующего действия. Ежедневно просматривайте сделки без дел.</p><p class="response"></p>
+ </div></article><article id="q13" data-id="13" data-priority="2" data-owner="Руководитель продаж">
+ <span class="num" aria-hidden="true">13</span>
+ <div class="qcontent">
+ <h3 id="title13"><span class="sr">Вопрос 13. </span><span class="wording">Коллега поймёт последнюю договорённость из карточки сделки?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 13" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Попросите коллегу по записи в сделке назвать, что обещано клиенту и к какому сроку.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title13"><label class="opt yes"><input type="radio" name="q13" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q13" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q13" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q13" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q13" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Введите короткий формат записи по итогам разговора. Укажите решение, исполнителя и срок следующего контакта.</p><p class="response"></p>
+ </div></article><article id="q14" data-id="14" data-priority="2" data-owner="Руководитель продаж">
+ <span class="num" aria-hidden="true">14</span>
+ <div class="qcontent">
+ <h3 id="title14"><span class="sr">Вопрос 14. </span><span class="wording">Руководитель видит просроченные дела и разбирает их?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 14" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Найдите последнее просроченное дело. Кто заметил задержку и что произошло дальше?</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title14"><label class="opt yes"><input type="radio" name="q14" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q14" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q14" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q14" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q14" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Составьте список просроченных дел по сотрудникам. Назначьте время разбора и правило передачи срочных вопросов.</p><p class="response"></p>
+ </div></article><article id="q15" data-id="15" data-priority="1" data-owner="Руководитель отдела">
+ <span class="num" aria-hidden="true">15</span>
+ <div class="qcontent">
+ <h3 id="title15"><span class="sr">Вопрос 15. </span><span class="wording">На время отсутствия сотрудника его клиентов подхватывает коллега?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 15" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Разберите последний отпуск. У кого оказались открытые сделки, дела и новые сообщения?</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title15"><label class="opt yes"><input type="radio" name="q15" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q15" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q15" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q15" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q15" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Составьте порядок замещения. На учебной сделке проверьте доступ заместителя и получение им новых обращений.</p><p class="response"></p>
+ </div></article></section><section class="block" id="section-3" aria-labelledby="h-3"><div class="section-top">
+ <h2 tabindex="-1" id="h-3">Автоматизация</h2><span>Раздел 4 из 8</span></div>
+ <article id="q16" data-id="16" data-priority="2" data-owner="Администратор CRM">
+ <span class="num" aria-hidden="true">16</span>
+ <div class="qcontent">
+ <h3 id="title16"><span class="sr">Вопрос 16. </span><span class="wording">Роботы запускаются только при нужных условиях?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 16" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Для одного робота найдите пример с подходящими условиями и пример, когда он должен был пропустить запуск.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title16"><label class="opt yes"><input type="radio" name="q16" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q16" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q16" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q16" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q16" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Уточните условие запуска, воронку и стадию. Проверьте оба варианта на учебных сделках с отключёнными отправками клиентам.</p><p class="response"></p>
+ </div></article><article id="q17" data-id="17" data-priority="1" data-owner="Администратор CRM">
+ <span class="num" aria-hidden="true">17</span>
+ <div class="qcontent">
+ <h3 id="title17"><span class="sr">Вопрос 17. </span><span class="wording">Возврат на стадию обходится без лишних задач и сообщений?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 17" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">В истории сделки с повторным переходом сравните число задач и сообщений с ожидаемым.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title17"><label class="opt yes"><input type="radio" name="q17" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q17" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q17" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q17" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q17" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Перед повторным действием проверяйте его прошлый результат. На учебной сделке дважды пройдите одну стадию.</p><p class="response"></p>
+ </div></article><article id="q18" data-id="18" data-priority="2" data-owner="Администратор CRM">
+ <span class="num" aria-hidden="true">18</span>
+ <div class="qcontent">
+ <h3 id="title18"><span class="sr">Вопрос 18. </span><span class="wording">Отложенные действия учитывают график работы команды?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 18" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Сверьте время запуска дела у сделки, которая перешла на стадию вечером перед выходным.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title18"><label class="opt yes"><input type="radio" name="q18" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q18" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q18" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q18" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q18" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Согласуйте часовой пояс, выходные и рабочие часы. Проверьте срок на примере пятничной заявки.</p><p class="response"></p>
+ </div></article><article id="q19" data-id="19" data-priority="1" data-owner="Администратор CRM">
+ <span class="num" aria-hidden="true">19</span>
+ <div class="qcontent">
+ <h3 id="title19"><span class="sr">Вопрос 19. </span><span class="wording">О сбое автоматизации узнаёт конкретный сотрудник?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 19" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Найдите последнее прерванное действие. Кто увидел ошибку и проверил, дошла ли задача до исполнителя?</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title19"><label class="opt yes"><input type="radio" name="q19" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q19" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q19" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q19" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q19" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Назначьте получателя уведомлений об ошибках и опишите порядок восстановления после проверки результата.</p><p class="response"></p>
+ </div></article><article id="q20" data-id="20" data-priority="2" data-owner="Администратор CRM">
+ <span class="num" aria-hidden="true">20</span>
+ <div class="qcontent">
+ <h3 id="title20"><span class="sr">Вопрос 20. </span><span class="wording">После правки робота проверяют результат на учебной сделке?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 20" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Найдите последнюю правку, ожидаемый результат и подтверждение, что соседние сценарии не изменились.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title20"><label class="opt yes"><input type="radio" name="q20" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q20" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q20" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q20" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q20" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Сохраняйте описание прежнего правила и два теста на запуск и пропуск. Назначьте ответственного за возврат настроек.</p><p class="response"></p>
+ </div></article></section><section class="block" id="section-4" aria-labelledby="h-4"><div class="section-top">
+ <h2 tabindex="-1" id="h-4">Телефония</h2><span>Раздел 5 из 8</span></div>
+ <article id="q21" data-id="21" data-priority="1" data-owner="Специалист по интеграциям">
+ <span class="num" aria-hidden="true">21</span>
+ <div class="qcontent">
+ <h3 id="title21"><span class="sr">Вопрос 21. </span><span class="wording">Входящий звонок попадает в карточку нужного клиента?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 21" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Сравните время принятого звонка в журнале телефонии с событием в карточке клиента и нужной сделке.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title21"><label class="opt yes"><input type="radio" name="q21" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q21" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q21" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q21" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q21" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Проверьте поиск по номеру и выбор сделки при нескольких открытых продажах. Отдельно разберите общий номер компании.</p><p class="response"></p>
+ </div></article><article id="q22" data-id="22" data-priority="1" data-owner="Руководитель продаж">
+ <span class="num" aria-hidden="true">22</span>
+ <div class="qcontent">
+ <h3 id="title22"><span class="sr">Вопрос 22. </span><span class="wording">На каждый пропущенный звонок назначают перезвон?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 22" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Найдите в журнале три пропущенных звонка. Для каждого проверьте исполнителя и срок либо причину исключения.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title22"><label class="opt yes"><input type="radio" name="q22" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q22" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q22" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q22" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q22" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Согласуйте правила обработки пропущенных звонков. Проверьте назначение дела и отсутствие повторов для одного вызова.</p><p class="response"></p>
+ </div></article><article id="q23" data-id="23" data-priority="2" data-owner="Руководитель продаж">
+ <span class="num" aria-hidden="true">23</span>
+ <div class="qcontent">
+ <h3 id="title23"><span class="sr">Вопрос 23. </span><span class="wording">Видно, удалось ли связаться с клиентом после пропущенного звонка?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 23" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Возьмите закрытое дело по перезвону. Сверьте результат со статистикой звонков и записью менеджера.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title23"><label class="opt yes"><input type="radio" name="q23" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q23" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q23" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q23" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q23" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Разделите попытку дозвона и состоявшийся разговор. Установите правило следующей попытки, если клиент не ответил.</p><p class="response"></p>
+ </div></article><article id="q24" data-id="24" data-priority="1" data-owner="Администратор CRM">
+ <span class="num" aria-hidden="true">24</span>
+ <div class="qcontent">
+ <h3 id="title24"><span class="sr">Вопрос 24. </span><span class="wording">Звонок доходит до коллеги, если менеджер занят?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 24" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Найдите звонок, который первый сотрудник не принял. Сверьте дальнейший маршрут с графиком дежурств.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title24"><label class="opt yes"><input type="radio" name="q24" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q24" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q24" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q24" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q24" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Назначьте резервную очередь и время ожидания. Проверьте сценарий, когда все сотрудники заняты.</p><p class="response"></p>
+ </div></article><article id="q25" data-id="25" data-priority="2" data-owner="Руководитель отдела">
+ <span class="num" aria-hidden="true">25</span>
+ <div class="qcontent">
+ <h3 id="title25"><span class="sr">Вопрос 25. </span><span class="wording">Звонки вне рабочего времени разбирают в начале смены?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 25" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Сопоставьте последний вечерний звонок с первым действием команды в следующий рабочий день.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title25"><label class="opt yes"><input type="radio" name="q25" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q25" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q25" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q25" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q25" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Закрепите разбор ночных обращений за сотрудником утренней смены. Проверьте переход через выходные.</p><p class="response"></p>
+ </div></article></section><section class="block" id="section-5" aria-labelledby="h-5"><div class="section-top">
+ <h2 tabindex="-1" id="h-5">Интеграции</h2><span>Раздел 6 из 8</span></div>
+ <article id="q26" data-id="26" data-priority="1" data-owner="Специалист по интеграциям">
+ <span class="num" aria-hidden="true">26</span>
+ <div class="qcontent">
+ <h3 id="title26"><span class="sr">Вопрос 26. </span><span class="wording">Каждая отправка формы создаёт ровно одну ожидаемую запись?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 26" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Найдите три успешные отправки в журнале сайта и сопоставьте их с лидами или сделками в CRM.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title26"><label class="opt yes"><input type="radio" name="q26" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q26" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q26" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q26" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q26" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Сопоставьте отправку и запись по уникальной метке. Проверьте двойное нажатие и повторную доставку на тестовой форме.</p><p class="response"></p>
+ </div></article><article id="q27" data-id="27" data-priority="1" data-owner="Специалист по интеграциям">
+ <span class="num" aria-hidden="true">27</span>
+ <div class="qcontent">
+ <h3 id="title27"><span class="sr">Вопрос 27. </span><span class="wording">Сообщения из подключённых каналов доходят до сотрудника?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 27" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Возьмите по одному диалогу из каждого канала. Сверьте последнее сообщение с тем, что видит оператор.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title27"><label class="opt yes"><input type="radio" name="q27" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q27" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q27" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q27" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q27" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Проверьте связь канала с очередью и назначьте получателя на случай отсутствия операторов. Сверьте учебный диалог с обеих сторон.</p><p class="response"></p>
+ </div></article><article id="q28" data-id="28" data-priority="2" data-owner="Специалист по интеграциям">
+ <span class="num" aria-hidden="true">28</span>
+ <div class="qcontent">
+ <h3 id="title28"><span class="sr">Вопрос 28. </span><span class="wording">Для суммы, статуса и оплаты понятно, какая система главная?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 28" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Выберите заказ, который есть в двух системах. Уточните, кто меняет каждое поле и когда изменения появляются во второй системе.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title28"><label class="opt yes"><input type="radio" name="q28" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q28" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q28" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q28" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q28" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Зафиксируйте для каждого поля источник, направление обмена и допустимую задержку. Сверьте один изменённый заказ.</p><p class="response"></p>
+ </div></article><article id="q29" data-id="29" data-priority="1" data-owner="Специалист по интеграциям">
+ <span class="num" aria-hidden="true">29</span>
+ <div class="qcontent">
+ <h3 id="title29"><span class="sr">Вопрос 29. </span><span class="wording">После сбоя обмена можно проверить, что уже успело сохраниться?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 29" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">По журналу или учебному примеру найдите отправленную запись в принимающей системе до повторной отправки.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title29"><label class="opt yes"><input type="radio" name="q29" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q29" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q29" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q29" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q29" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Свяжите записи по неизменному номеру. Перед повтором сначала сверяйте результат, чтобы не создать второй заказ или платёж.</p><p class="response"></p>
+ </div></article><article id="q30" data-id="30" data-priority="2" data-owner="Специалист по интеграциям">
+ <span class="num" aria-hidden="true">30</span>
+ <div class="qcontent">
+ <h3 id="title30"><span class="sr">Вопрос 30. </span><span class="wording">Кто-то регулярно сверяет данные по обе стороны обмена?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 30" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Посмотрите последнюю сверку за закрытый день. Видны ли отсутствующие записи, расхождения и их исполнители?</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title30"><label class="opt yes"><input type="radio" name="q30" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q30" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q30" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q30" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q30" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Согласуйте период сверки. Отдельно выводите пропуски, расхождения и случаи, когда данные получить не удалось.</p><p class="response"></p>
+ </div></article></section><section class="block" id="section-6" aria-labelledby="h-6"><div class="section-top">
+ <h2 tabindex="-1" id="h-6">Аналитика</h2><span>Раздел 7 из 8</span></div>
+ <article id="q31" data-id="31" data-priority="2" data-owner="Аналитик">
+ <span class="num" aria-hidden="true">31</span>
+ <div class="qcontent">
+ <h3 id="title31"><span class="sr">Вопрос 31. </span><span class="wording">Число продаж в отчёте можно сверить со списком сделок?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 31" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Откройте завершённую неделю. Сверьте итог со списком уникальных сделок при одинаковых фильтрах и правах.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title31"><label class="opt yes"><input type="radio" name="q31" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q31" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q31" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q31" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q31" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Выберите единицу подсчёта и дату события. Проверьте две сделки на границе периода и исключите двойной учёт.</p><p class="response"></p>
+ </div></article><article id="q32" data-id="32" data-priority="2" data-owner="Аналитик">
+ <span class="num" aria-hidden="true">32</span>
+ <div class="qcontent">
+ <h3 id="title32"><span class="sr">Вопрос 32. </span><span class="wording">В отчёте различимы сумма сделок и полученные деньги?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 32" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Найдите заказ с частичной оплатой. Сравните сумму сделки с поступлениями за выбранный период в одной валюте.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title32"><label class="opt yes"><input type="radio" name="q32" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q32" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q32" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q32" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q32" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Разделите в отчёте продажи и поступления. Подпишите даты, валюту и порядок учёта частичных оплат и возвратов.</p><p class="response"></p>
+ </div></article><article id="q33" data-id="33" data-priority="2" data-owner="Аналитик">
+ <span class="num" aria-hidden="true">33</span>
+ <div class="qcontent">
+ <h3 id="title33"><span class="sr">Вопрос 33. </span><span class="wording">Понятно, какие обращения входят в расчёт конверсии?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 33" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Назовите, что делите на что, за какой период берёте заявки и сколько времени у них было на покупку.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title33"><label class="opt yes"><input type="radio" name="q33" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q33" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q33" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q33" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q33" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Соберите группу заявок по дате поступления. Сравнивайте долю продаж за одинаковый срок наблюдения.</p><p class="response"></p>
+ </div></article><article id="q34" data-id="34" data-priority="2" data-owner="Аналитик">
+ <span class="num" aria-hidden="true">34</span>
+ <div class="qcontent">
+ <h3 id="title34"><span class="sr">Вопрос 34. </span><span class="wording">Можно проследить источник обращения до продажи?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 34" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Выберите две продажи из разных каналов и сверьте их источники с первыми обращениями и последующими контактами.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title34"><label class="opt yes"><input type="radio" name="q34" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q34" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q34" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q34" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q34" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Согласуйте, какой источник использовать при повторной покупке. Сохраняйте исходный канал отдельно от последнего обращения.</p><p class="response"></p>
+ </div></article><article id="q35" data-id="35" data-priority="1" data-owner="Аналитик">
+ <span class="num" aria-hidden="true">35</span>
+ <div class="qcontent">
+ <h3 id="title35"><span class="sr">Вопрос 35. </span><span class="wording">Отчёт отличает ноль продаж от пропуска данных?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 35" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Посмотрите дату обновления и статус загрузки за день без продаж. Есть ли подтверждение, что данные поступили полностью?</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title35"><label class="opt yes"><input type="radio" name="q35" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q35" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q35" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q35" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q35" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Показывайте время последней успешной загрузки и предупреждение при пропуске. Сверьте отчёт с контрольным периодом.</p><p class="response"></p>
+ </div></article></section><section class="block" id="section-7" aria-labelledby="h-7"><div class="section-top">
+ <h2 tabindex="-1" id="h-7">Права доступа</h2><span>Раздел 8 из 8</span></div>
+ <article id="q36" data-id="36" data-priority="1" data-owner="Ответственный за доступы">
+ <span class="num" aria-hidden="true">36</span>
+ <div class="qcontent">
+ <h3 id="title36"><span class="sr">Вопрос 36. </span><span class="wording">Менеджер видит только разрешённые сделки и контакты?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 36" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">На учебных карточках с согласованными ролями сравните доступ к своей сделке и к закрытой для этой роли воронке.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title36"><label class="opt yes"><input type="radio" name="q36" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q36" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q36" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q36" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q36" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Запишите разрешённые действия по отделам и воронкам. С администратором сверьте все назначенные роли на учебных данных.</p><p class="response"></p>
+ </div></article><article id="q37" data-id="37" data-priority="2" data-owner="Ответственный за доступы">
+ <span class="num" aria-hidden="true">37</span>
+ <div class="qcontent">
+ <h3 id="title37"><span class="sr">Вопрос 37. </span><span class="wording">Руководитель видит сделки всех нужных сотрудников?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 37" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Сравните состав группы и список доступных руководителю учебных сделок, включая нового сотрудника.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title37"><label class="opt yes"><input type="radio" name="q37" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q37" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q37" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q37" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q37" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Сверьте состав отдела и назначенные роли. Проверьте доступ руководителя к учебным сделкам своей команды и ограничения для других групп.</p><p class="response"></p>
+ </div></article><article id="q38" data-id="38" data-priority="1" data-owner="Ответственный за доступы">
+ <span class="num" aria-hidden="true">38</span>
+ <div class="qcontent">
+ <h3 id="title38"><span class="sr">Вопрос 38. </span><span class="wording">Выгрузка клиентской базы разрешена только согласованным ролям?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 38" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Попросите администратора сравнить права экспорта со списком утверждённых ролей. Выгружать базу не нужно.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title38"><label class="opt yes"><input type="radio" name="q38" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q38" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q38" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q38" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q38" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Согласуйте перечень ролей с правом экспорта. Проверьте пересечение назначений вместе с владельцем данных.</p><p class="response"></p>
+ </div></article><article id="q39" data-id="39" data-priority="1" data-owner="Ответственный за доступы">
+ <span class="num" aria-hidden="true">39</span>
+ <div class="qcontent">
+ <h3 id="title39"><span class="sr">Вопрос 39. </span><span class="wording">После ухода сотрудника закрывают доступ и передают его дела?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 39" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">По последнему акту передачи проверьте дату закрытия доступа, нового ответственного и ближайшие дела.</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title39"><label class="opt yes"><input type="radio" name="q39" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q39" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q39" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q39" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q39" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Добавьте в порядок увольнения проверку доступа и передачу сделок, дел и каналов связи. Назначьте того, кто подтвердит результат.</p><p class="response"></p>
+ </div></article><article id="q40" data-id="40" data-priority="1" data-owner="Ответственный за доступы">
+ <span class="num" aria-hidden="true">40</span>
+ <div class="qcontent">
+ <h3 id="title40"><span class="sr">Вопрос 40. </span><span class="wording">Для каждого подключённого приложения известны владелец и нужные права?</span></h3>
+ <details class="tip"><summary aria-label="Как проверить вопрос 40" title="Как проверить"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2.2Q12 12 12 13.5m0 3h.1"/></svg><span>Как проверить</span></summary>
+ <p class="verify">Возьмите одно приложение. Кто отвечает за него и может объяснить, к каким данным ему нужен доступ?</p></details>
+ <div class="options" role="radiogroup" aria-labelledby="title40"><label class="opt yes"><input type="radio" name="q40" value="yes" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Да</span></label><label class="opt part"><input type="radio" name="q40" value="part" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="8.5"/></svg>Частично</span></label><label class="opt no"><input type="radio" name="q40" value="no" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg>Нет</span></label><label class="opt unknown"><input type="radio" name="q40" value="unknown" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 8a4.5 4.5 0 1 1 7 3.8C12 13 12 13.8 12 15M12 19h.1"/></svg>Не знаю</span></label><label class="opt na"><input type="radio" name="q40" value="na" autocomplete="off"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>Не относится</span></label></div>
+ <p class="fix">Составьте перечень подключений с назначением и ответственным. Сверьте разрешения с задачами и согласуйте пересмотр лишних прав.</p><p class="response"></p>
+ </div></article></section>
+    <div class="switcher"><button class="plain" id="prev"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Назад</button><span id="section-count"></span><button class="btn primary" id="next"><span>Далее</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+  </div>
+  <div id="report" hidden class="card sheet">
+   <div class="report-head"><div><p class="eyebrow" id="stage"></p><h2 tabindex="-1" id="report-title">Результаты аудита</h2></div>
+    <div class="files"><button id="print" class="btn"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="14" width="10" height="7" rx="1"/><path d="M7 17H4q-2 0-2-2v-5q0-2 2-2h16q2 0 2 2v5q0 2-2 2h-3M7 8V3h10v5m0 3h1"/></svg>Печать</button><button id="save" class="btn primary"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Скачать TXT</button></div>
+   </div>
+   <div id="summary"></div>
+   <div class="return"><button class="btn" id="see-plan">К плану действий <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><button class="btn" id="resume"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>К вопросам</span></button></div>
+   <div id="breakdown"></div>
+   <div id="plan" tabindex="-1"></div>
+   <div class="contact"><div><h3>Разобрать результат со специалистом</h3><p>Укажите номера вопросов, которые хотите обсудить. Отчёт остаётся у вас.</p></div>
+    <a class="btn" href="https://autobit24.ru/audit-i-dorabotka-bitrix24/#contact" target="_blank" rel="noopener noreferrer">Обсудить аудит <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </div>
+ </div>
+ <p class="mobile-local"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Сохраните отчёт до обновления страницы. Ответы хранятся только в этой вкладке.</p>
+ <footer><span>AutoBIT24 · Версия 1.0</span><a href="https://autobit24.ru/audit-i-dorabotka-bitrix24/#primer-otcheta" target="_blank" rel="noopener noreferrer">Пример аудита <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button class="plain" id="reset"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 0 5"/></svg>Сбросить ответы</button></footer>
+</main>
+<dialog id="instructions" aria-labelledby="guide-title">
+ <div class="dialog-top"><h2 id="guide-title">Как пройти аудит</h2><button class="plain close" aria-label="Закрыть"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <p>Выберите одну воронку и вспомните сделки за последнюю неделю. Если ответа нет под рукой, отметьте «Не знаю». К проверке можно вернуться вместе с коллегами.</p>
+ <p>Нажмите на знак вопроса рядом с пунктом. Подсказка покажет, где искать подтверждение. Работайте с доступными вам примерами. Менять настройки и отправлять сообщения не потребуется.</p>
+ <h3>Как выбрать ответ</h3>
+ <p>Отметьте «Да», если условие выполняется всегда. Если бывают исключения, выберите «Частично». Если процесс не используется в вашей компании, подойдёт «Не относится».</p>
+ <p id="method">Баллы показывают, какую часть требований вы можете подтвердить. «Да» даёт 2 балла, «Частично» даёт 1, «Нет» и «Не знаю» дают 0. Ответ «Не относится» исключает вопрос из расчёта. Итог появится после всех 40 ответов, если есть хотя бы один ответ «Да», «Частично» или «Нет».</p>
+ <h3>Как читать отчёт</h3>
+ <p id="ranking">В начале плана идут риски потери обращений, данных и контроля доступа. Внутри каждой группы сначала идут ответы «Нет», затем «Частично», при равенстве — по номеру вопроса. Ответы «Не знаю» вынесены в отдельный список для уточнения.</p>
+ <p>15 минут — ориентир для первого прохода. Детальная проверка займёт больше времени. Самооценка отражает только ваши ответы.</p>
+ <p>Скачайте TXT или сохраните PDF через печать. Для печати отключите колонтитулы браузера, чтобы убрать путь к файлу.</p>
+ <button class="btn primary close">Понятно</button>
+</dialog>
+<dialog id="confirm" aria-labelledby="clear-title">
+ <h2 id="clear-title">Сбросить все ответы?</h2>
+ <p>Отметки и план в этой вкладке будут удалены. Скачанный файл останется у вас.</p>
+ <div class="files"><button class="btn close" autofocus>Отмена</button><button class="btn primary" id="clear">Сбросить ответы</button></div>
+</dialog>
+<script>(() => {
+ 'use strict';
+ const one=(selector,root=document)=>root.querySelector(selector);
+ const all=(selector,root=document)=>Array.from(root.querySelectorAll(selector));
+ const id=name=>document.getElementById(name);
+ const text=(container,tag,value,cls='')=>{
+   const node=document.createElement(tag);
+   node.textContent=value;
+   if(cls)node.className=cls;
+   container.append(node);
+   return node;
+ };
+ const sections=all('.block'), tabs=all('.section-link');
+ const groups=sections.map((section,i)=>({
+   title:one('h2',section).textContent,section,index:i,
+   rows:all('article',section).map(el=>({
+     el,group:i,n:el.dataset.id,owner:el.dataset.owner,priority:Number(el.dataset.priority),
+     title:one('.wording',el).textContent,action:one('.fix',el).textContent,verify:one('.verify',el).textContent,
+     answer:'',label:'Без ответа'
+   }))
+ }));
+ const rows=groups.flatMap(g=>g.rows);
+ const labels=all('label.opt',rows[0].el).map(l=>[one('input',l).value,one('span',l).textContent]);
+ const scoreOf={yes:2,part:1,no:0,unknown:0};
+ let active=0,stats;
+ const answered=c=>!!c.answer;
+ const count=(cases,key)=>cases.filter(c=>c.answer===key).length;
+ function tally(cases){
+   const marked=cases.filter(answered);
+   const missing=cases.length-marked.length;
+   const applicable=marked.filter(r=>r.answer!=='na');
+   const known=applicable.filter(r=>r.answer!=='unknown').length;
+   const value=applicable.reduce((a,r)=>a+scoreOf[r.answer],0);
+   const max=applicable.length*2;
+   return {done:marked.length,missing,known,value,max,scored:!missing&&known>0,
+     percent:max&&known>0&&!missing?Math.round(100*value/max):null};
+ }
+ const points=s=>s.value+' из '+s.max+' баллов';
+ const describe=s=>s.missing?'Ответов '+s.done+' из '+(s.done+s.missing):
+   !s.max?'Вне оценки':!s.known?'Нужно уточнить':points(s);
+ function update(){
+   rows.forEach(c=>{
+     const radio=one('input:checked',c.el);
+     c.answer=radio?radio.value:'';
+     c.label=radio?radio.nextElementSibling.textContent:'Без ответа';
+     one('.response',c.el).textContent=c.label;
+   });
+   stats=tally(rows);
+   id('counter').textContent=stats.done+' из '+rows.length;
+   one('progress').value=stats.done;
+   groups.forEach((g,i)=>{
+     g.stats=tally(g.rows);
+     one('small',tabs[i]).textContent=g.stats.done+'/5';
+     tabs[i].classList.toggle('done',!g.stats.missing);
+     id('picker').options[i].textContent=(i+1)+'. '+g.title+'  ·  '+g.stats.done+'/5';
+   });
+   id('section-count').textContent=groups[active].stats.done+' из 5';
+   id('reset').disabled=!stats.done;
+   id('next').querySelector('span').textContent=active===groups.length-1||!stats.missing?'К отчёту':'Далее';
+ }
+ function show(i,scroll=true,target=null){
+   active=i;
+   id('report').hidden=true;
+   id('audit').hidden=false;
+   id('results').hidden=false;
+   sections.forEach((s,j)=>{
+     s.hidden=j!==active;
+     if(j===active)tabs[j].setAttribute('aria-current','step');
+     else tabs[j].removeAttribute('aria-current');
+   });
+   id('picker').value=String(i);
+   id('prev').disabled=i===0;
+   update();
+   if(!scroll)return;
+   if(target){
+     const focus=one('input:checked',target.el)||one('input',target.el);
+     focus.focus({preventScroll:true});
+     target.el.scrollIntoView({block:'center'});
+   }else{
+     one('h2',sections[i]).focus({preventScroll:true});
+     id('audit').scrollIntoView({block:'start'});
+   }
+ }
+ function overview(){
+   if(stats.scored)return {
+     title:points(stats)+' · '+stats.percent+' %',
+     note:'По вашим ответам. Вопросов для уточнения — '+count(rows,'unknown')+'. Вне оценки — '+count(rows,'na')+'.'
+   };
+   if(stats.missing)return {title:stats.done?'Ответов '+stats.done+' из 40':'Начните с первого вопроса',
+     note:'Без ответа — '+stats.missing+' из 40. Для итогового балла завершите все разделы и дайте хотя бы один ответ «Да», «Частично» или «Нет».'};
+   if(!stats.max)return {title:'Все вопросы вне оценки',note:'Вы отметили «Не относится» во всех разделах. Проверьте, какие вопросы подходят вашей команде.'};
+   return {title:'Нужны уточнения',note:'Пока нет ни одного ответа «Да», «Частично» или «Нет». Соберите подтверждения по списку и обновите ответы.'};
+ }
+ function planLists(){
+   const issues=rows.filter(c=>['no','part'].includes(c.answer));
+   const sortByImpact=(a,b)=>a.priority-b.priority||scoreOf[a.answer]-scoreOf[b.answer]||Number(a.n)-Number(b.n);
+   issues.sort(sortByImpact);
+   return [
+     {title:'В первую очередь',type:'urgent',rows:issues.filter(c=>c.priority===1)},
+     {title:'Следующие улучшения',type:'later',rows:issues.filter(c=>c.priority===2)},
+     {title:'Нужно уточнить',type:'verifyOnly',rows:rows.filter(c=>c.answer==='unknown').sort(sortByImpact)}
+   ].filter(g=>g.rows.length);
+ }
+ function noIssues(){
+   return stats.scored&&stats.known>0&&!rows.some(c=>['no','part'].includes(c.answer));
+ }
+ const roleLine=c=>groups[c.group].title+' · '+c.label+' · '+c.owner;
+ const nextAction=c=>c.answer==='unknown'?c.verify:c.action;
+ const conclusion='По оценённым пунктам расхождений нет.';
+ function render(){
+   const summary=id('summary'),breakdown=id('breakdown'),plan=id('plan');
+   [summary,breakdown,plan].forEach(el=>el.replaceChildren());
+   id('stage').textContent=(stats.missing?'Черновик':'Самопроверка')+' · '+new Date().toLocaleDateString('ru-RU');
+   id('save').disabled=id('print').disabled=!stats.done;
+   const main=text(summary,'div','','summary-main'),o=overview();
+   text(main,'strong',o.title);
+   text(main,'p',o.note,'detail');
+   const counts=text(summary,'div','','stats');
+   for(const [key,label] of labels){
+     const p=text(counts,'p','');
+     text(p,'b',count(rows,key));
+     p.append(label);
+   }
+   one('span',id('resume')).textContent=stats.missing?(stats.done?'К первому пропуску':'К первому вопросу'):'К вопросам';
+   const lists=planLists();
+   id('see-plan').hidden=!lists.length;
+   if(!stats.done)return;
+   text(breakdown,'h3','По разделам');
+   for(const g of groups){
+     const btn=text(breakdown,'button','','metric');
+     text(btn,'span',g.title);
+     const area=text(btn,'span','','meter');
+     if(g.stats.scored){
+       const meter=text(area,'progress','');
+       meter.setAttribute('aria-hidden','true');
+       meter.max=g.stats.max;meter.value=g.stats.value;
+     }
+     text(btn,'b',describe(g.stats));
+     btn.addEventListener('click',()=>show(g.index,true,g.rows.find(c=>!c.answer)));
+   }
+   if(noIssues())text(plan,'h3',conclusion,'ok');
+   for(const bucket of lists){
+     text(plan,'h3',bucket.title+' · '+bucket.rows.length,bucket.type);
+     const list=text(plan,'ol','');
+     bucket.rows.forEach(c=>{
+       const item=text(list,'li','');
+       text(item,'button',c.n+'. '+c.title,'jump').addEventListener('click',()=>show(c.group,true,c));
+       text(item,'p',roleLine(c),'sub');
+       text(item,'p',nextAction(c));
+       if(c.answer!=='unknown')text(item,'p',c.verify,'detail');
+     });
+   }
+   if(!stats.missing&&stats.max)text(plan,'p',id('method').textContent,'detail method');
+ }
+ function results(){
+   update();render();
+   id('audit').hidden=true;
+   id('report').hidden=false;
+   tabs.forEach(b=>b.removeAttribute('aria-current'));
+   id('picker').value='report';
+   id('results').hidden=true;
+   id('report-title').focus({preventScroll:true});
+   id('report').scrollIntoView({block:'start'});
+ }
+ function save(){
+   update();if(!stats.done)return;
+   const date=new Date().toLocaleDateString('ru-RU'),o=overview();
+   const lines=['AutoBIT24   /   Аудит Битрикс24 за 15 минут',
+     (stats.missing?'Черновик':'Самопроверка')+' от '+date+' · Версия 1.0','',o.title,o.note,
+     labels.map(([key,label])=>label+' — '+count(rows,key)).join('  ·  '),
+     'Без ответа — '+stats.missing,'',id('method').textContent,'','РАЗДЕЛЫ'];
+   groups.forEach(g=>lines.push(g.title+' — '+describe(g.stats)));
+   if(noIssues())lines.push('',conclusion);
+   if(planLists().length)lines.push('','ПЛАН ДЕЙСТВИЙ',id('ranking').textContent);
+   for(const bucket of planLists()){
+     lines.push('',bucket.title.toUpperCase()+' · '+bucket.rows.length);
+     for(const c of bucket.rows){
+       lines.push('',c.n+'. '+c.title,roleLine(c),nextAction(c));
+       if(c.answer!=='unknown')lines.push(c.verify);
+     }
+   }
+   lines.push('','ОТВЕТЫ НА ВОПРОСЫ');
+   for(const g of groups){
+     lines.push('',g.title.toUpperCase());
+     g.rows.forEach(c=>lines.push(c.n+'. '+c.title+'  ·  '+c.label));
+   }
+   lines.push('','Аудит отражает только ваши ответы. Сверьте выводы с командой перед изменением настроек.',
+     'AutoBIT24   /   https://autobit24.ru/audit-i-dorabotka-bitrix24/');
+   const url=URL.createObjectURL(new Blob(['\uFEFF',lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+   const a=document.createElement('a');
+   a.download='AutoBIT24-Audit-'+(stats.missing?'draft-':'')+date+'.txt';a.href=url;
+   document.body.append(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),1200);
+ }
+ id('audit').addEventListener('change',update);
+ tabs.forEach((tab,i)=>tab.addEventListener('click',()=>show(i)));
+ id('picker').addEventListener('change',e=>show(Number(e.target.value)));
+ id('prev').addEventListener('click',()=>{if(active>0)show(active-1)});
+ id('next').addEventListener('click',()=>active===groups.length-1||!stats.missing?results():show(active+1));
+ id('results').addEventListener('click',results);
+ id('resume').addEventListener('click',()=>{
+   const first=rows.find(c=>!answered(c));
+   show(first?first.group:active,true,first);
+ });
+ id('see-plan').addEventListener('click',()=>{
+   id('plan').focus({preventScroll:true});
+   id('plan').scrollIntoView({block:'start'});
+ });
+ id('save').addEventListener('click',save);
+ id('print').addEventListener('click',()=>window.print());
+ window.addEventListener('beforeprint',()=>{update();render();id('audit').before(id('report'))});
+ window.addEventListener('afterprint',()=>id('audit').after(id('report')));
+ ['help','mobile-help'].forEach(btn=>id(btn).addEventListener('click',()=>id('instructions').showModal()));
+ all('dialog .close').forEach(btn=>btn.addEventListener('click',()=>btn.closest('dialog').close()));
+ id('reset').addEventListener('click',()=>id('confirm').showModal());
+ id('clear').addEventListener('click',()=>{
+   all('.opt input').forEach(input=>input.checked=false);
+   all('details').forEach(d=>d.open=false);
+   id('confirm').close();show(0,false);render();
+   window.scrollTo(0,0);
+ });
+ window.addEventListener('pageshow',()=>{update();if(!id('report').hidden)render()});
+ document.documentElement.classList.add('js');
+ show(0,false);
+})();
+</script>
+</body></html>
