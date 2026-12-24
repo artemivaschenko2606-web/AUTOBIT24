@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-F540b1Y0K5yp+1QGEaC/W4mWBAk8kK/mN6+QZGG1jLQ='; style-src 'sha256-+i6O/0z8fiZoZzaztUjjr+nAysimhoXFFDm+UolzA4Q='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Проверка обмена 1С и Битрикс24 · AutoBIT24</title>
+<meta name="description" content="12 проверок обмена между 1С и Битрикс24. Контрольный заказ, частичная оплата, отгрузка и повтор после сбоя. Протокол с печатью и сохранением результата.">
+<style>
+html:not(.js) .actions,html:not(.js) .choice,html:not(.js) nav,html:not(.js) .next,html:not(.js) .meter,html:not(.js) #reset{display:none}
+:root{--accent:#c13221;--accent-hover:#d63a29;--accent-light:#e04433;--ink:#191a1c;--soft:#56595d;--line:#dededb;--base:#f6f6f4;--ok:#176449}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--base);font:16px/1.49 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,a,summary,select{cursor:pointer;touch-action:manipulation}
+button,select,textarea{font:inherit;color:inherit}button{border:none;background:none;padding:0}
+button:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #3684d4;outline-offset:3px}
+a{color:inherit;text-underline-offset:3px}a:hover,summary:hover,.comment:hover{color:var(--accent)}
+main,.top{max-width:1184px;margin:auto;padding:0 36px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.top,.brand,.links,.actions,.meterhead,.next,.bottom,.row,.numbers,.numrow{display:flex;align-items:center}
+.top,.next,.bottom,.meterhead{justify-content:space-between}
+.top{min-height:74px;gap:15px}.brand{gap:16px;font-weight:650;font-size:14px}.brand b{font-size:23px;font-weight:850;letter-spacing:-1.25px}.brand i{font-style:normal;color:var(--accent)}.brand span{border-left:1px solid var(--line);padding-left:16px;color:var(--soft)}
+.actions{gap:10px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:41px;padding:9px 16px;font-size:14px;font-weight:600;background:white;border:1px solid var(--line);border-radius:8px;text-decoration:none}
+.btn:hover{background:#f2f2ef;color:var(--ink)}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.primary:hover{background:var(--accent-hover)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(35px,4vw,54px);line-height:1.04;letter-spacing:-.05em;max-width:690px;font-weight:730}
+.intro{display:grid;grid-template-columns:1fr 320px;gap:44px;align-items:center;margin:42px 0 30px}
+.intro p{max-width:660px;color:var(--soft);margin-top:17px;font-size:17px}
+.meter{background:white;border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.meterhead{font-size:14px;font-weight:600}.meterhead b{font-size:24px;letter-spacing:-.03em}.meterhead em{font-size:17px;color:var(--soft);font-weight:500;font-style:normal}
+.bar{margin:12px 0 15px;display:grid;grid-template-columns:repeat(12,1fr);gap:4px}.bar i{height:7px;background:#e6e6e3;border-radius:2px}.bar .ok{background:var(--ok)}.bar .issue{background:var(--accent)}.bar .skip{background:repeating-linear-gradient(45deg,#a4a4a1,#a4a4a1 2px,#e6e6e3 2px,#e6e6e3 4px)}
+.legend{display:grid;gap:3px;font-size:14px;color:var(--soft)}.legend div{display:flex;justify-content:space-between}.legend strong{font-variant-numeric:tabular-nums;color:var(--ink)}.legend div:nth-child(2) strong{color:var(--accent)}
+.order{color:#fff;background:#1a1b1c;border-radius:16px;padding:22px 26px;display:grid;grid-template-columns:1.15fr 3fr;gap:25px;align-items:center}
+.order h2{color:#fff;font-size:18px;letter-spacing:-.02em;margin-bottom:3px}.order p{font-size:14px;color:#cecece}
+.numbers{justify-content:space-between;gap:14px;padding-left:28px;border-left:1px solid #48494a}.numbers div{display:grid;gap:4px}.numbers b{font-size:clamp(19px,2.1vw,27px);font-weight:640;line-height:1.15;letter-spacing:-.03em}.numbers span{font-size:14px;color:#d9d9d9}.numbers i{font-style:normal;color:#a6a6a6;font-size:22px}
+.setup{margin:15px 0 29px;color:var(--soft);font-size:14px}.setup summary,.task summary{font-weight:600;width:fit-content}
+details p{max-width:850px;margin-top:8px}
+nav{display:flex;gap:22px;align-items:stretch;margin-bottom:18px;box-shadow:inset 0 -1px var(--line)}
+nav button{display:inline-flex;align-items:center;text-align:left;gap:8px;font-size:16px;padding:10px 0 12px;color:var(--soft);border-bottom:3px solid transparent;letter-spacing:-.018em;font-weight:600}
+nav button[aria-pressed=true]{border-bottom-color:var(--accent);color:var(--ink)}
+nav span{font-weight:500;font-size:13px;font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+.block{background:#fff;border:1px solid var(--line);border-radius:16px}.block h2{padding:18px 26px}
+.js .block h2{display:none}
+article{display:grid;grid-template-columns:46px 1fr 184px;gap:16px;padding:25px 26px 26px;scroll-margin-top:12px}
+article+article{border-top:1px solid var(--line)}.num{font-size:17px;line-height:1.5;font-weight:650;color:var(--accent);font-variant-numeric:tabular-nums}
+article[data-state=ok] .num{color:var(--ok)}.task{padding-right:26px}
+h3{font-size:21px;letter-spacing:-.03em;font-weight:650;line-height:1.23}
+.action,.expected{margin-top:9px}.action{color:var(--soft)}.expected b{display:block;font-weight:650;font-size:14px;margin-bottom:3px}
+.task details{margin-top:12px;font-size:14px;color:var(--soft)}
+.choice{display:flex;flex-direction:column;gap:6px}.choice label,.note{font-weight:550;font-size:13px;color:var(--soft)}.choice select{background:#fff;border:1px solid #cbcdce;border-radius:8px;padding:9px 7px;font-size:15px;width:100%;min-height:43px}
+article[data-state=issue] select{border-color:var(--accent);color:var(--accent);font-weight:600}
+article[data-state=ok] select{border-color:var(--ok);color:var(--ok);font-weight:600}.comment{text-align:left;font-size:14px;padding:5px 0;color:var(--soft)}
+.note{display:block;margin-top:15px}.note textarea{display:block;width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;margin-top:6px;font-size:15px;resize:vertical;font-weight:400;color:var(--ink)}
+.sr{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+.next{gap:16px;margin:18px 0 32px}.next p{font-size:14px;color:var(--soft)}.next button{flex-shrink:0}
+.bottom{padding:24px;gap:28px;border:1px solid var(--line);background:#fff;border-radius:14px}.bottom p{margin-top:8px;font-size:15px;max-width:660px;color:var(--soft)}.bottom .btn{flex-shrink:0}
+footer{padding:22px 0 42px;font-size:14px;color:var(--soft)}.links{justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:13px}
+[hidden]{display:none!important}.printout{display:none}
+@media(max-width:920px){.intro{grid-template-columns:1fr 270px;gap:24px}.order{display:block}.numbers{border:none;padding:15px 0 0}.order p{display:inline-block}.order h2{display:inline;margin-right:8px}.task{padding-right:0}article{grid-template-columns:30px 1fr 168px;gap:12px;padding:22px 20px}nav{gap:16px}nav button{font-size:15px}.brand span{display:none}}
+@media(max-width:730px){main,.top{padding:0 16px}.top{min-height:62px}.brand b{font-size:20px}.actions{gap:6px}.btn{font-size:13px;padding:8px 11px}.actions svg{display:none}.intro{display:block;margin:27px 0 18px}.intro p{font-size:16px;margin-top:13px}.meter{margin-top:19px;padding:12px 16px}.meterhead b{font-size:20px}.bar{margin:8px 0 11px}.legend{display:flex;justify-content:space-between;gap:7px;font-size:12px}.legend div{flex-wrap:wrap;gap:3px}.order{padding:17px 18px}.order h2{display:block;font-size:16px}.numbers{display:grid;grid-template-columns:1fr 1fr;gap:13px}.numbers div{gap:2px}.numbers i{display:none}.numbers span{font-size:13px}.numbers b{font-size:21px}.setup{margin:14px 0 18px}nav{gap:11px;display:grid;grid-template-columns:1.25fr 1fr 1.2fr;margin-bottom:12px}nav button{display:block;font-size:14px;line-height:1.2;overflow-wrap:anywhere;padding:10px 0}nav span{display:block;border:none;padding:5px 0 0;font-size:12px}
+article{grid-template-columns:24px minmax(0,1fr);padding:19px 14px;gap:13px 8px}article .num{font-size:15px}h3{font-size:19px}.task p{font-size:15px}.action,.expected{margin-top:9px}.choice{grid-column:2;display:grid;grid-template-columns:1fr;gap:4px}.choice select,.note textarea{font-size:16px}.comment{min-height:34px}.next,.bottom{align-items:stretch;flex-direction:column;gap:12px}.bottom{padding:18px}.links{align-items:start;flex-direction:column}.bottom .btn,.next button{min-height:46px;font-size:15px}}
+@media(max-width:390px){.brand b{font-size:18px}.btn{font-size:12px;padding:7px 8px}.top{gap:7px}.actions{gap:5px}.intro h1{font-size:32px}.legend{font-size:11px}nav button{font-size:13px}.actions #print{display:none}}
+.export-choice{display:none}
+@media screen{.js .export-choice{max-width:1184px;margin:auto;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:0 36px 13px;color:var(--soft);font-size:14px;cursor:pointer}.export-choice input{width:17px;height:17px;flex-shrink:0;accent-color:var(--accent);margin:0;cursor:pointer}}
+@media screen and (max-width:730px){.js .export-choice{padding:0 16px 12px;font-size:13px}}
+@media print{
+ @page{margin:14mm}body{font-size:10pt;background:white}main,.top{max-width:none;padding:0}.top{min-height:36px}
+ .intro{display:block;margin:14px 0}.intro h1{font-size:24pt}.intro p,.next p,.order p,.order h2{font-size:10pt}.order,.meter,.block,.numbers,article{background:white;color:black;border:0;padding:0}.order,.numbers,.legend{display:flex;gap:12px}.order h2,.order p,.numbers span,.numbers b{color:black;font-size:9pt}.numbers i,.bar,.actions,.bottom,nav,.comment,select,.choice label,.next,details,.note,footer{display:none!important}.meterhead{justify-content:flex-start;gap:10px}.meter{margin:10px 0}.legend div{gap:3px}
+ .block[hidden],.js .block h2,.printout{display:block!important}.block h2{break-after:avoid;padding:14px 0 4px;font-size:14pt}.block{border:0}.choice{display:block;grid-column:auto}.printout{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600}
+ article{grid-template-columns:20px 1fr 100px;gap:10px;padding:10px 0;break-inside:avoid}.task h3{font-size:12pt}.task p{font-size:9pt;margin-top:4px}.num{font-size:10pt}.task .printout{margin-top:6px}
+}
+</style>
+</head>
+<body>
+<header><div class="top">
+<div class="brand"><b>Auto<i>BIT</i>24</b><span>Протокол приёмки</span></div>
+<div class="actions"><button id="print" class="btn">Печать</button><button id="save" class="btn primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Сохранить отчёт</button></div>
+</div>
+<label class="export-choice"><input type="checkbox" id="include-notes" autocomplete="off">Включить все комментарии в отчёт и печать</label>
+</header>
+<main>
+<div class="intro">
+<div><h1>Проверка обмена<br>1С и Битрикс24</h1>
+<p>Пройдите один заказ вместе с интегратором. Сравните результаты в обеих системах и отметьте расхождения. Протокол работает без подключения к вашим базам.</p></div>
+<aside class="meter" aria-live="polite">
+<div class="meterhead">Проверено <b><span id="checked">0</span> <em>из <span id="total">12</span></em></b></div>
+<div class="bar" aria-hidden="true"></div>
+<div class="legend"><div>Совпало <strong id="ok">0</strong></div><div>Расхождения <strong id="issue">0</strong></div><div>Вне задачи <strong id="skip">0</strong></div></div>
+</aside>
+</div>
+<div class="order"><div><h2>Заказ ТЕСТ-1С-01</h2><p>Товар А — 2 шт. по 3 000 ₽, Б — 1 шт. за 4 000 ₽. Добавьте ещё 1 шт. А.</p></div>
+<div class="numbers"><div><span>В начале</span><b>10 000 ₽</b></div><i>→</i><div><span>После правки</span><b>13 000 ₽</b></div><i>−</i><div><span>Оплачено</span><b>4 000 ₽</b></div><i>=</i><div><span>Остаток долга</span><b>9 000 ₽</b></div></div></div>
+<details class="setup"><summary>Условия проверки и безопасность</summary>
+<p>Используйте изолированные копии обеих систем, вымышленные данные и отключённые отправки клиентам. Сбой связи разберите со специалистом на имитации. Проверки 01–05 относятся к одному заказу, для остальных подготовьте отдельные примеры.</p>
+<p>Один клиент, одна организация, один склад. Цены уже включают применимые налоги. Согласуйте направления обмена и допустимую задержку. Отметьте отсутствующий поток как «Вне задачи». Если критерий отличается, запишите своё правило до проверки. Не указывайте личные данные, реальные номера документов или доступы.</p></details>
+<noscript><p>Чтобы отмечать результаты и сохранять отчёт, включите JavaScript. Ниже доступны все проверки.</p></noscript>
+<nav aria-label="Разделы проверок"><button data-idx="0" aria-pressed="true" aria-controls="part-0">Контрольный заказ <span></span></button><button data-idx="1" aria-pressed="false" aria-controls="part-1">Сбои и дубли <span></span></button><button data-idx="2" aria-pressed="false" aria-controls="part-2">Товары и документы <span></span></button></nav>
+<section class="block" id="part-0"><h2>Контрольный заказ</h2><article id="case-01" data-id="01" data-group="0">
+    <span class="num">01</span>
+    <div class="task">
+      <h3>Первый заказ</h3>
+      <p class="action">На тестовой сделке оформите заказ ТЕСТ-1С-01. В нём две единицы А по 3 000 ₽ и одна Б за 4 000 ₽. Дождитесь обмена.</p>
+      <p class="expected"><b>Ожидаемый результат</b> <span>В 1С один заказ на 10 000 ₽. Сверьте обе строки, организацию и плательщика. Запишите условные номера заказа и сделки для следующих шагов.</span></p>
+      <details><summary>Где искать причину</summary><p>Проверьте источник строк, единицы измерения, скидки и включение налогов. Одинаковый итог ещё не гарантирует совпадения позиций.</p></details>
+      <label class="note" hidden>Что получилось и что проверить повторно
+      <textarea autocomplete="off" autocorrect="off" spellcheck="false" maxlength="400" rows="2" placeholder="Только учебные данные. Без паролей, ключей, имён и номеров документов."></textarea></label>
+    </div>
+    <div class="choice"><label for="status-01">Результат <span class="sr">Первый заказ</span></label>
+     <select id="status-01"><option value="open">Не проверено</option><option value="ok">Совпало</option><option value="issue">Расхождение</option><option value="skip">Вне задачи</option></select>
+     <button class="comment" aria-expanded="false">+ Комментарий</button>
+    </div></article><article id="case-02" data-id="02" data-group="0">
+    <span class="num">02</span>
+    <div class="task">
+      <h3>Повтор того же события</h3>
+      <p class="action">Передайте исходное событие ещё раз с тем же внешним ключом. Не создавайте новую продажу.</p>
+      <p class="expected"><b>Ожидаемый результат</b> <span>У исходной сделки тот же заказ в 1С. Число связанных заказов осталось равным одному. Сумма и позиции сохранились.</span></p>
+      <details><summary>Где искать причину</summary><p>Проверьте, где хранится связь между записями, видит ли её повторный обработчик и нет ли второй активной цепочки обмена.</p></details>
+      <label class="note" hidden>Что получилось и что проверить повторно
+      <textarea autocomplete="off" autocorrect="off" spellcheck="false" maxlength="400" rows="2" placeholder="Только учебные данные. Без паролей, ключей, имён и номеров документов."></textarea></label>
+    </div>
+    <div class="choice"><label for="status-02">Результат <span class="sr">Повтор того же события</span></label>
+     <select id="status-02"><option value="open">Не проверено</option><option value="ok">Совпало</option><option value="issue">Расхождение</option><option value="skip">Вне задачи</option></select>
+     <button class="comment" aria-expanded="false">+ Комментарий</button>
+    </div></article><article id="case-03" data-id="03" data-group="0">
+    <span class="num">03</span>
+    <div class="task">
+      <h3>Изменение количества</h3>
+      <p class="action">В системе, которая отвечает за состав заказа, измените количество А с двух до трёх. Оставьте одну единицу Б.</p>
+      <p class="expected"><b>Ожидаемый результат</b> <span>Обе системы показывают три А и одну Б на 13 000 ₽. У заказа прежний идентификатор. Для этого примера изменение до отгрузки разрешено.</span></p>
+      <details><summary>Где искать причину</summary><p>Сверьте источник изменений. Если строки берутся из счёта, проверьте, замечает ли обмен изменение счёта при неизменной сделке.</p></details>
+      <label class="note" hidden>Что получилось и что проверить повторно
+      <textarea autocomplete="off" autocorrect="off" spellcheck="false" maxlength="400" rows="2" placeholder="Только учебные данные. Без паролей, ключей, имён и номеров документов."></textarea></label>
+    </div>
+    <div class="choice"><label for="status-03">Результат <span class="sr">Изменение количества</span></label>
+     <select id="status-03"><option value="open">Не проверено</option><option value="ok">Совпало</option><option value="issue">Расхождение</option><option value="skip">Вне задачи</option></select>
+     <button class="comment" aria-expanded="false">+ Комментарий</button>
+    </div></article><article id="case-04" data-id="04" data-group="0">
+    <span class="num">04</span>
+    <div class="task">
+      <h3>Частичная оплата</h3>
+      <p class="action">Возьмите заказ после шага 03 или подготовьте такой же на 13 000 ₽. В учебной базе учтите один платёж на 4 000 ₽. Сверьте CRM после обмена.</p>
+      <p class="expected"><b>Ожидаемый результат</b> <span>Оплачено 4 000 ₽, осталось 9 000 ₽. Статус полной оплаты не установлен. Повторная передача этого платежа сохраняет тот же остаток.</span></p>
+      <details><summary>Где искать причину</summary><p>Сопоставьте идентификатор платежа, заказ и распределённую сумму. Сравните фактическое поступление с правилом смены стадии.</p></details>
+      <label class="note" hidden>Что получилось и что проверить повторно
+      <textarea autocomplete="off" autocorrect="off" spellcheck="false" maxlength="400" rows="2" placeholder="Только учебные данные. Без паролей, ключей, имён и номеров документов."></textarea></label>
+    </div>
+    <div class="choice"><label for="status-04">Результат <span class="sr">Частичная оплата</span></label>
+     <select id="status-04"><option value="open">Не проверено</option><option value="ok">Совпало</option><option value="issue">Расхождение</option><option value="skip">Вне задачи</option></select>
+     <button class="comment" aria-expanded="false">+ Комментарий</button>
+    </div></article><article id="case-05" data-id="05" data-group="0">
+    <span class="num">05</span>
+    <div class="task">
+      <h3>Отгрузка части заказа</h3>
+      <p class="action">Для заказа из трёх А и одной Б отразите в тестовой 1С отгрузку одной единицы А. Передайте результат в CRM.</p>
+      <p class="expected"><b>Ожидаемый результат</b> <span>Осталось отгрузить две А и одну Б. Заказ исполнен частично. Поступление денег и отгрузка учитываются раздельно.</span></p>
+      <details><summary>Где искать причину</summary><p>Сверьте количество по каждой строке, единицы измерения и связь документа отгрузки с заказом. Одного признака «Есть отгрузка» недостаточно.</p></details>
+      <label class="note" hidden>Что получилось и что проверить повторно
+      <textarea autocomplete="off" autocorrect="off" spellcheck="false" maxlength="400" rows="2" placeholder="Только учебные данные. Без паролей, ключей, имён и номеров документов."></textarea></label>
+    </div>
+    <div class="choice"><label for="status-05">Результат <span class="sr">Отгрузка части заказа</span></label>
+     <select id="status-05"><option value="open">Не проверено</option><option value="ok">Совпало</option><option value="issue">Расхождение</option><option value="skip">Вне задачи</option></select>
+     <button class="comment" aria-expanded="false">+ Комментарий</button>
+    </div></article><article id="case-06" data-id="06" data-group="0">
+    <span class="num">06</span>
+    <div class="task">
+      <h3>Новая покупка того же клиента</h3>
+      <p class="action">Создайте для того же покупателя отдельную тестовую продажу с новым ключом. Для проверки оставьте тот же состав и сумму.</p>
+      <p class="expected"><b>Ожидаемый результат</b> <span>После подтверждения второй покупки у клиента два разных заказа. Оплата и отгрузка первого заказа остались при нём.</span></p>
+      <details><summary>Где искать причину</summary><p>Проверьте, по какому ключу система отличает повторную доставку от новой продажи. Совпадение клиента и суммы не даёт такого ответа.</p></details>
+      <label class="note" hidden>Что получилось и что проверить повторно
+      <textarea autocomplete="off" autocorrect="off" spellcheck="false" maxlength="400" rows="2" placeholder="Только учебные данные. Без паролей, ключей, имён и номеров документов."></textarea></label>
+    </div>
+    <div class="choice"><label for="status-06">Результат <span class="sr">Новая покупка того же клиента</span></label>
+     <select id="status-06"><option value="open">Не проверено</option><option value="ok">Совпало</option><option value="issue">Расхождение</option><option value="skip">Вне задачи</option></select>
+     <button class="comment" aria-expanded="false">+ Комментарий</button>
+    </div></article></section><section class="block" id="part-1"><h2>Сбои и дубли</h2><article id="case-07" data-id="07" data-group="1">
+    <span class="num">07</span>
+    <div class="task">
+      <h3>1С приняла заказ, но ответ потерялся</h3>
+      <p class="action">На отдельном примере попросите специалиста смоделировать потерю подтверждения после записи заказа. Можно разобрать подготовленный журнал такого теста.</p>
+      <p class="expected"><b>Ожидаемый результат</b> <span>Обмен находит созданный заказ по устойчивому ключу или останавливается для сверки. Второй заказ без подтверждения не появляется. Видно, кто проверит исход.</span></p>
+      <details><summary>Где искать причину</summary><p>Сравните журнал отправки с фактом в 1С. Найдите исходный ключ и статус документа. До выяснения результата исключите повторное создание вслепую.</p></details>
+      <label class="note" hidden>Что получилось и что проверить повторно
+      <textarea autocomplete="off" autocorrect="off" spellcheck="false" maxlength="400" rows="2" placeholder="Только учебные данные. Без паролей, ключей, имён и номеров документов."></textarea></label>
+    </div>
+    <div class="choice"><label for="status-07">Результат <span class="sr">1С приняла заказ, но ответ потерялся</span></label>
+     <select id="status-07"><option value="open">Не проверено</option><option value="ok">Совпало</option><option value="issue">Расхождение</option><option value="skip">Вне задачи</option></select>
+     <button class="comment" aria-expanded="false">+ Комментарий</button>
+    </div></article><article id="case-08" data-id="08" data-group="1">
+    <span class="num">08</span>
+    <div class="task">
+      <h3>Похожий заказ уже завёл бухгалтер</h3>
+      <p class="action">Подготовьте в тестовой 1С заказ без связи с CRM. В сделке укажите того же плательщика, дату, сумму и позиции. Примените согласованное правило поиска совпадений.</p>
+      <p class="expected"><b>Ожидаемый результат</b> <span>В учебной схеме сотрудник видит возможное совпадение и выбирает, связать ли заказы. До решения нет автоматического слияния или второй записи.</span></p>
+      <details><summary>Где искать причину</summary><p>Проверьте признаки совпадения и порядок ручного решения. Повторите проверку на двух действительно разных покупках.</p></details>
+      <label class="note" hidden>Что получилось и что проверить повторно
+      <textarea autocomplete="off" autocorrect="off" spellcheck="false" maxlength="400" rows="2" placeholder="Только учебные данные. Без паролей, ключей, имён и номеров документов."></textarea></label>
+    </div>
+    <div class="choice"><label for="status-08">Результат <span class="sr">Похожий заказ уже завёл бухгалтер</span></label>
+     <select id="status-08"><option value="open">Не проверено</option><option value="ok">Совпало</option><option value="issue">Расхождение</option><option value="skip">Вне задачи</option></select>
+     <button class="comment" aria-expanded="false">+ Комментарий</button>
+    </div></article><article id="case-09" data-id="09" data-group="1">
+    <span class="num">09</span>
+    <div class="task">
+      <h3>Не хватает обязательного реквизита</h3>
+      <p class="action">В отдельном тесте оставьте пустым обязательное для передачи поле. Посмотрите журнал, затем заполните поле и повторите обмен.</p>
+      <p class="expected"><b>Ожидаемый результат</b> <span>Ответственный видит причину и исходную запись. Чужой плательщик не подставлен. После исправления создан один корректный заказ.</span></p>
+      <details><summary>Где искать причину</summary><p>Сверьте обязательные поля у обеих сторон и маршрут уведомления при ошибке. Убедитесь, что исправленное событие не потерялось в очереди.</p></details>
+      <label class="note" hidden>Что получилось и что проверить повторно
+      <textarea autocomplete="off" autocorrect="off" spellcheck="false" maxlength="400" rows="2" placeholder="Только учебные данные. Без паролей, ключей, имён и номеров документов."></textarea></label>
+    </div>
+    <div class="choice"><label for="status-09">Результат <span class="sr">Не хватает обязательного реквизита</span></label>
+     <select id="status-09"><option value="open">Не проверено</option><option value="ok">Совпало</option><option value="issue">Расхождение</option><option value="skip">Вне задачи</option></select>
+     <button class="comment" aria-expanded="false">+ Комментарий</button>
+    </div></article></section><section class="block" id="part-2"><h2>Товары и документы</h2><article id="case-10" data-id="10" data-group="2">
+    <span class="num">10</span>
+    <div class="task">
+      <h3>Пустая цена и нулевая цена</h3>
+      <p class="action">Подготовьте два товара с ценой 500 ₽. Для первого пропустите цену в выгрузке, для второго явно передайте ноль. Сначала согласуйте поведение для обоих случаев.</p>
+      <p class="expected"><b>Ожидаемый результат</b> <span>В примере первая цена остаётся 500 ₽, вторая становится 0 ₽. Если ноль запрещён, ожидайте видимую ошибку по утверждённому правилу.</span></p>
+      <details><summary>Где искать причину</summary><p>Сверьте вид цены, валюту, дату и характеристику. Проверьте, в каком месте отсутствие значения могло превратиться в число.</p></details>
+      <label class="note" hidden>Что получилось и что проверить повторно
+      <textarea autocomplete="off" autocorrect="off" spellcheck="false" maxlength="400" rows="2" placeholder="Только учебные данные. Без паролей, ключей, имён и номеров документов."></textarea></label>
+    </div>
+    <div class="choice"><label for="status-10">Результат <span class="sr">Пустая цена и нулевая цена</span></label>
+     <select id="status-10"><option value="open">Не проверено</option><option value="ok">Совпало</option><option value="issue">Расхождение</option><option value="skip">Вне задачи</option></select>
+     <button class="comment" aria-expanded="false">+ Комментарий</button>
+    </div></article><article id="case-11" data-id="11" data-group="2">
+    <span class="num">11</span>
+    <div class="task">
+      <h3>Пришла только часть каталога</h3>
+      <p class="action">В учебной выгрузке из пяти товаров смоделируйте получение первой части из трёх. Затем верните все пять и повторите чтение.</p>
+      <p class="expected"><b>Ожидаемый результат</b> <span>Система замечает неполную выборку. Два невыгруженных товара не исчезают и не обнуляются. После восстановления есть пять уникальных соответствий.</span></p>
+      <details><summary>Где искать причину</summary><p>Сравните заявленное и полученное число записей, границы страниц и список уникальных ключей. Отдельно проверьте правила удаления.</p></details>
+      <label class="note" hidden>Что получилось и что проверить повторно
+      <textarea autocomplete="off" autocorrect="off" spellcheck="false" maxlength="400" rows="2" placeholder="Только учебные данные. Без паролей, ключей, имён и номеров документов."></textarea></label>
+    </div>
+    <div class="choice"><label for="status-11">Результат <span class="sr">Пришла только часть каталога</span></label>
+     <select id="status-11"><option value="open">Не проверено</option><option value="ok">Совпало</option><option value="issue">Расхождение</option><option value="skip">Вне задачи</option></select>
+     <button class="comment" aria-expanded="false">+ Комментарий</button>
+    </div></article><article id="case-12" data-id="12" data-group="2">
+    <span class="num">12</span>
+    <div class="task">
+      <h3>Повторная доставка документа</h3>
+      <p class="action">Дважды передайте один учебный документ, затем передайте исправленную версию. Откройте вложение под ролью менеджера.</p>
+      <p class="expected"><b>Ожидаемый результат</b> <span>В каждом согласованном месте одна актуальная версия. Неизменённый документ не размножается. Исправление видно у нужной сделки, история сохранена по правилам проекта.</span></p>
+      <details><summary>Где искать причину</summary><p>Сверьте сделку, ключ документа, версию и фактическую доступность файла в каждом месте. Строка об отправке в журнале не подтверждает, что файл открывается.</p></details>
+      <label class="note" hidden>Что получилось и что проверить повторно
+      <textarea autocomplete="off" autocorrect="off" spellcheck="false" maxlength="400" rows="2" placeholder="Только учебные данные. Без паролей, ключей, имён и номеров документов."></textarea></label>
+    </div>
+    <div class="choice"><label for="status-12">Результат <span class="sr">Повторная доставка документа</span></label>
+     <select id="status-12"><option value="open">Не проверено</option><option value="ok">Совпало</option><option value="issue">Расхождение</option><option value="skip">Вне задачи</option></select>
+     <button class="comment" aria-expanded="false">+ Комментарий</button>
+    </div></article></section>
+<div class="next"><p id="feedback" role="status">Начните с первого заказа.</p><button id="next" class="btn">К следующему разделу →</button></div>
+<div class="bottom"><div><h3>Обмен расходится с ожиданиями?</h3>
+<p>Укажите номер проверки, конфигурацию 1С и разницу между ожидаемым и фактическим результатом. На первом разговоре обсудим, где искать сбой. Отчёт останется у вас.</p></div>
+<a class="btn primary" href="https://autobit24.ru/integraciya-bitrix24-1c/#contact" target="_blank" rel="noopener noreferrer">Обсудить обмен с AutoBIT24</a></div>
+<footer>Отметки и комментарии хранятся на странице до её перезагрузки. По умолчанию в TXT и на печати комментариев нет. Перед печатью отключите колонтитулы браузера, чтобы скрыть путь к файлу.
+<div class="links"><a href="https://autobit24.ru/blog/integraciya-1c-i-bitrix24-poshagovoe-rukovodstvo/#one-c-test" target="_blank" rel="noopener noreferrer">Инструкция по настройке и проверке обмена ↗</a><button id="reset">Сбросить отметки</button><span>Версия 1.0 · 24 декабря 2026</span></div></footer>
+</main>
+<script>
+(() => {
+  'use strict';
+  const one = (s, root=document) => root.querySelector(s);
+  const all = (s, root=document) => Array.from(root.querySelectorAll(s));
+  const rows=all('article'), tabs=all('nav button'), groups=all('.block'), next=one('#next');
+  const status = row=>one('select',row).value;
+  const label = row=>one('select',row).selectedOptions[0].textContent;
+  const note = row=>one('textarea',row).value.trim();
+  const includeNotes=one('#include-notes');
+  const exportedNote=row=>includeNotes.checked?note(row):'';
+  function excludeNotes(){
+    includeNotes.checked=false;
+    update();
+  }
+  const set = (id, value)=>one('#'+id).textContent=value;
+  const bar=one('.bar');
+  let active=0, stats={};
+  function showNote(row, visible) {
+    one('.note',row).hidden=!visible;
+    const b=one('.comment',row);
+    b.textContent=visible?'Скрыть комментарий':(note(row)?'Показать комментарий':'+ Комментарий');
+    b.setAttribute('aria-expanded',String(visible));
+  }
+  function update(){
+    stats={open:0,ok:0,issue:0,skip:0};
+    rows.forEach((row,i)=>{
+      const s=status(row);
+      stats[s]++;
+      row.dataset.state=s;
+      bar.children[i].className=s;
+      one('.choice .printout',row).textContent=label(row);
+      one('.task .printout',row).textContent=exportedNote(row);
+    });
+    ['ok','issue','skip'].forEach(s=>set(s,stats[s]));
+    set('checked',stats.issue+stats.ok); set('total',rows.length-stats.skip);
+    tabs.forEach((tab,i)=>{
+      const cases=all('article',groups[i]);
+      const count=x=>cases.filter(c=>status(c)===x).length;
+      one('span',tab).textContent=(count('ok')+count('issue'))+'/'+(cases.length-count('skip'));
+    });
+    const issue=rows.find(c=>status(c)==='issue');
+    const pending=rows.find(c=>status(c)==='open');
+    let msg=issue?'Проверьте расхождения. Первое в шаге '+issue.dataset.id+'.':
+      pending?'Осталось проверить '+stats.open+' из '+(rows.length-stats.skip)+'.':
+      stats.ok?'По отмеченным проверкам расхождений нет. Сохраните результат.':
+      'Все сценарии вне задачи. Результатов проверки нет.';
+    if(issue && pending)msg+=' Без результата ещё '+stats.open+'.';
+    set('feedback',msg);
+    next.textContent=active<groups.length-1?'К следующему разделу →':(issue?'К первому расхождению ↑':pending?'К первой открытой проверке ↑':'Сохранить отчёт');
+  }
+  function selectGroup(i,scroll=true) {
+    active=i;
+    groups.forEach((group,n)=>group.hidden=n!==i);
+    tabs.forEach((tab,n)=>tab.setAttribute('aria-pressed',String(n===i)));
+    update();
+    if(scroll) {tabs[i].focus({preventScroll:true});one('nav').scrollIntoView({block:'start'});}
+  }
+  function save() {
+    const date=new Date().toLocaleDateString('ru-RU');
+    const lines=['AutoBIT24   /   Приёмка обмена 1С и Битрикс24','Дата отчёта '+date+'   ·   Протокол 1.0',
+      '', 'Учебный заказ ТЕСТ-1С-01. Отметки внесены вручную. Программа не подключалась к рабочим системам.',
+      'Проверено '+(stats.ok+stats.issue)+' из '+(rows.length-stats.skip)+'. Совпало '+stats.ok+'. Расхождений '+stats.issue+'. Вне задачи '+stats.skip+'. Без проверки '+stats.open+'.',''];
+    const issues=rows.filter(c=>status(c)==='issue');
+    if(issues.length){
+      lines.push('ЧТО РАЗОБРАТЬ');
+      for(const row of issues) lines.push(row.dataset.id+'  '+one('h3',row).textContent, '  '+one('details p',row).textContent,'');
+    }
+    groups.forEach(group=>{
+      lines.push(one('h2',group).textContent.toUpperCase(),'');
+      for(const row of all('article',group)){
+        lines.push(row.dataset.id+'  '+one('h3',row).textContent+'  ·  '+label(row),
+          one('.action',row).textContent, 'Ожидаемый результат', one('.expected span',row).textContent,
+          exportedNote(row)?'Запись проверяющего — '+exportedNote(row):'','');
+      }
+    });
+    lines.push('Источник методики',one('footer a').href);
+    const url=URL.createObjectURL(new Blob(['\uFEFF',lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+    const a=document.createElement('a');a.download='AutoBIT24-1C-'+date+'.txt';a.href=url;
+    document.body.appendChild(a);a.click();a.remove();excludeNotes();setTimeout(()=>URL.revokeObjectURL(url),1200);
+  }
+  rows.forEach(row=>{
+    bar.appendChild(document.createElement('i'));
+    ['.choice','.task'].forEach(s=>{const el=document.createElement('div');el.className='printout';one(s,row).appendChild(el)});
+    one('.comment',row).addEventListener('click',()=>{
+      const visible=one('.note',row).hidden;
+      showNote(row,visible);
+      if(visible)one('textarea',row).focus();
+    });
+    one('textarea',row).addEventListener('input',()=>{one('.task .printout',row).textContent=exportedNote(row)});
+    one('select',row).addEventListener('change',()=>{
+      const issue=status(row)==='issue';
+      if(issue)showNote(row,true);
+      if(!issue&&!note(row))showNote(row,false);
+      one('details',row).open=issue;
+      update();
+    });
+  });
+  tabs.forEach((tab,i)=>tab.addEventListener('click',()=>selectGroup(i)));
+  next.addEventListener('click',()=>{
+    if(active<groups.length-1) return selectGroup(active+1);
+    const target=rows.find(c=>status(c)==='issue') || rows.find(c=>status(c)==='open');
+    if(!target) return save();
+    selectGroup(Number(target.dataset.group),false);
+    one('select',target).focus({preventScroll:true});target.scrollIntoView({block:'start'});
+  });
+  includeNotes.addEventListener('change',update);
+  window.addEventListener('beforeprint',update);
+  window.addEventListener('afterprint',excludeNotes);
+  one('#print').addEventListener('click',()=>window.print());
+  one('#save').addEventListener('click',save);
+  one('#reset').addEventListener('click',()=>{
+    if(!window.confirm('Удалить все отметки и комментарии этого протокола?'))return;
+    rows.forEach(row=>{
+      one('select',row).value='open';one('textarea',row).value='';one('details',row).open=false;showNote(row,false);
+    });
+    includeNotes.checked=false;
+    selectGroup(0,false); window.scrollTo(0,0);
+  });
+  window.addEventListener('pageshow',excludeNotes);
+  includeNotes.checked=false;
+  document.documentElement.classList.add('js');
+  selectGroup(0,false);
+})();
+
+</script>
+</body></html>
